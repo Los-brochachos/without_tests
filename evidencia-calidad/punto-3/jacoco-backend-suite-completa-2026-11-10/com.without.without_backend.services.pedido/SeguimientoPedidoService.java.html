@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SeguimientoPedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.pedido</a> &gt; <span class="el_source">SeguimientoPedidoService.java</span></div><h1>SeguimientoPedidoService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.pedido;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.pedido.seguimientopedido.SeguimientoPedidoResponse;
+import com.without.without_backend.entities.cliente.Cliente;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.pedido.SeguimientoPedidoMapper;
+import com.without.without_backend.repositories.cliente.ClienteRepository;
+import com.without.without_backend.repositories.pedido.PedidoRepository;
+import com.without.without_backend.repositories.pedido.SeguimientoPedidoRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class SeguimientoPedidoService {
+
+    private final SeguimientoPedidoRepository seguimientoPedidoRepository;
+    private final PedidoRepository pedidoRepository;
+    private final SeguimientoPedidoMapper seguimientoPedidoMapper;
+    private final UsuarioRepository usuarioRepository;
+    private final ClienteRepository clienteRepository;
+
+    @Transactional(readOnly = true)
+    public List&lt;SeguimientoPedidoResponse&gt; listarPorPedido(
+            Integer idPedido) {
+
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        if (!pedidoRepository.existsById(idPedido)) {</span>
+<span class="fc" id="L35">            throw new NoSuchElementException(</span>
+<span class="fc" id="L36">                    &quot;Pedido no encontrado&quot;);</span>
+        }
+
+<span class="fc" id="L39">        return seguimientoPedidoRepository</span>
+<span class="fc" id="L40">                .findByPedidoIdPedidoOrderByFechaHoraAsc(idPedido)</span>
+<span class="fc" id="L41">                .stream()</span>
+<span class="fc" id="L42">                .map(seguimientoPedidoMapper::toResponse)</span>
+<span class="fc" id="L43">                .toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;SeguimientoPedidoResponse&gt; listarPorPedidoCliente(
+            Integer idPedido, String correo) {
+
+    
+
+<span class="fc" id="L52">        Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="fc" id="L53">                            .orElseThrow(()-&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+        
+<span class="fc" id="L55">        Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="fc" id="L56">                            .orElseThrow(()-&gt; new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="fc" id="L58">        pedidoRepository.findByIdPedidoAndClienteIdCliente(idPedido, cliente.getIdCliente())</span>
+<span class="fc" id="L59">                            .orElseThrow(()-&gt;new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+
+<span class="fc" id="L62">        return seguimientoPedidoRepository</span>
+<span class="fc" id="L63">                .findByPedidoIdPedidoOrderByFechaHoraAsc(idPedido)</span>
+<span class="fc" id="L64">                .stream()</span>
+<span class="fc" id="L65">                .map(seguimientoPedidoMapper::toResponse)</span>
+<span class="fc" id="L66">                .toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

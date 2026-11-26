@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DetallePedidoRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers.pedido</a> &gt; <span class="el_source">DetallePedidoRestController.java</span></div><h1>DetallePedidoRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers.pedido;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.without.without_backend.dto.pedido.detallepedido.AgregarCantidadDetalleRequest;
+import com.without.without_backend.dto.pedido.detallepedido.DetallePedidoRequest;
+import com.without.without_backend.dto.pedido.detallepedido.DetallePedidoResponse;
+import com.without.without_backend.services.pedido.DetallePedidoService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping(&quot;/api/v1/pedidos/{idPedido}/detalles&quot;)
+@RequiredArgsConstructor
+public class DetallePedidoRestController {
+
+    private final DetallePedidoService detallePedidoService;
+
+    // CLIENTE: listar detalles activos de su propio pedido
+    @GetMapping(&quot;&quot;)
+    public ResponseEntity&lt;List&lt;DetallePedidoResponse&gt;&gt; listarActivosPorPedidoCliente(
+            @PathVariable Integer idPedido,
+            Authentication authentication) {
+
+<span class="fc" id="L36">        return ResponseEntity.ok(</span>
+<span class="fc" id="L37">                detallePedidoService.listarActivosPorPedidoCliente(</span>
+<span class="fc" id="L38">                        idPedido,</span>
+<span class="fc" id="L39">                        authentication.getName()</span>
+                )
+        );
+    }
+
+    // ADMIN / ANALISTA / PROGRAMADOR:
+    // listar detalles activos de cualquier pedido
+    @GetMapping(&quot;/activos&quot;)
+    public ResponseEntity&lt;List&lt;DetallePedidoResponse&gt;&gt; listarActivosPorPedido(
+            @PathVariable Integer idPedido) {
+
+<span class="nc" id="L50">        return ResponseEntity.ok(</span>
+<span class="nc" id="L51">                detallePedidoService.listarActivosPorPedido(idPedido)</span>
+        );
+    }
+
+    // ADMIN / ANALISTA / PROGRAMADOR:
+    // listar todos los detalles, incluidos los inactivos
+    @GetMapping(&quot;/todos&quot;)
+    public ResponseEntity&lt;List&lt;DetallePedidoResponse&gt;&gt; listarTodosPorPedido(
+            @PathVariable Integer idPedido) {
+
+<span class="fc" id="L61">        return ResponseEntity.ok(</span>
+<span class="fc" id="L62">                detallePedidoService.listarTodosPorPedido(idPedido)</span>
+        );
+    }
+
+    // CLIENTE: agregar detalle a su propio pedido
+    @PostMapping(&quot;&quot;)
+    public ResponseEntity&lt;DetallePedidoResponse&gt; agregarDetalle(
+            @PathVariable Integer idPedido,
+            @Valid @RequestBody DetallePedidoRequest request,
+            Authentication authentication) {
+
+<span class="fc" id="L73">        return ResponseEntity.ok(</span>
+<span class="fc" id="L74">                detallePedidoService.agregarDetalleCliente(</span>
+<span class="fc" id="L75">                        idPedido,</span>
+<span class="fc" id="L76">                        request,</span>
+<span class="fc" id="L77">                        authentication.getName()</span>
+                )
+        );
+    }
+
+    // CLIENTE: aumentar cantidad de un detalle de su propio pedido
+    @PatchMapping(&quot;/{idDetalle}/cantidad&quot;)
+    public ResponseEntity&lt;DetallePedidoResponse&gt; agregarCantidad(
+            @PathVariable Integer idPedido,
+            @PathVariable Integer idDetalle,
+            @Valid @RequestBody AgregarCantidadDetalleRequest request,
+            Authentication authentication) {
+
+<span class="fc" id="L90">        return ResponseEntity.ok(</span>
+<span class="fc" id="L91">                detallePedidoService.agregarCantidadCliente(</span>
+<span class="fc" id="L92">                        idPedido,</span>
+<span class="fc" id="L93">                        idDetalle,</span>
+<span class="fc" id="L94">                        request,</span>
+<span class="fc" id="L95">                        authentication.getName()</span>
+                )
+        );
+    }
+
+    // CLIENTE: cancelar un detalle de su propio pedido
+    @PatchMapping(&quot;/{idDetalle}/cancelar&quot;)
+    public ResponseEntity&lt;DetallePedidoResponse&gt; cancelar(
+            @PathVariable Integer idPedido,
+            @PathVariable Integer idDetalle,
+            Authentication authentication) {
+
+<span class="fc" id="L107">        return ResponseEntity.ok(</span>
+<span class="fc" id="L108">                detallePedidoService.cancelarCliente(</span>
+<span class="fc" id="L109">                        idPedido,</span>
+<span class="fc" id="L110">                        idDetalle,</span>
+<span class="fc" id="L111">                        authentication.getName()</span>
+                )
+        );
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

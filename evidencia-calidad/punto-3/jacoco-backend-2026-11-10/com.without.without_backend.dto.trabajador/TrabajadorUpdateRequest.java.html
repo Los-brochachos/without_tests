@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TrabajadorUpdateRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.dto.trabajador</a> &gt; <span class="el_source">TrabajadorUpdateRequest.java</span></div><h1>TrabajadorUpdateRequest.java</h1><pre class="source lang-java linenums"><span class="nc" id="L1">package com.without.without_backend.dto.trabajador;</span>
+
+import java.time.LocalDate;
+import jakarta.validation.constraints.*;
+
+/** Datos comunes. El rol y las credenciales no se modifican en esta operación. */
+public record TrabajadorUpdateRequest(
+    @NotBlank @Size(max = 100) String nombres,
+    @NotBlank @Size(max = 100) String apellidos,
+    @NotBlank @Pattern(regexp = &quot;\\d{8}&quot;, message = &quot;El DNI debe contener exactamente 8 dígitos&quot;) String dni,
+    @Pattern(regexp = &quot;(?:[1-8]\\d{7}|9\\d{8})?&quot;, message = &quot;Ingresa un teléfono fijo de 8 dígitos o celular de 9 dígitos&quot;) String telefono,
+    @Size(max = 150) String direccion,
+    @NotNull LocalDate fechaIngreso
+) {}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

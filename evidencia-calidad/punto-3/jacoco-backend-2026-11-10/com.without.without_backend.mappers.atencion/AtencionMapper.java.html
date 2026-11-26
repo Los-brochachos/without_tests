@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AtencionMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.mappers.atencion</a> &gt; <span class="el_source">AtencionMapper.java</span></div><h1>AtencionMapper.java</h1><pre class="source lang-java linenums">package com.without.without_backend.mappers.atencion;
+
+import org.springframework.stereotype.Component;
+
+import com.without.without_backend.dto.atencion.atencion.AtencionRequest;
+import com.without.without_backend.dto.atencion.atencion.AtencionResponse;
+import com.without.without_backend.entities.atencion.Atencion;
+import com.without.without_backend.entities.cisterna.Cisterna;
+import com.without.without_backend.entities.pedido.Pedido;
+import com.without.without_backend.entities.trabajador.Conductor;
+import com.without.without_backend.utils.atencion.EstadoAtencion;
+
+@Component
+<span class="fc" id="L14">public class AtencionMapper {</span>
+
+    public Atencion toEntity(AtencionRequest dto) {
+
+<span class="nc bnc" id="L18" title="All 2 branches missed.">        if (dto == null) {</span>
+<span class="nc" id="L19">            return null;</span>
+        }
+
+<span class="nc" id="L22">        Pedido pedido = Pedido.builder()</span>
+<span class="nc" id="L23">                .idPedido(dto.idPedido())</span>
+<span class="nc" id="L24">                .build();</span>
+
+<span class="nc" id="L26">        Conductor conductor = Conductor.builder()</span>
+<span class="nc" id="L27">                .idTrabajador(dto.idConductor())</span>
+<span class="nc" id="L28">                .build();</span>
+
+<span class="nc" id="L30">        Cisterna cisterna = Cisterna.builder()</span>
+<span class="nc" id="L31">                .idCisterna(dto.idCisterna())</span>
+<span class="nc" id="L32">                .build();</span>
+
+<span class="nc" id="L34">        return Atencion.builder()</span>
+<span class="nc" id="L35">                .fechaInicioProgramada(dto.fechaInicioProgramada())</span>
+<span class="nc" id="L36">                .fechaFinProgramada(dto.fechaFinProgramada())</span>
+<span class="nc" id="L37">                .observaciones(dto.observaciones())</span>
+<span class="nc" id="L38">                .pedido(pedido)</span>
+<span class="nc" id="L39">                .conductor(conductor)</span>
+<span class="nc" id="L40">                .cisterna(cisterna)</span>
+<span class="nc" id="L41">                .estado(EstadoAtencion.PROGRAMADA)</span>
+<span class="nc" id="L42">                .build();</span>
+    }
+
+    public AtencionResponse toDto(Atencion entity) {
+
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        if (entity == null) {</span>
+<span class="nc" id="L48">            return null;</span>
+        }
+
+<span class="nc" id="L51">        return new AtencionResponse(</span>
+<span class="nc" id="L52">                entity.getIdAtencion(),</span>
+<span class="nc" id="L53">                entity.getFechaInicioProgramada(),</span>
+<span class="nc" id="L54">                entity.getFechaFinProgramada(),</span>
+<span class="nc" id="L55">                entity.getFechaInicio(),</span>
+<span class="nc" id="L56">                entity.getFechaFin(),</span>
+<span class="nc" id="L57">                entity.getEstado(),</span>
+<span class="nc" id="L58">                entity.getObservaciones(),</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">                entity.getPedido() != null</span>
+<span class="nc" id="L60">                        ? entity.getPedido().getIdPedido()</span>
+<span class="nc" id="L61">                        : null,</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">                entity.getConductor() != null</span>
+<span class="nc" id="L63">                        ? entity.getConductor().getIdTrabajador()</span>
+<span class="nc" id="L64">                        : null,</span>
+<span class="nc bnc" id="L65" title="All 2 branches missed.">                entity.getCisterna() != null</span>
+<span class="nc" id="L66">                        ? entity.getCisterna().getIdCisterna()</span>
+<span class="nc" id="L67">                        : null,</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">                entity.getProgramador() != null</span>
+<span class="nc" id="L69">                        ? entity.getProgramador().getIdTrabajador()</span>
+<span class="nc" id="L70">                        : null,</span>
+<span class="nc bnc" id="L71" title="All 4 branches missed.">                entity.getPedido() != null &amp;&amp; entity.getPedido().getCliente() != null</span>
+<span class="nc" id="L72">                        ? entity.getPedido().getCliente().getRazonSocial() : null,</span>
+<span class="nc bnc" id="L73" title="All 4 branches missed.">                entity.getConductor() != null &amp;&amp; entity.getConductor().getTrabajador() != null</span>
+<span class="nc" id="L74">                        ? java.util.stream.Stream.of(entity.getConductor().getTrabajador().getNombres(),</span>
+<span class="nc" id="L75">                                entity.getConductor().getTrabajador().getApellidos())</span>
+<span class="nc" id="L76">                                .filter(java.util.Objects::nonNull).collect(java.util.stream.Collectors.joining(&quot; &quot;)) : null,</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">                entity.getCisterna() != null</span>
+<span class="nc" id="L78">                        ? entity.getCisterna().getPlaca() + &quot; · &quot; + entity.getCisterna().getNombre() : null</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,232 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/features/cliente/seguimiento/seguimiento.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">app/features/cliente/seguimiento</a> seguimiento.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/43</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/16</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/11</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/31</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subject, catchError, combineLatest, forkJoin, of, startWith, switchMap, tap } from 'rxjs';
+import { PedidoResponse, SeguimientoPedidoResponse } from '../../../core/models/PedidoModel';
+import { PedidoService } from '../../../core/services/pedido/pedido-service';
+import { SeguimientoPedidoService } from '../../../core/services/pedido/seguimiento-pedido-service';
+import { PortalPreferencias } from '../../../core/services/portal-preferencias';
+&nbsp;
+@<span class="cstat-no" title="statement not covered" >Component({ imports: [CommonModule, RouterLink], selector: 'app-seguimiento', templateUrl: './seguimiento.html' })</span>
+export <span class="cstat-no" title="statement not covered" >class Seguimiento {</span>
+  private readonly pedidosService = <span class="cstat-no" title="statement not covered" >inject(PedidoService);</span>
+  private readonly seguimientoService = <span class="cstat-no" title="statement not covered" >inject(SeguimientoPedidoService);</span>
+  private readonly route = <span class="cstat-no" title="statement not covered" >inject(ActivatedRoute);</span>
+  private readonly router = <span class="cstat-no" title="statement not covered" >inject(Router);</span>
+  private readonly destroyRef = <span class="cstat-no" title="statement not covered" >inject(DestroyRef);</span>
+  private readonly reload = <span class="cstat-no" title="statement not covered" >new Subject&lt;void&gt;();</span>
+  readonly pedidos = <span class="cstat-no" title="statement not covered" >signal&lt;PedidoResponse[]&gt;([]);</span>
+  readonly pedido = <span class="cstat-no" title="statement not covered" >signal&lt;PedidoResponse | null&gt;(null);</span>
+  readonly eventos = <span class="cstat-no" title="statement not covered" >signal&lt;SeguimientoPedidoResponse[]&gt;([]);</span>
+  readonly loading = <span class="cstat-no" title="statement not covered" >signal(true);</span>
+  readonly error = <span class="cstat-no" title="statement not covered" >signal('');</span>
+  readonly selectedId = <span class="cstat-no" title="statement not covered" >signal('');</span>
+  readonly preferencias = <span class="cstat-no" title="statement not covered" >inject(PortalPreferencias);</span>
+  readonly listaError = <span class="cstat-no" title="statement not covered" >signal('');</span>
+  readonly pasos = <span class="cstat-no" title="statement not covered" >['RECIBIDO', 'EN_PREPARACION', 'DESPACHADO', 'ENTREGADO'];</span>
+<span class="fstat-no" title="function not covered" >  constructor() {</span>
+<span class="cstat-no" title="statement not covered" >    this.pedidosService.misPedidos().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({</span>
+<span class="fstat-no" title="function not covered" >      next: p</span>edidos =&gt; <span class="cstat-no" title="statement not covered" >this.pedidos.set([...pedidos].<span class="fstat-no" title="function not covered" >sort((a</span>, b) =&gt; <span class="cstat-no" title="statement not covered" >b.idPedido - a.idPedido)</span>),</span>
+<span class="fstat-no" title="function not covered" >      error: () =&gt; <span class="cstat-no" title="statement not covered" >t</span>his.listaError.set('No se pudo cargar la lista de tus pedidos. Actualiza la página para reintentar.'),</span>
+    });
+<span class="cstat-no" title="statement not covered" >    combineLatest([this.route.paramMap, this.reload.pipe(startWith(undefined))]).pipe(<span class="fstat-no" title="function not covered" >tap(([</span>params]) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >      this.selectedId.set(params.get('id') ?? ''); <span class="cstat-no" title="statement not covered" >t</span>his.loading.set(true); <span class="cstat-no" title="statement not covered" >t</span>his.error.set(''); <span class="cstat-no" title="statement not covered" >t</span>his.pedido.set(null); <span class="cstat-no" title="statement not covered" >t</span>his.eventos.set([]);</span>
+    }), <span class="fstat-no" title="function not covered" >switchMap(() =&gt; {</span>
+      const id = <span class="cstat-no" title="statement not covered" >Number(this.selectedId());</span>
+<span class="cstat-no" title="statement not covered" >      if (!this.selectedId()) <span class="cstat-no" title="statement not covered" >return of(null);</span></span>
+<span class="cstat-no" title="statement not covered" >      if (!Number.isSafeInteger(id) || id &lt; 1) { <span class="cstat-no" title="statement not covered" >this.error.set('El identificador del pedido no es válido.'); <span class="cstat-no" title="statement not covered" >r</span>eturn of(null); }</span></span>
+<span class="cstat-no" title="statement not covered" >      return forkJoin({ pedido: this.pedidosService.miPedido(id), eventos: this.seguimientoService.propio(id) }).pipe(<span class="fstat-no" title="function not covered" >catchError(e</span>rror =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >        this.error.set([403,404].includes(error.status) ? 'No puedes consultar ese pedido o no existe.' : 'No se pudo consultar el seguimiento.'); <span class="cstat-no" title="statement not covered" >r</span>eturn of(null);</span>
+      }));
+    }), takeUntilDestroyed(this.destroyRef)).<span class="fstat-no" title="function not covered" >subscribe(d</span>ata =&gt; {
+<span class="cstat-no" title="statement not covered" >      if (data) { <span class="cstat-no" title="statement not covered" >this.pedido.set(data.pedido); <span class="cstat-no" title="statement not covered" >t</span>his.eventos.set([...data.eventos].<span class="fstat-no" title="function not covered" >sort((a</span>, b) =&gt; <span class="cstat-no" title="statement not covered" >a.fechaHora.localeCompare(b.fechaHora) || a.idSeguimiento - b.idSeguimiento)</span>); }</span></span>
+<span class="cstat-no" title="statement not covered" >      this.loading.set(false);</span>
+    });
+  }
+<span class="fstat-no" title="function not covered" >  select(i</span>d: string) { <span class="cstat-no" title="statement not covered" >void this.router.navigate(id ? ['/cliente/seguimiento', id] : ['/cliente/seguimiento']); }</span>
+<span class="fstat-no" title="function not covered" >  refresh() {</span> <span class="cstat-no" title="statement not covered" >this.reload.next(); }</span>
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-11-10T08:57:25.223Z
+            </div>
+        <script src="../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
+    </body>
+</html>
+    

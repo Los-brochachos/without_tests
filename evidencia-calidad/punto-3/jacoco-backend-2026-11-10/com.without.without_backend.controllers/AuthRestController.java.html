@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers</a> &gt; <span class="el_source">AuthRestController.java</span></div><h1>AuthRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers;
+
+import java.time.Duration;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.*;
+import com.without.without_backend.config.JwtConfig;
+import com.without.without_backend.services.AuthService;
+import com.without.without_backend.utils.auth.AuthRequest;
+import com.without.without_backend.utils.auth.AuthResponse;
+import com.without.without_backend.utils.auth.AuthTokens;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping(&quot;/auth&quot;)
+@RequiredArgsConstructor
+public class AuthRestController {
+  private final AuthService authService;
+  private final JwtConfig jwtConfig;
+  @Value(&quot;${application.auth.cookie-secure:true}&quot;) private boolean cookieSecure;
+  @Value(&quot;${application.auth.cookie-same-site:Strict}&quot;) private String sameSite;
+
+  @GetMapping(&quot;/csrf&quot;)
+  public ResponseEntity&lt;?&gt; csrf(CsrfToken token) {
+<span class="nc" id="L31">    return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L32">        .body(Map.of(&quot;token&quot;, token.getToken(), &quot;headerName&quot;, token.getHeaderName()));</span>
+  }
+
+  @PostMapping(&quot;/login&quot;)
+  public ResponseEntity&lt;?&gt; authenticate(@Valid @RequestBody AuthRequest request) {
+    try {
+<span class="nc" id="L38">      return authenticated(authService.authenticate(request));</span>
+<span class="nc" id="L39">    } catch (AuthenticationException ex) {</span>
+<span class="nc" id="L40">      return ResponseEntity.status(401).header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L41">          .body(Map.of(&quot;message&quot;, &quot;Credenciales invalidas&quot;));</span>
+    }
+  }
+
+  @PostMapping(&quot;/refresh-token&quot;)
+  public ResponseEntity&lt;?&gt; refreshToken(@CookieValue(name = &quot;without_refresh&quot;, required = false) String refreshToken) {
+<span class="nc bnc" id="L47" title="All 4 branches missed.">    if (refreshToken == null || refreshToken.isBlank()) return invalidSession();</span>
+    try {
+<span class="nc" id="L49">      return authenticated(authService.refreshToken(refreshToken));</span>
+<span class="nc" id="L50">    } catch (AuthenticationException ex) {</span>
+<span class="nc" id="L51">      return invalidSession();</span>
+    }
+  }
+
+  @PostMapping(&quot;/logout&quot;)
+  public ResponseEntity&lt;Void&gt; logout(@CookieValue(name = &quot;without_refresh&quot;, required = false) String refreshToken) {
+<span class="nc" id="L57">    authService.logout(refreshToken);</span>
+<span class="nc" id="L58">    return ResponseEntity.noContent().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L59">        .header(HttpHeaders.SET_COOKIE, cookie(&quot;&quot;, Duration.ZERO).toString()).build();</span>
+  }
+
+  private ResponseEntity&lt;AuthResponse&gt; authenticated(AuthTokens tokens) {
+<span class="nc" id="L63">    return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L64">        .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(),</span>
+<span class="nc" id="L65">            Duration.ofDays(jwtConfig.getRefreshTokenExpirationAfterDays())).toString())</span>
+<span class="nc" id="L66">        .body(new AuthResponse(tokens.accessToken()));</span>
+  }
+
+  private ResponseEntity&lt;?&gt; invalidSession() {
+<span class="nc" id="L70">    return ResponseEntity.status(401).header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L71">        .header(HttpHeaders.SET_COOKIE, cookie(&quot;&quot;, Duration.ZERO).toString())</span>
+<span class="nc" id="L72">        .body(Map.of(&quot;message&quot;, &quot;Sesion invalida&quot;));</span>
+  }
+
+  private ResponseCookie cookie(String value, Duration age) {
+<span class="nc" id="L76">    return ResponseCookie.from(&quot;without_refresh&quot;, value).httpOnly(true).secure(cookieSecure)</span>
+<span class="nc" id="L77">        .sameSite(sameSite).path(&quot;/auth&quot;).maxAge(age).build();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

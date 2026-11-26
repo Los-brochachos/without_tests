@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConductorUpdateRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.dto.trabajador.conductor</a> &gt; <span class="el_source">ConductorUpdateRequest.java</span></div><h1>ConductorUpdateRequest.java</h1><pre class="source lang-java linenums"><span class="nc" id="L1">package com.without.without_backend.dto.trabajador.conductor;</span>
+
+import java.time.LocalDate;
+
+import com.without.without_backend.utils.trabajador.CategoriaLicencia;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record ConductorUpdateRequest(
+
+    // Usuario
+    @Email(message = &quot;El correo no tiene un formato válido&quot;)
+    @Size(
+        max = 100,
+        message = &quot;El correo no puede superar los 100 caracteres&quot;
+    )
+    String correo,
+
+    // Trabajador
+    @Size(
+        max = 100,
+        message = &quot;Los nombres no pueden superar los 100 caracteres&quot;
+    )
+    String nombres,
+
+    @Size(
+        max = 100,
+        message = &quot;Los apellidos no pueden superar los 100 caracteres&quot;
+    )
+    String apellidos,
+
+    @Pattern(
+        regexp = &quot;\\d{8}&quot;,
+        message = &quot;El DNI debe tener 8 dígitos&quot;
+    )
+    String dni,
+
+    @Size(
+        max = 20,
+        message = &quot;El teléfono no puede superar los 20 caracteres&quot;
+    )
+    String telefono,
+
+    @Size(
+        max = 150,
+        message = &quot;La dirección no puede superar los 150 caracteres&quot;
+    )
+    String direccion,
+
+    LocalDate fechaIngreso,
+
+    // Conductor
+    @Size(
+        max = 30,
+        message = &quot;La licencia de conducir no puede superar los 30 caracteres&quot;
+    )
+    String licenciaConducir,
+
+    @NotNull (message = &quot;La categoría de licencia es obligatoria&quot;)
+    CategoriaLicencia categoriaLicencia,
+
+    @Future(
+        message = &quot;La fecha de vencimiento debe ser posterior a la fecha actual&quot;
+    )
+    LocalDate fechaVencimientoLicencia
+
+) {}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

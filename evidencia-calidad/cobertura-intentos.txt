@@ -1,0 +1,17 @@
+Evaluación del 09/11/2026 (America/Lima)
+
+Comando: npx.cmd ng test --watch=false --coverage
+Resultado: salida 1 antes de ejecutar las pruebas.
+Mensaje:
+The following packages are required but were not found:
+  - Code coverage requires either "@vitest/coverage-v8" or "@vitest/coverage-istanbul" to be installed.
+Please install the missing packages and rerun the test command.
+
+Se intentó instalar @vitest/coverage-v8@5.0.3 (versión del Vitest instalado),
+sin guardar cambios de package.json ni package-lock.json del frontend.
+También se intentó en el prefijo aislado evidencia-calidad/herramientas.
+Ambos intentos terminaron con:
+npm error Cannot read properties of null (reading 'edgesOut')
+
+No se generó cobertura instrumentada. No informar 0 % ni confundir
+tasa de aprobación con cobertura de líneas, ramas o funciones.

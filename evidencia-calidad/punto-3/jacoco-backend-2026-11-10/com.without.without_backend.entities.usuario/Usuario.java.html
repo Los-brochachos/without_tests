@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Usuario.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.entities.usuario</a> &gt; <span class="el_source">Usuario.java</span></div><h1>Usuario.java</h1><pre class="source lang-java linenums">package com.without.without_backend.entities.usuario;
+
+import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.List;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import com.without.without_backend.entities.cliente.Cliente;
+import com.without.without_backend.entities.trabajador.Trabajador;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.RolesEnum;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = &quot;usuario&quot;)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Usuario implements UserDetails {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer idUsuario;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String correo;
+
+    @Column(nullable = false, length = 255)
+    private String contraseña;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Estado estado;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private RolesEnum rol;
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @Column(nullable = false)
+    private LocalDateTime fechaActualizacion;
+
+
+    @OneToOne(mappedBy = &quot;usuario&quot;, fetch = FetchType.LAZY)
+    private Cliente cliente;
+
+    @OneToOne(mappedBy = &quot;usuario&quot;, fetch = FetchType.LAZY)
+    private Trabajador trabajador;
+
+    @PrePersist
+    protected void onCreate() {
+<span class="fc" id="L76">        fechaCreacion = LocalDateTime.now();</span>
+<span class="fc" id="L77">        fechaActualizacion = LocalDateTime.now();</span>
+<span class="fc" id="L78">    }</span>
+
+    @PreUpdate
+    protected void onUpdate() {
+<span class="nc" id="L82">        fechaActualizacion = LocalDateTime.now();</span>
+<span class="nc" id="L83">    }</span>
+
+    @Override
+    public Collection&lt;? extends GrantedAuthority&gt; getAuthorities() {
+<span class="fc" id="L87">        return List.of(</span>
+<span class="fc" id="L88">            new SimpleGrantedAuthority(&quot;ROLE_&quot; + rol.name())</span>
+        );
+    }
+
+    @Override
+    public String getUsername() {
+<span class="fc" id="L94">        return correo;</span>
+    }
+
+    @Override
+    public String getPassword() {
+<span class="fc" id="L99">        return contraseña;</span>
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+<span class="fc" id="L104">        return true;</span>
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+<span class="fc" id="L109">        return true;</span>
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+<span class="fc" id="L114">        return true;</span>
+    }
+
+    @Override
+    public boolean isEnabled() {
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">        return estado == Estado.ACTIVO;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

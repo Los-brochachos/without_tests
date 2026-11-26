@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DetallePedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.pedido</a> &gt; <span class="el_source">DetallePedidoService.java</span></div><h1>DetallePedidoService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.pedido;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.pedido.detallepedido.AgregarCantidadDetalleRequest;
+import com.without.without_backend.dto.pedido.detallepedido.DetallePedidoRequest;
+import com.without.without_backend.dto.pedido.detallepedido.DetallePedidoResponse;
+import com.without.without_backend.entities.cliente.Cliente;
+import com.without.without_backend.entities.pedido.DetallePedido;
+import com.without.without_backend.entities.pedido.Pedido;
+import com.without.without_backend.entities.pedido.Producto;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.pedido.DetallePedidoMapper;
+import com.without.without_backend.repositories.cliente.ClienteRepository;
+import com.without.without_backend.repositories.pedido.DetallePedidoRepository;
+import com.without.without_backend.repositories.pedido.PedidoRepository;
+import com.without.without_backend.repositories.pedido.ProductoRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.pedido.EstadoPedido;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class DetallePedidoService {
+
+        private final DetallePedidoRepository detallePedidoRepository;
+        private final PedidoRepository pedidoRepository;
+        private final ProductoRepository productoRepository;
+        private final DetallePedidoMapper detallePedidoMapper;
+        private final UsuarioRepository usuarioRepository;
+        private final ClienteRepository clienteRepository;
+
+        @Transactional(readOnly = true)
+        public List&lt;DetallePedidoResponse&gt; listarActivosPorPedidoCliente(
+                Integer idPedido, String correo) {
+
+<span class="nc" id="L43">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L44">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L45">                        new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L47">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L48">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L49">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L51">                pedidoRepository.findByIdPedidoAndClienteIdCliente(</span>
+<span class="nc" id="L52">                        idPedido,</span>
+<span class="nc" id="L53">                        cliente.getIdCliente()</span>
+<span class="nc" id="L54">                ).orElseThrow(() -&gt;</span>
+<span class="nc" id="L55">                        new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L57">                return detallePedidoRepository</span>
+<span class="nc" id="L58">                        .findByPedidoIdPedidoAndEstado(</span>
+<span class="nc" id="L59">                                idPedido,</span>
+<span class="nc" id="L60">                                Estado.ACTIVO)</span>
+<span class="nc" id="L61">                        .stream()</span>
+<span class="nc" id="L62">                        .map(detallePedidoMapper::toResponse)</span>
+<span class="nc" id="L63">                        .toList();</span>
+        }
+
+        @Transactional(readOnly = true)
+        public List&lt;DetallePedidoResponse&gt; listarActivosPorPedido(
+                Integer idPedido) {
+
+          
+<span class="nc bnc" id="L71" title="All 2 branches missed.">                if (!pedidoRepository.existsById(idPedido)) {</span>
+<span class="nc" id="L72">                        throw new NoSuchElementException(&quot;Pedido no encontrado&quot;);</span>
+                }
+
+
+<span class="nc" id="L76">                return detallePedidoRepository</span>
+<span class="nc" id="L77">                        .findByPedidoIdPedidoAndEstado(</span>
+<span class="nc" id="L78">                                idPedido,</span>
+<span class="nc" id="L79">                                Estado.ACTIVO)</span>
+<span class="nc" id="L80">                        .stream()</span>
+<span class="nc" id="L81">                        .map(detallePedidoMapper::toResponse)</span>
+<span class="nc" id="L82">                        .toList();</span>
+        }
+
+
+        @Transactional(readOnly = true)
+        public List&lt;DetallePedidoResponse&gt; listarTodosPorPedido(
+                Integer idPedido) {
+
+<span class="nc bnc" id="L90" title="All 2 branches missed.">                if (!pedidoRepository.existsById(idPedido)) {</span>
+<span class="nc" id="L91">                throw new NoSuchElementException(&quot;Pedido no encontrado&quot;);</span>
+                }
+
+<span class="nc" id="L94">                return detallePedidoRepository</span>
+<span class="nc" id="L95">                        .findByPedidoIdPedido(idPedido)</span>
+<span class="nc" id="L96">                        .stream()</span>
+<span class="nc" id="L97">                        .map(detallePedidoMapper::toResponse)</span>
+<span class="nc" id="L98">                        .toList();</span>
+        }
+
+        @Transactional
+        public DetallePedidoResponse agregarDetalle(
+                Integer idPedido,
+                DetallePedidoRequest request) {
+
+<span class="nc" id="L106">                Pedido pedido = pedidoRepository.findById(idPedido)</span>
+<span class="nc" id="L107">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L108">                        new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L110">                return agregarDetalleValidado(pedido, request);</span>
+        }
+
+
+        @Transactional
+        public DetallePedidoResponse agregarDetalleCliente(
+                Integer idPedido,
+                DetallePedidoRequest request,
+                String correo) {
+
+<span class="nc" id="L120">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L121">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L122">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L124">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L125">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L126">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L128">                Pedido pedido = pedidoRepository</span>
+<span class="nc" id="L129">                        .findByIdPedidoAndClienteIdCliente(</span>
+<span class="nc" id="L130">                                idPedido,</span>
+<span class="nc" id="L131">                                cliente.getIdCliente()</span>
+                        )
+<span class="nc" id="L133">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L134">                        new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+
+<span class="nc" id="L137">                return agregarDetalleValidado(pedido, request);</span>
+        }
+
+        @Transactional
+        public DetallePedidoResponse agregarCantidadCliente(
+                Integer idPedido,
+                Integer idDetalle,
+                AgregarCantidadDetalleRequest request,
+                String correo) {
+
+<span class="nc" id="L147">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L148">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L149">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L151">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L152">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L153">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L155">                Pedido pedido = pedidoRepository</span>
+<span class="nc" id="L156">                        .findByIdPedidoAndClienteIdCliente(</span>
+<span class="nc" id="L157">                                idPedido,</span>
+<span class="nc" id="L158">                                cliente.getIdCliente())</span>
+<span class="nc" id="L159">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L160">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L162">                return agregarCantidadValidado(pedido, idPedido,  idDetalle,  request);</span>
+        }
+
+        @Transactional
+        public DetallePedidoResponse agregarCantidad(Integer idPedido,Integer idDetalle,AgregarCantidadDetalleRequest request) {
+
+<span class="nc" id="L168">                Pedido pedido = pedidoRepository.findById(idPedido)</span>
+<span class="nc" id="L169">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L170">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L172">                return agregarCantidadValidado(pedido,idPedido,idDetalle,request);</span>
+        }
+        @Transactional
+        public DetallePedidoResponse cancelarCliente(Integer idPedido,Integer idDetalle,String correo) {
+
+<span class="nc" id="L177">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L178">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L179">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L181">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L182">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L183">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L185">                Pedido pedido = pedidoRepository</span>
+<span class="nc" id="L186">                        .findByIdPedidoAndClienteIdCliente(</span>
+<span class="nc" id="L187">                                idPedido,</span>
+<span class="nc" id="L188">                                cliente.getIdCliente())</span>
+<span class="nc" id="L189">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L190">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L192">                return cancelarValidado(pedido,idPedido,idDetalle);</span>
+        }
+
+
+        @Transactional
+        public DetallePedidoResponse cancelar(Integer idPedido,Integer idDetalle) {
+
+<span class="nc" id="L199">                Pedido pedido = pedidoRepository.findById(idPedido).orElseThrow(() -&gt;</span>
+<span class="nc" id="L200">                                        new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L202">                return cancelarValidado(pedido,idPedido,idDetalle);</span>
+        }
+
+        private void validarPedidoEditable(Pedido pedido) {
+
+<span class="nc bnc" id="L207" title="All 2 branches missed.">                if (pedido.getEstado() != EstadoPedido.RECIBIDO) {</span>
+<span class="nc" id="L208">                        throw new IllegalArgumentException(&quot;Solo se pueden modificar los detalles de un pedido en estado RECIBIDO&quot;);</span>
+                }
+<span class="nc" id="L210">        }</span>
+
+        private DetallePedido obtenerDetalle(Integer idPedido, Integer idDetalle) {
+
+<span class="nc" id="L214">                DetallePedido detalle = detallePedidoRepository</span>
+<span class="nc" id="L215">                        .findById(idDetalle)</span>
+<span class="nc" id="L216">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L217">                                new NoSuchElementException(&quot;Detalle de pedido no encontrado&quot;));</span>
+
+<span class="nc bnc" id="L219" title="All 2 branches missed.">                if (!detalle.getPedido().getIdPedido().equals(idPedido)) {</span>
+<span class="nc" id="L220">                        throw new IllegalArgumentException(&quot;El detalle no pertenece al pedido indicado&quot;);</span>
+                }
+
+<span class="nc" id="L223">                return detalle;</span>
+        }
+
+        private void validarDetalleActivo(
+                DetallePedido detalle) {
+
+<span class="nc bnc" id="L229" title="All 2 branches missed.">                if (detalle.getEstado() != Estado.ACTIVO) {</span>
+<span class="nc" id="L230">                        throw new IllegalArgumentException(&quot;El detalle está inactivo&quot;);</span>
+                }
+<span class="nc" id="L232">        }</span>
+
+        private DetallePedidoResponse agregarDetalleValidado(
+                Pedido pedido,
+                DetallePedidoRequest request) {
+
+<span class="nc" id="L238">                validarPedidoEditable(pedido);</span>
+
+<span class="nc" id="L240">                Producto producto = productoRepository</span>
+<span class="nc" id="L241">                        .findById(request.idProducto())</span>
+<span class="nc" id="L242">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L243">                                new NoSuchElementException(&quot;Producto no encontrado&quot;));</span>
+
+<span class="nc bnc" id="L245" title="All 2 branches missed.">                if (producto.getEstado() != Estado.ACTIVO) {</span>
+<span class="nc" id="L246">                        throw new IllegalArgumentException(</span>
+<span class="nc" id="L247">                                &quot;El producto no está activo&quot;);</span>
+                }
+
+<span class="nc" id="L250">                boolean productoYaExiste = detallePedidoRepository</span>
+<span class="nc" id="L251">                                                .existsByPedidoIdPedidoAndProductoIdProductoAndEstado(</span>
+<span class="nc" id="L252">                                                        pedido.getIdPedido(),</span>
+<span class="nc" id="L253">                                                        request.idProducto(),</span>
+<span class="nc" id="L254">                                                        Estado.ACTIVO);</span>
+
+<span class="nc bnc" id="L256" title="All 2 branches missed.">                if (productoYaExiste) {</span>
+<span class="nc" id="L257">                        throw new IllegalArgumentException(</span>
+<span class="nc" id="L258">                                &quot;El producto ya existe en el pedido. Puede agregar más cantidad&quot;);</span>
+                }
+
+<span class="nc" id="L261">                DetallePedido detalle = detallePedidoMapper.toEntity(request,pedido,producto);</span>
+<span class="nc" id="L262">                DetallePedido guardado = detallePedidoRepository.save(detalle);</span>
+
+<span class="nc" id="L264">                return detallePedidoMapper.toResponse(guardado);</span>
+        }
+
+        private DetallePedidoResponse agregarCantidadValidado(Pedido pedido,Integer idPedido,Integer idDetalle,AgregarCantidadDetalleRequest request) {
+<span class="nc" id="L268">                validarPedidoEditable(pedido);</span>
+
+<span class="nc" id="L270">                DetallePedido detalle = obtenerDetalle(idPedido,idDetalle);</span>
+
+<span class="nc" id="L272">                validarDetalleActivo(detalle);</span>
+
+<span class="nc" id="L274">                detalle.setCantidad(detalle.getCantidad().add(request.cantidad()));</span>
+<span class="nc" id="L275">                DetallePedido actualizado = detallePedidoRepository.save(detalle);</span>
+
+<span class="nc" id="L277">                return detallePedidoMapper.toResponse(actualizado);</span>
+        }
+
+        private DetallePedidoResponse cancelarValidado(Pedido pedido,Integer idPedido,Integer idDetalle) {
+
+<span class="nc" id="L282">                validarPedidoEditable(pedido);</span>
+<span class="nc" id="L283">                DetallePedido detalle = obtenerDetalle(idPedido,idDetalle);</span>
+
+<span class="nc" id="L285">                validarDetalleActivo(detalle);</span>
+<span class="nc" id="L286">                detalle.setEstado(Estado.INACTIVO);</span>
+                
+<span class="nc" id="L288">                DetallePedido actualizado = detallePedidoRepository.save(detalle);</span>
+
+<span class="nc" id="L290">                return detallePedidoMapper.toResponse(actualizado);</span>
+        }
+
+
+        
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

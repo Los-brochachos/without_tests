@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClienteRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers.cliente</a> &gt; <span class="el_source">ClienteRestController.java</span></div><h1>ClienteRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers.cliente;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.without.without_backend.dto.cliente.ClienteCreateRequest;
+import com.without.without_backend.dto.cliente.ClienteResponse;
+import com.without.without_backend.dto.cliente.ClienteUpdateRequest;
+import com.without.without_backend.services.cliente.ClienteService;
+import com.without.without_backend.utils.auth.RegisterResponse;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+
+
+@RestController
+@RequestMapping(&quot;/api/v1/clientes&quot;)
+@RequiredArgsConstructor
+public class ClienteRestController {
+
+    private final ClienteService clienteS;
+    
+    // Listar todos los clientes
+    @GetMapping
+    public ResponseEntity&lt;List&lt;ClienteResponse&gt;&gt; listar() {
+
+<span class="nc" id="L40">        return ResponseEntity.ok(</span>
+<span class="nc" id="L41">                clienteS.listarClientesTodos()</span>
+        );
+    }
+
+    // Listar solo clientes activos
+    @GetMapping(&quot;/activos&quot;)
+    public ResponseEntity&lt;List&lt;ClienteResponse&gt;&gt; listarActivos() {
+<span class="nc" id="L48">        return ResponseEntity.ok(</span>
+<span class="nc" id="L49">            clienteS.listarActivos()</span>
+        );
+    }
+
+
+    @GetMapping(&quot;/me&quot;)
+    public ResponseEntity&lt;ClienteResponse&gt; me(
+            Authentication authentication) {
+
+<span class="nc" id="L58">        return ResponseEntity.ok(</span>
+<span class="nc" id="L59">                clienteS.me(authentication.getName())</span>
+        );
+    }
+
+    @PatchMapping(&quot;/me&quot;)
+    public ResponseEntity&lt;ClienteResponse&gt; actualizarMe(
+            Authentication authentication,
+            @Valid @RequestBody ClienteUpdateRequest request) {
+
+<span class="nc" id="L68">        return ResponseEntity.ok(</span>
+<span class="nc" id="L69">                clienteS.actualizarMe(</span>
+<span class="nc" id="L70">                        authentication.getName(),</span>
+<span class="nc" id="L71">                        request</span>
+                )
+        );
+    }
+        
+    // Buscar cliente por ID, sin importar su estado
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;ClienteResponse&gt; buscarCliente(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L81">        return ResponseEntity.ok(</span>
+<span class="nc" id="L82">                clienteS.buscarPorId(id)</span>
+        );
+    }
+
+
+    @GetMapping(&quot;/{id}/activo&quot;)
+    public ResponseEntity&lt;ClienteResponse&gt; buscarActivoPorId(@PathVariable Integer id) {
+<span class="nc" id="L89">        return ResponseEntity.ok(</span>
+<span class="nc" id="L90">            clienteS.buscarActivoPorId(id)</span>
+        );
+    }
+    
+
+    @PostMapping(&quot;/register&quot;)
+    public ResponseEntity&lt;RegisterResponse&gt; crearCliente(
+            @Valid @RequestBody ClienteCreateRequest request) {
+
+<span class="nc" id="L99">        RegisterResponse cliente =</span>
+<span class="nc" id="L100">                clienteS.crearCliente(request);</span>
+
+<span class="nc" id="L102">        return ResponseEntity</span>
+<span class="nc" id="L103">                .status(HttpStatus.CREATED)</span>
+<span class="nc" id="L104">                .body(cliente);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;ClienteResponse&gt; actualizarCliente(
+            @PathVariable Integer id,
+            @Valid @RequestBody ClienteUpdateRequest request) {
+
+<span class="nc" id="L112">        ClienteResponse cliente =</span>
+<span class="nc" id="L113">                clienteS.actualizarCliente(id, request);</span>
+
+<span class="nc" id="L115">        return ResponseEntity.ok(cliente);</span>
+    }
+
+    
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; eliminarCliente(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L124">        clienteS.eliminarCliente(id);</span>
+
+<span class="nc" id="L126">        return ResponseEntity</span>
+<span class="nc" id="L127">                .noContent()</span>
+<span class="nc" id="L128">                .build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

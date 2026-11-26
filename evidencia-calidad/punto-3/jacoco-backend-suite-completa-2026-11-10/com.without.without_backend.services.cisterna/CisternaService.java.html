@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CisternaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.cisterna</a> &gt; <span class="el_source">CisternaService.java</span></div><h1>CisternaService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.cisterna;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+
+import com.without.without_backend.dto.cisterna.cisterna.CisternaRequest;
+import com.without.without_backend.dto.cisterna.cisterna.CisternaResponse;
+import com.without.without_backend.dto.cisterna.cisterna.EditarCisternaRequest;
+import com.without.without_backend.dto.cisterna.cisterna.EliminarCisternaRequest;
+import com.without.without_backend.entities.cisterna.Cisterna;
+import com.without.without_backend.mappers.cisterna.CisternaMapper;
+import com.without.without_backend.repositories.cisterna.CisternaRepository;
+import com.without.without_backend.utils.Estado;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CisternaService {
+
+    private final CisternaRepository repository;
+    private final CisternaMapper mapper;
+
+    // LISTAR TODAS
+    public List&lt;CisternaResponse&gt; listar() {
+<span class="nc" id="L29">        return repository.findAll()</span>
+<span class="nc" id="L30">                .stream()</span>
+<span class="nc" id="L31">                .map(mapper::toDto)</span>
+<span class="nc" id="L32">                .toList();</span>
+    }
+
+    // LISTAR ACTIVAS
+    public List&lt;CisternaResponse&gt; listarActivas() {
+<span class="nc" id="L37">        return repository.findByEstado(Estado.ACTIVO)</span>
+<span class="nc" id="L38">                .stream()</span>
+<span class="nc" id="L39">                .map(mapper::toDto)</span>
+<span class="nc" id="L40">                .toList();</span>
+    }
+
+    // BUSCAR POR PLACA
+    public CisternaResponse buscarPorPlaca(String placa) {
+<span class="nc" id="L45">        Cisterna cisterna = repository.findByPlaca(placa)</span>
+<span class="nc" id="L46">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L47">                        new NoSuchElementException(</span>
+<span class="nc" id="L48">                                &quot;No se encontró una cisterna con la placa: &quot; + placa));</span>
+
+<span class="nc" id="L50">        return mapper.toDto(cisterna);</span>
+    }
+
+    // BUSCAR POR NOMBRE
+    public CisternaResponse buscarPorNombre(String nombre) {
+<span class="nc" id="L55">        Cisterna cisterna = repository.findByNombre(nombre)</span>
+<span class="nc" id="L56">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L57">                        new NoSuchElementException(</span>
+<span class="nc" id="L58">                                &quot;No se encontró una cisterna con el nombre: &quot; + nombre));</span>
+
+<span class="nc" id="L60">        return mapper.toDto(cisterna);</span>
+    }
+
+    // BUSCAR POR ID
+    public CisternaResponse buscarPorId(Integer id) {
+<span class="nc" id="L65">        Cisterna cisterna = repository.findById(id)</span>
+<span class="nc" id="L66">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L67">                        new NoSuchElementException(</span>
+<span class="nc" id="L68">                                &quot;Cisterna no encontrada&quot;));</span>
+
+<span class="nc" id="L70">        return mapper.toDto(cisterna);</span>
+    }
+
+    // BUSCAR ACTIVA POR ID
+    public CisternaResponse buscarActivaPorId(Integer id) {
+<span class="nc" id="L75">        Cisterna cisterna = repository</span>
+<span class="nc" id="L76">                .findByIdCisternaAndEstado(id, Estado.ACTIVO)</span>
+<span class="nc" id="L77">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L78">                        new NoSuchElementException(</span>
+<span class="nc" id="L79">                                &quot;Cisterna no encontrada o está inactiva&quot;));</span>
+
+<span class="nc" id="L81">        return mapper.toDto(cisterna);</span>
+    }
+
+    // CREAR
+    @Transactional
+    public CisternaResponse crear(CisternaRequest request) {
+
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        if (repository.existsByPlaca(request.placa())) {</span>
+<span class="nc" id="L89">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L90">                    &quot;La placa ya está registrada&quot;);</span>
+        }
+
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        if (repository.existsByNombre(request.nombre())) {</span>
+<span class="nc" id="L94">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L95">                    &quot;El nombre de la cisterna ya está registrado&quot;);</span>
+        }
+
+<span class="nc" id="L98">        Cisterna cisterna = mapper.toEntity(request);</span>
+
+<span class="nc" id="L100">        cisterna.setEstado(Estado.ACTIVO);</span>
+
+<span class="nc" id="L102">        Cisterna guardada = repository.save(cisterna);</span>
+
+<span class="nc" id="L104">        return mapper.toDto(guardada);</span>
+    }
+
+    // EDITAR
+    @Transactional
+    public CisternaResponse editar(EditarCisternaRequest request) {
+
+<span class="nc" id="L111">        Cisterna cisterna = repository</span>
+<span class="nc" id="L112">                .findByNombre(request.nombreBuscar())</span>
+<span class="nc" id="L113">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L114">                        new NoSuchElementException(</span>
+<span class="nc" id="L115">                                &quot;La cisterna '&quot; +</span>
+<span class="nc" id="L116">                                request.nombreBuscar() +</span>
+<span class="nc" id="L117">                                &quot;' no existe&quot;));</span>
+
+        // Validar placa si se desea modificar
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (request.placa() != null</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">                &amp;&amp; !request.placa().equals(cisterna.getPlaca())</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">                &amp;&amp; repository.existsByPlaca(request.placa())) {</span>
+
+<span class="nc" id="L124">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L125">                    &quot;La placa ya está registrada&quot;);</span>
+        }
+
+        // Validar nombre si se desea modificar
+<span class="nc bnc" id="L129" title="All 6 branches missed.">        if (request.nombre() != null &amp;&amp; !request.nombre().equals(cisterna.getNombre()) &amp;&amp; repository.existsByNombre(request.nombre())) {</span>
+
+<span class="nc" id="L131">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L132">                    &quot;El nombre de la cisterna ya está registrado&quot;);</span>
+        }
+
+<span class="nc bnc" id="L135" title="All 2 branches missed.">        if (request.placa() != null) {</span>
+<span class="nc" id="L136">            cisterna.setPlaca(request.placa());</span>
+        }
+
+<span class="nc bnc" id="L139" title="All 2 branches missed.">        if (request.nombre() != null) {</span>
+<span class="nc" id="L140">            cisterna.setNombre(request.nombre());</span>
+        }
+
+<span class="nc bnc" id="L143" title="All 2 branches missed.">        if (request.capacidad() != null) {</span>
+<span class="nc" id="L144">            cisterna.setCapacidad(request.capacidad());</span>
+        }
+
+<span class="nc" id="L147">        Cisterna actualizada = repository.save(cisterna);</span>
+
+<span class="nc" id="L149">        return mapper.toDto(actualizada);</span>
+    }
+
+    // ELIMINAR LÓGICAMENTE
+    @Transactional
+    public CisternaResponse eliminar(
+            EliminarCisternaRequest request) {
+
+<span class="nc" id="L157">        Cisterna cisterna = repository</span>
+<span class="nc" id="L158">                .findByNombre(request.nombre())</span>
+<span class="nc" id="L159">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L160">                        new NoSuchElementException(</span>
+<span class="nc" id="L161">                                &quot;La cisterna '&quot; +</span>
+<span class="nc" id="L162">                                request.nombre() +</span>
+<span class="nc" id="L163">                                &quot;' no existe&quot;));</span>
+
+<span class="nc bnc" id="L165" title="All 2 branches missed.">        if (cisterna.getEstado() == Estado.INACTIVO) {</span>
+<span class="nc" id="L166">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L167">                    &quot;La cisterna ya está inactiva&quot;);</span>
+        }
+
+<span class="nc" id="L170">        cisterna.setEstado(Estado.INACTIVO);</span>
+
+<span class="nc" id="L172">        Cisterna actualizada = repository.save(cisterna);</span>
+
+<span class="nc" id="L174">        return mapper.toDto(actualizada);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

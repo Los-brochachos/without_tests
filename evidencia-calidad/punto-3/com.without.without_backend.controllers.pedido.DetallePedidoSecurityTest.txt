@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.without.without_backend.controllers.pedido.DetallePedidoSecurityTest
+-------------------------------------------------------------------------------
+Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.54 s -- in com.without.without_backend.controllers.pedido.DetallePedidoSecurityTest

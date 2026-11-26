@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-10 America/Lima",
+  "originals": [
+    {
+      "path": "backend-suite-completa-2026-11-10.log",
+      "sha256": "fd939c312e0da518604cdf08f3bea239ff0ad61bde43c87518153e50b810e921"
+    },
+    {
+      "path": "frontend-vitest-coverage-2026-11-10.log",
+      "sha256": "5e6dc67b1fcfd0212f5fb70a456c9adcc6d0e659e98afc0a864984a931bf8cd7"
+    },
+    {
+      "path": "jacoco-backend-suite-completa-2026-11-10/index.html",
+      "sha256": "ec425ed9c182799b4cc01867aa25f37fcfb24c3ed443247ec28a6b0a27f1531a"
+    },
+    {
+      "path": "jacoco-backend-suite-completa-2026-11-10/jacoco.xml",
+      "sha256": "d6cb0150f895de744fb4f2e67a4b86f4ee3eabb8200ddeb00757de21ca5b619e"
+    },
+    {
+      "path": "jacoco-backend-suite-completa-2026-11-10/jacoco-suite-completa-20261110.exec",
+      "sha256": "88c283100fa847fe8f2cdc89cf9144f4f03627d75352fc93d9386f4dfa19636e"
+    },
+    {
+      "path": "vitest-frontend-2026-11-10/index.html",
+      "sha256": "07f3d54bea9026e05929df59d3ac0903d0f5949265c393f0736a1cc42c3524f6"
+    },
+    {
+      "path": "vitest-frontend-2026-11-10/coverage-summary.json",
+      "sha256": "cace363f6ada47397ff8f88e44f004231f9b58d1981f9636c4fc356a6d394c7f"
+    }
+  ]
+}

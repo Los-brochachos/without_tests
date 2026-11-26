@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers.pedido</a> &gt; <span class="el_source">ProductoRestController.java</span></div><h1>ProductoRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers.pedido;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.without.without_backend.dto.pedido.producto.ProductoCreateRequest;
+import com.without.without_backend.dto.pedido.producto.ProductoResponse;
+import com.without.without_backend.dto.pedido.producto.ProductoUpdateRequest;
+import com.without.without_backend.services.pedido.ProductoService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping(&quot;/api/v1/productos&quot;)
+@RequiredArgsConstructor
+public class ProductoRestController {
+
+    private final ProductoService productoService;
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;ProductoResponse&gt;&gt; listarTodos() {
+<span class="nc" id="L33">        return ResponseEntity.ok(</span>
+<span class="nc" id="L34">                productoService.listarTodos()</span>
+        );
+    }
+
+    @GetMapping(&quot;/activos&quot;)
+    public ResponseEntity&lt;List&lt;ProductoResponse&gt;&gt; listarActivos() {
+<span class="nc" id="L40">        return ResponseEntity.ok(</span>
+<span class="nc" id="L41">                productoService.listarActivos()</span>
+        );
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;ProductoResponse&gt; buscarPorId(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L49">        return ResponseEntity.ok(</span>
+<span class="nc" id="L50">                productoService.buscarPorId(id)</span>
+        );
+    }
+
+    @GetMapping(&quot;/{id}/activo&quot;)
+    public ResponseEntity&lt;ProductoResponse&gt; buscarActivoPorId(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L58">        return ResponseEntity.ok(</span>
+<span class="nc" id="L59">                productoService.buscarActivoPorId(id)</span>
+        );
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;ProductoResponse&gt; crearProducto(
+            @Valid @RequestBody ProductoCreateRequest request) {
+
+<span class="nc" id="L67">        return ResponseEntity</span>
+<span class="nc" id="L68">                .status(HttpStatus.CREATED)</span>
+<span class="nc" id="L69">                .body(productoService.crearProducto(request));</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;ProductoResponse&gt; actualizarProducto(
+            @PathVariable Integer id,
+            @Valid @RequestBody ProductoUpdateRequest request) {
+
+<span class="nc" id="L77">        return ResponseEntity.ok(</span>
+<span class="nc" id="L78">                productoService.actualizarProducto(id, request)</span>
+        );
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; eliminarProducto(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L86">        productoService.eliminarProducto(id);</span>
+
+<span class="nc" id="L88">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsuarioService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.usuario</a> &gt; <span class="el_source">UsuarioService.java</span></div><h1>UsuarioService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.usuario;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.usuario.UsuarioResponse;
+import com.without.without_backend.dto.usuario.UsuarioUpdateRequest;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.usuario.UsuarioMapper;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.Estado;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class UsuarioService implements UserDetailsService {
+
+    private final UsuarioRepository repository;
+    private final UsuarioMapper mapper;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+
+<span class="fc" id="L31">        return repository.findByCorreo(username)</span>
+<span class="pc" id="L32">                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;Usuario no encontrado&quot;));</span>
+    }
+
+    public List&lt;UsuarioResponse&gt; findAll() {
+
+<span class="nc" id="L37">        return repository.findAll()</span>
+<span class="nc" id="L38">                .stream()</span>
+<span class="nc" id="L39">                .map(mapper::toResponse)</span>
+<span class="nc" id="L40">                .toList();</span>
+    }
+
+    public UsuarioResponse findById(Integer id) {
+
+<span class="nc" id="L45">        Usuario usuario = repository.findById(id)</span>
+<span class="nc" id="L46">                .orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L48">        return mapper.toResponse(usuario);</span>
+    }
+
+    @Transactional
+    public UsuarioResponse actualizar(Integer id, UsuarioUpdateRequest request) {
+
+<span class="nc" id="L54">        Usuario usuario = repository.findById(id)</span>
+<span class="nc" id="L55">                .orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        if (!usuario.getCorreo().equals(request.correo())</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">                &amp;&amp; repository.findByCorreo(request.correo()).isPresent()) {</span>
+
+<span class="nc" id="L60">            throw new IllegalArgumentException(&quot;El correo ya está registrado&quot;);</span>
+        }
+
+<span class="nc" id="L63">        usuario.setCorreo(request.correo());</span>
+<span class="nc" id="L64">        usuario = repository.save(usuario);</span>
+
+<span class="nc" id="L66">        return mapper.toResponse(usuario);</span>
+    }
+
+    @Transactional
+    public UsuarioResponse actualizarMe(
+            String correoActual,
+            UsuarioUpdateRequest request) {
+
+<span class="nc" id="L74">        Usuario usuario = repository.findByCorreo(correoActual)</span>
+<span class="nc" id="L75">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L76">                        new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        if (!usuario.getCorreo().equals(request.correo())</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">                &amp;&amp; repository.findByCorreo(request.correo()).isPresent()) {</span>
+
+<span class="nc" id="L81">            throw new IllegalArgumentException(&quot;El correo ya está registrado&quot;);</span>
+        }
+
+<span class="nc" id="L84">        usuario.setCorreo(request.correo());</span>
+
+<span class="nc" id="L86">        return mapper.toResponse(usuario);</span>
+    }
+
+    @Transactional
+    public void desactivar(Integer id) {
+
+<span class="nc" id="L92">        Usuario usuario = repository.findById(id)</span>
+<span class="nc" id="L93">                .orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L95">        usuario.setEstado(Estado.INACTIVO);</span>
+
+<span class="nc" id="L97">        repository.save(usuario);</span>
+<span class="nc" id="L98">    }</span>
+
+    public UsuarioResponse me(String correo) {
+
+<span class="nc" id="L102">        Usuario usuario = repository.findByCorreo(correo).orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+<span class="nc" id="L103">        return mapper.toResponse(usuario);</span>
+
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

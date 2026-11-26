@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package com.without.without_backend.config;
+
+import java.util.Arrays;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.without.without_backend.components.JwtAuthFilter;
+
+import lombok.RequiredArgsConstructor;
+
+@Configuration
+@EnableWebSecurity 
+@RequiredArgsConstructor 
+ 
+public class SecurityConfig {
+    private final JwtAuthFilter filter;
+    @Value(&quot;${application.auth.cookie-secure:true}&quot;)
+    private boolean cookieSecure;
+    @Value(&quot;${application.auth.allowed-origins:http://127.0.0.1:3000,http://localhost:4200,http://localhost:5173}&quot;)
+    private String allowedOrigins;
+
+    @Bean
+    AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+<span class="fc" id="L40">        return configuration.getAuthenticationManager();</span>
+    }
+
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+<span class="fc" id="L45">        http</span>
+<span class="fc" id="L46">            .csrf(csrf -&gt; csrf</span>
+<span class="fc" id="L47">                .csrfTokenRepository(csrfTokenRepository())</span>
+<span class="fc" id="L48">                .requireCsrfProtectionMatcher(request -&gt;</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">                    request.getRequestURI().substring(request.getContextPath().length()).startsWith(&quot;/auth/&quot;)</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">                    &amp;&amp; !Arrays.asList(&quot;GET&quot;, &quot;HEAD&quot;, &quot;OPTIONS&quot;, &quot;TRACE&quot;).contains(request.getMethod())))</span>
+<span class="fc" id="L51">            .cors(Customizer.withDefaults())</span>
+<span class="fc" id="L52">            .logout(logout -&gt; logout.disable())</span>
+<span class="fc" id="L53">            .exceptionHandling(errors -&gt; errors</span>
+<span class="fc" id="L54">                .authenticationEntryPoint((request, response, exception) -&gt; {</span>
+<span class="fc" id="L55">                    response.setStatus(401);</span>
+<span class="fc" id="L56">                    response.setContentType(&quot;application/json&quot;);</span>
+<span class="fc" id="L57">                    response.getWriter().write(&quot;{\&quot;message\&quot;:\&quot;Autenticacion requerida\&quot;}&quot;);</span>
+<span class="fc" id="L58">                }))</span>
+<span class="fc" id="L59">            .authorizeHttpRequests(auth -&gt; auth</span>
+
+<span class="fc" id="L61">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/cuenta/clave&quot;).authenticated()</span>
+
+                //ENDPOINTS PUBLICOS - AUTENTICACIÓN
+<span class="fc" id="L64">                .requestMatchers(HttpMethod.POST, &quot;/auth/login&quot;).permitAll()</span>
+<span class="fc" id="L65">                .requestMatchers(HttpMethod.POST, &quot;/auth/refresh-token&quot;).permitAll()</span>
+<span class="fc" id="L66">                .requestMatchers(HttpMethod.GET, &quot;/auth/csrf&quot;).permitAll()</span>
+<span class="fc" id="L67">                .requestMatchers(HttpMethod.POST, &quot;/auth/logout&quot;).permitAll()</span>
+<span class="fc" id="L68">                .requestMatchers(&quot;/prueba/**&quot;).permitAll()</span>
+
+
+                // ========================================================
+                // USUARIOS
+                // Consultar mi usuario
+<span class="fc" id="L74">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/usuarios/me&quot;)</span>
+<span class="fc" id="L75">                    .authenticated()</span>
+                // Actualizar mi propio correo
+<span class="fc" id="L77">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/usuarios/me&quot;)</span>
+<span class="fc" id="L78">                    .authenticated()</span>
+                // Listar usuarios
+<span class="fc" id="L80">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/usuarios&quot;)</span>
+<span class="fc" id="L81">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+                // Consultar usuario por ID
+<span class="fc" id="L83">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/usuarios/*&quot;)</span>
+<span class="fc" id="L84">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+                // Actualizar usuario por ID
+<span class="fc" id="L86">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/usuarios/*&quot;)</span>
+<span class="fc" id="L87">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // Desactivar usuario
+<span class="fc" id="L89">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/usuarios/*&quot;)</span>
+<span class="fc" id="L90">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // =========================================================
+                
+                
+                
+                // =========================================================
+                // CONDUCTORES
+                // Listar todos los conductores
+<span class="fc" id="L98">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/conductores/me&quot;)</span>
+<span class="fc" id="L99">                    .hasRole(&quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L101">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/conductores&quot;)</span>
+<span class="fc" id="L102">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Listar conductores activos
+<span class="fc" id="L105">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/conductores/activos&quot;)</span>
+<span class="fc" id="L106">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // Buscar conductor por ID
+<span class="fc" id="L109">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/conductores/*&quot;)</span>
+<span class="fc" id="L110">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar conductor activo por ID
+<span class="fc" id="L113">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/conductores/*/activo&quot;)</span>
+<span class="fc" id="L114">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // Crear conductor
+<span class="fc" id="L117">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/conductores&quot;)</span>
+<span class="fc" id="L118">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Actualizar conductor
+<span class="fc" id="L121">                .requestMatchers(HttpMethod.PUT, &quot;/api/v1/conductores/*&quot;)</span>
+<span class="fc" id="L122">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Desactivar conductor
+<span class="fc" id="L125">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/conductores/*&quot;)</span>
+<span class="fc" id="L126">                    .hasRole(&quot;ADMIN&quot;)          </span>
+                // =========================================================
+                
+
+                // =========================================================
+                // PROGRAMADORES
+                // Obtener mis propios datos
+<span class="fc" id="L133">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/programadores/me&quot;)</span>
+<span class="fc" id="L134">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+
+                // Listar todos los programadores
+<span class="fc" id="L137">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/programadores&quot;)</span>
+<span class="fc" id="L138">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Listar programadores activos
+<span class="fc" id="L141">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/programadores/activos&quot;)</span>
+<span class="fc" id="L142">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar programador por ID
+<span class="fc" id="L145">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/programadores/*&quot;)</span>
+<span class="fc" id="L146">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar programador activo por ID
+<span class="fc" id="L149">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/programadores/*/activo&quot;)</span>
+<span class="fc" id="L150">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Crear programador
+<span class="fc" id="L153">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/programadores&quot;)</span>
+<span class="fc" id="L154">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Actualizar programador
+<span class="fc" id="L157">                .requestMatchers(HttpMethod.PUT, &quot;/api/v1/programadores/*&quot;)</span>
+<span class="fc" id="L158">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Desactivar programador
+<span class="fc" id="L161">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/programadores/*&quot;)</span>
+<span class="fc" id="L162">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // =========================================================
+                                
+
+                // =========================================================
+                // TÉCNICOS
+                // Obtener mis propios datos
+<span class="fc" id="L170">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/tecnicos/me&quot;)</span>
+<span class="fc" id="L171">                    .hasRole(&quot;TECNICO&quot;)</span>
+
+                // Listar todos los técnicos
+<span class="fc" id="L174">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/tecnicos&quot;)</span>
+<span class="fc" id="L175">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Listar técnicos activos
+<span class="fc" id="L178">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/tecnicos/activos&quot;)</span>
+<span class="fc" id="L179">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar técnico por ID
+<span class="fc" id="L182">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/tecnicos/*&quot;)</span>
+<span class="fc" id="L183">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar técnico activo por ID
+<span class="fc" id="L186">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/tecnicos/*/activo&quot;)</span>
+<span class="fc" id="L187">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Crear técnico
+<span class="fc" id="L190">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/tecnicos&quot;)</span>
+<span class="fc" id="L191">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Actualizar técnico
+<span class="fc" id="L194">                .requestMatchers(HttpMethod.PUT, &quot;/api/v1/tecnicos/*&quot;)</span>
+<span class="fc" id="L195">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Desactivar técnico
+<span class="fc" id="L198">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/tecnicos/*&quot;)</span>
+<span class="fc" id="L199">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // =========================================================
+            
+                // =========================================================
+                // TRABAJADORES
+
+<span class="fc" id="L205">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/me&quot;)</span>
+<span class="fc" id="L206">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L208">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/trabajadores&quot;)</span>
+<span class="fc" id="L209">                    .hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L210">                .requestMatchers(HttpMethod.PUT, &quot;/api/v1/trabajadores/*&quot;)</span>
+<span class="fc" id="L211">                    .hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L212">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/trabajadores/*&quot;)</span>
+<span class="fc" id="L213">                    .hasRole(&quot;ADMIN&quot;)</span>
+<span class="fc" id="L214">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/trabajadores/*/activar&quot;)</span>
+<span class="fc" id="L215">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+<span class="fc" id="L217">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores&quot;)</span>
+<span class="fc" id="L218">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L220">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/activos&quot;)</span>
+<span class="fc" id="L221">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L223">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/dni/*/activo&quot;)</span>
+<span class="fc" id="L224">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L226">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/dni/*&quot;)</span>
+<span class="fc" id="L227">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L229">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/*/activo&quot;)</span>
+<span class="fc" id="L230">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L232">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/trabajadores/*&quot;)</span>
+<span class="fc" id="L233">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+                // =========================================================
+
+
+
+
+                // =========================================================
+                // CLIENTES
+                // Registrar cliente
+<span class="fc" id="L242">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/clientes/register&quot;)</span>
+<span class="fc" id="L243">                    .permitAll()</span>
+
+                // Obtener mis propios datos
+<span class="fc" id="L246">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/clientes/me&quot;)</span>
+<span class="fc" id="L247">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // Actualizar mis propios datos
+<span class="fc" id="L250">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/clientes/me&quot;)</span>
+<span class="fc" id="L251">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // Listar todos los clientes
+<span class="fc" id="L254">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/clientes&quot;)</span>
+<span class="fc" id="L255">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Listar clientes activos
+<span class="fc" id="L258">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/clientes/activos&quot;)</span>
+<span class="fc" id="L259">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar cliente por ID
+<span class="fc" id="L262">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/clientes/*&quot;)</span>
+<span class="fc" id="L263">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Buscar cliente activo por ID
+<span class="fc" id="L266">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/clientes/*/activo&quot;)</span>
+<span class="fc" id="L267">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // Actualizar cliente por ID
+<span class="fc" id="L270">                .requestMatchers(HttpMethod.PUT, &quot;/api/v1/clientes/*&quot;)</span>
+<span class="fc" id="L271">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // Desactivar cliente
+<span class="fc" id="L274">                .requestMatchers(HttpMethod.DELETE, &quot;/api/v1/clientes/*&quot;)</span>
+<span class="fc" id="L275">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // =========================================================
+
+
+
+                // =========================================================
+                // PEDIDOS 
+                // CLIENTE: consultar sus propios pedidos
+<span class="fc" id="L283">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/pedidos/mis-pedidos&quot;)</span>
+<span class="fc" id="L284">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+<span class="fc" id="L286">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/pedidos/mis-pedidos/*&quot;)</span>
+<span class="fc" id="L287">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // CLIENTE: registrar un pedido
+<span class="fc" id="L290">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/pedidos&quot;)</span>
+<span class="fc" id="L291">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR: consultar todos los pedidos
+<span class="fc" id="L294">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/pedidos&quot;)</span>
+<span class="fc" id="L295">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR: consultar un pedido específico
+<span class="fc" id="L298">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/pedidos/*&quot;)</span>
+<span class="fc" id="L299">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // PROGRAMADOR: cambiar estado
+<span class="fc" id="L302">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/pedidos/*/estado&quot;)</span>
+<span class="fc" id="L303">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+
+                // ADMIN / PROGRAMADOR: cancelar pedido
+<span class="fc" id="L306">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/pedidos/*/cancelar&quot;)</span>
+<span class="fc" id="L307">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;PROGRAMADOR&quot;)</span>
+                // =========================================================
+
+
+
+                // =========================================================
+                // DETALLE PEDIDO
+                // CLIENTE: ver los detalles activos de su propio pedido
+<span class="fc" id="L315">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/pedidos/*/detalles&quot;)</span>
+<span class="fc" id="L316">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR:
+                // ver los detalles activos de cualquier pedido
+<span class="fc" id="L320">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/pedidos/*/detalles/activos&quot;)</span>
+<span class="fc" id="L321">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR:
+                // ver todos los detalles, incluidos los inactivos
+<span class="fc" id="L325">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/pedidos/*/detalles/todos&quot;)</span>
+<span class="fc" id="L326">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+                // CLIENTE: agregar un detalle a su propio pedido
+<span class="fc" id="L329">                .requestMatchers(HttpMethod.POST,&quot;/api/v1/pedidos/*/detalles&quot;)</span>
+<span class="fc" id="L330">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // CLIENTE: aumentar cantidad de un detalle de su propio pedido
+<span class="fc" id="L333">                .requestMatchers(HttpMethod.PATCH,&quot;/api/v1/pedidos/*/detalles/*/cantidad&quot;)</span>
+<span class="fc" id="L334">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // CLIENTE: cancelar un detalle de su propio pedido
+<span class="fc" id="L337">                .requestMatchers(HttpMethod.PATCH,&quot;/api/v1/pedidos/*/detalles/*/cancelar&quot;)</span>
+<span class="fc" id="L338">                    .hasRole(&quot;CLIENTE&quot;)</span>
+                // =========================================================
+
+
+                // =========================================================
+                // PRODUCTO
+                // ADMIN / ANALISTA:
+                // listar todos los productos
+<span class="fc" id="L346">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/productos&quot;)</span>
+<span class="fc" id="L347">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR / CLIENTE:
+                // listar productos activos disponibles
+<span class="fc" id="L351">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/productos/activos&quot;)</span>
+<span class="fc" id="L352">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CLIENTE&quot;)</span>
+
+                // ADMIN / ANALISTA:
+                // buscar producto por ID
+<span class="fc" id="L356">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/productos/*&quot;)</span>
+<span class="fc" id="L357">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR / CLIENTE:
+                // buscar producto activo por ID
+<span class="fc" id="L361">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/productos/*/activo&quot;)</span>
+<span class="fc" id="L362">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CLIENTE&quot;)</span>
+
+                // ADMIN:
+                // crear producto
+<span class="fc" id="L366">                .requestMatchers(HttpMethod.POST,&quot;/api/v1/productos&quot;)</span>
+<span class="fc" id="L367">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // ADMIN:
+                // actualizar producto
+<span class="fc" id="L371">                .requestMatchers(HttpMethod.PUT,&quot;/api/v1/productos/*&quot;)</span>
+<span class="fc" id="L372">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+                // ADMIN:
+                // desactivar producto
+<span class="fc" id="L376">                .requestMatchers(HttpMethod.DELETE,&quot;/api/v1/productos/*&quot;)</span>
+<span class="fc" id="L377">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // =========================================================
+
+       
+
+                // =========================================================
+                // SEGUIMIENTO PEDIDO
+                // CLIENTE: consultar seguimiento de su propio pedido
+<span class="fc" id="L385">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/pedidos/*/seguimiento&quot;)</span>
+<span class="fc" id="L386">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+                // ADMIN / ANALISTA / PROGRAMADOR:
+                // consultar seguimiento de cualquier pedido
+<span class="fc" id="L390">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/pedidos/*/seguimiento/todos&quot;)</span>
+<span class="fc" id="L391">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+                // =========================================================
+                                
+
+                // =========================================================
+                // CISTERNA
+<span class="fc" id="L397">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas&quot;)</span>
+<span class="fc" id="L398">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L400">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas/activas&quot;)</span>
+<span class="fc" id="L401">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L403">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas/placa/*&quot;)</span>
+<span class="fc" id="L404">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L406">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas/nombre/*&quot;)</span>
+<span class="fc" id="L407">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L409">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas/*/activa&quot;)</span>
+<span class="fc" id="L410">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L412">                .requestMatchers(HttpMethod.GET,&quot;/api/v1/cisternas/*&quot;)</span>
+<span class="fc" id="L413">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;)</span>
+
+<span class="fc" id="L415">                .requestMatchers(HttpMethod.POST,&quot;/api/v1/cisternas&quot;)</span>
+<span class="fc" id="L416">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+<span class="fc" id="L418">                .requestMatchers(HttpMethod.PUT,&quot;/api/v1/cisternas&quot;)</span>
+<span class="fc" id="L419">                    .hasRole(&quot;ADMIN&quot;)</span>
+
+<span class="fc" id="L421">                .requestMatchers(HttpMethod.DELETE,&quot;/api/v1/cisternas&quot;)</span>
+<span class="fc" id="L422">                    .hasRole(&quot;ADMIN&quot;)</span>
+                // =========================================================
+
+
+                // =========================================================
+                // FALLA
+<span class="fc" id="L428">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/fallas&quot;)</span>
+<span class="fc" id="L429">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L431">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/fallas/cisterna/*&quot;)</span>
+<span class="fc" id="L432">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L434">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/fallas&quot;)</span>
+<span class="fc" id="L435">                    .hasRole(&quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L437">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/fallas/estado&quot;)</span>
+<span class="fc" id="L438">                    .hasRole(&quot;TECNICO&quot;)</span>
+                // =========================================================
+
+
+                // =========================================================
+                // HISTORIAL MANTENIMIENTO
+<span class="fc" id="L444">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/historial&quot;)</span>
+<span class="fc" id="L445">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L447">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/historial/cisterna/*&quot;)</span>
+<span class="fc" id="L448">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L450">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/historial/nombre/*&quot;)</span>
+<span class="fc" id="L451">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L453">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/historial/fecha/*&quot;)</span>
+<span class="fc" id="L454">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L456">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/historial&quot;)</span>
+<span class="fc" id="L457">                    .hasRole(&quot;TECNICO&quot;)</span>
+                // =========================================================
+
+
+
+                // =========================================================
+                // ATENCION
+<span class="fc" id="L464">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones/asignadas&quot;, &quot;/api/v1/atenciones/asignadas/*&quot;)</span>
+<span class="fc" id="L465">                    .hasRole(&quot;CONDUCTOR&quot;)</span>
+<span class="fc" id="L466">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones/mis-atenciones&quot;)</span>
+<span class="fc" id="L467">                    .hasRole(&quot;CLIENTE&quot;)</span>
+
+<span class="fc" id="L469">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones&quot;)</span>
+<span class="fc" id="L470">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;TECNICO&quot;)</span>
+
+<span class="fc" id="L472">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones/estado&quot;)</span>
+<span class="fc" id="L473">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+<span class="fc" id="L475">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones/pedido/*&quot;)</span>
+<span class="fc" id="L476">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+<span class="fc" id="L478">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/atenciones/*&quot;)</span>
+<span class="fc" id="L479">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;)</span>
+
+<span class="fc" id="L481">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/atenciones&quot;)</span>
+<span class="fc" id="L482">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+
+<span class="fc" id="L484">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/atenciones/*/iniciar&quot;)</span>
+<span class="fc" id="L485">                    .hasRole(&quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L487">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/atenciones/*/finalizar&quot;)</span>
+<span class="fc" id="L488">                    .hasRole(&quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L490">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/atenciones/*/cancelar&quot;)</span>
+<span class="fc" id="L491">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+<span class="fc" id="L492">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/atenciones/*&quot;)</span>
+<span class="fc" id="L493">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+                // =========================================================
+
+
+
+                // =========================================================
+                // ALERTAS
+<span class="fc" id="L500">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/alertas&quot;)</span>
+<span class="fc" id="L501">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L503">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/alertas/atencion/*&quot;)</span>
+<span class="fc" id="L504">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L506">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/alertas/estado&quot;)</span>
+<span class="fc" id="L507">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L509">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/alertas/tipo&quot;)</span>
+<span class="fc" id="L510">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L512">                .requestMatchers(HttpMethod.GET, &quot;/api/v1/alertas/*&quot;)</span>
+<span class="fc" id="L513">                    .hasAnyRole(&quot;ADMIN&quot;, &quot;ANALISTA&quot;, &quot;PROGRAMADOR&quot;, &quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L515">                .requestMatchers(HttpMethod.POST, &quot;/api/v1/alertas&quot;)</span>
+<span class="fc" id="L516">                    .hasRole(&quot;CONDUCTOR&quot;)</span>
+
+<span class="fc" id="L518">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/alertas/*/revisar&quot;)</span>
+<span class="fc" id="L519">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+
+<span class="fc" id="L521">                .requestMatchers(HttpMethod.PATCH, &quot;/api/v1/alertas/*/atender&quot;)</span>
+<span class="fc" id="L522">                    .hasRole(&quot;PROGRAMADOR&quot;)</span>
+                // =========================================================
+
+<span class="fc" id="L525">                .anyRequest()</span>
+<span class="fc" id="L526">                    .authenticated()</span>
+            )
+<span class="fc" id="L528">            .sessionManagement(sess -&gt; sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
+<span class="fc" id="L529">            .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class);</span>
+
+<span class="fc" id="L531">        return http.build();</span>
+    }
+
+    @Bean
+    CookieCsrfTokenRepository csrfTokenRepository() {
+<span class="fc" id="L536">        CookieCsrfTokenRepository repository = new CookieCsrfTokenRepository();</span>
+<span class="fc" id="L537">        repository.setCookiePath(&quot;/auth&quot;);</span>
+<span class="fc" id="L538">        repository.setCookieCustomizer(cookie -&gt; cookie.httpOnly(true).secure(cookieSecure).sameSite(&quot;Strict&quot;));</span>
+<span class="fc" id="L539">        return repository;</span>
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+<span class="fc" id="L544">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    UrlBasedCorsConfigurationSource corsConfigurationSource() {
+<span class="fc" id="L549">        CorsConfiguration configuration = new CorsConfiguration();</span>
+<span class="fc" id="L550">        configuration.setAllowedOrigins(Arrays.stream(allowedOrigins.split(&quot;,&quot;)).map(origin -&gt; origin.trim()).toList());</span>
+<span class="fc" id="L551">        configuration.setAllowedMethods(Arrays.asList(&quot;GET&quot;, &quot;POST&quot;, &quot;PUT&quot;, &quot;DELETE&quot;, &quot;OPTIONS&quot;, &quot;PATCH&quot;));</span>
+<span class="fc" id="L552">        configuration.setAllowedHeaders(Arrays.asList(&quot;*&quot;));</span>
+<span class="fc" id="L553">        configuration.setAllowCredentials(true);</span>
+<span class="fc" id="L554">        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();</span>
+<span class="fc" id="L555">        source.registerCorsConfiguration(&quot;/**&quot;, configuration);</span>
+<span class="fc" id="L556">        return source;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

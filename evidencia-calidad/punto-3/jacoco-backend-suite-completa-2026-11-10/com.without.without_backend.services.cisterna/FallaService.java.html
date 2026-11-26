@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FallaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.cisterna</a> &gt; <span class="el_source">FallaService.java</span></div><h1>FallaService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.cisterna;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+
+import com.without.without_backend.dto.cisterna.falla.CambiarEstadoFallaRequest;
+import com.without.without_backend.dto.cisterna.falla.FallaRequest;
+import com.without.without_backend.dto.cisterna.falla.FallaResponse;
+import com.without.without_backend.entities.cisterna.Cisterna;
+import com.without.without_backend.entities.cisterna.Falla;
+import com.without.without_backend.entities.trabajador.Tecnico;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.cisterna.FallaMapper;
+import com.without.without_backend.repositories.cisterna.CisternaRepository;
+import com.without.without_backend.repositories.cisterna.FallaRepository;
+import com.without.without_backend.repositories.trabajador.TecnicoRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.cisterna.EstadoFalla;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class FallaService {
+
+    private final FallaRepository repository;
+    private final CisternaRepository cisternaRepository;
+    private final TecnicoRepository tecnicoRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final FallaMapper mapper;
+
+    public List&lt;FallaResponse&gt; listar() {
+<span class="nc" id="L36">        return repository.findAll()</span>
+<span class="nc" id="L37">                .stream()</span>
+<span class="nc" id="L38">                .map(mapper::toDto)</span>
+<span class="nc" id="L39">                .toList();</span>
+    }
+
+    public List&lt;FallaResponse&gt; findByCisternaId(Integer idCisterna) {
+
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (!cisternaRepository.existsById(idCisterna)) {</span>
+<span class="nc" id="L45">            throw new NoSuchElementException(&quot;La cisterna no existe&quot;);</span>
+        }
+
+<span class="nc" id="L48">        return repository</span>
+<span class="nc" id="L49">                .findByCisterna_IdCisterna(idCisterna)</span>
+<span class="nc" id="L50">                .stream()</span>
+<span class="nc" id="L51">                .map(mapper::toDto)</span>
+<span class="nc" id="L52">                .toList();</span>
+    }
+
+    @Transactional
+    public FallaResponse crear(
+            FallaRequest request,
+            String correo) {
+
+<span class="fc" id="L60">        Usuario usuario = usuarioRepository</span>
+<span class="fc" id="L61">                .findByCorreo(correo)</span>
+<span class="fc" id="L62">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L63">                        new NoSuchElementException(</span>
+<span class="fc" id="L64">                                &quot;Usuario no encontrado&quot;));</span>
+
+<span class="fc" id="L66">        Tecnico tecnico = tecnicoRepository</span>
+<span class="fc" id="L67">                .findByTrabajadorUsuario(usuario)</span>
+<span class="fc" id="L68">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L69">                        new NoSuchElementException(</span>
+<span class="fc" id="L70">                                &quot;Técnico no encontrado&quot;));</span>
+
+<span class="fc" id="L72">        Cisterna cisterna = cisternaRepository</span>
+<span class="fc" id="L73">                .findById(request.idCisterna())</span>
+<span class="fc" id="L74">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L75">                        new NoSuchElementException(</span>
+<span class="fc" id="L76">                                &quot;La cisterna no existe&quot;));</span>
+
+<span class="fc" id="L78">        Falla falla = mapper.toEntity(request);</span>
+
+<span class="fc" id="L80">        falla.setCisterna(cisterna);</span>
+<span class="fc" id="L81">        falla.setTecnico(tecnico);</span>
+<span class="fc" id="L82">        falla.setEstado(EstadoFalla.PENDIENTE);</span>
+
+<span class="fc" id="L84">        Falla guardada = repository.save(falla);</span>
+
+<span class="fc" id="L86">        return mapper.toDto(guardada);</span>
+    }
+
+    @Transactional
+    public FallaResponse cambiarEstado(
+            CambiarEstadoFallaRequest request) {
+
+<span class="fc" id="L93">        Falla falla = repository</span>
+<span class="fc" id="L94">                .findById(request.idFalla())</span>
+<span class="fc" id="L95">                .orElseThrow(() -&gt;</span>
+<span class="fc" id="L96">                        new NoSuchElementException(</span>
+<span class="fc" id="L97">                                &quot;La falla no existe&quot;));</span>
+
+<span class="fc" id="L99">        EstadoFalla estadoActual = falla.getEstado();</span>
+<span class="fc" id="L100">        EstadoFalla nuevoEstado = request.estado();</span>
+
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (nuevoEstado.getOrden()</span>
+<span class="fc" id="L103">                != estadoActual.getOrden() + 1) {</span>
+
+<span class="fc" id="L105">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L106">                    &quot;El estado de la falla debe avanzar de forma secuencial&quot;);</span>
+        }
+
+<span class="fc" id="L109">        falla.setEstado(nuevoEstado);</span>
+
+<span class="fc" id="L111">        Falla actualizada = repository.save(falla);</span>
+
+<span class="fc" id="L113">        return mapper.toDto(actualizada);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

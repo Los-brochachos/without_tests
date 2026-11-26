@@ -1,0 +1,200 @@
+[
+  {
+    "route": "inicio",
+    "version": "4.11.0",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "targets": [
+          [
+            ".mb-3.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".mb-12 > .hover\\:text-\\[\\#002d54\\][routerlink=\"/productos\"][href$=\"productos\"]"
+          ],
+          [
+            ".gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".mt-9.hover\\:text-\\[\\#002d54\\][routerlink=\"/productos\"]"
+          ]
+        ],
+        "description": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 4
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "route": "nosotros",
+    "version": "4.11.0",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 6,
+        "targets": [
+          [
+            ".mb-14 > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".mb-12 > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(1) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(2) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(3) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".lg\\:py-24.bg-\\[\\#f4f7fb\\].py-20 > .max-w-7xl.mx-auto > .text-center.max-w-3xl.mx-auto > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ]
+        ],
+        "description": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passes": 34
+  },
+  {
+    "route": "contacto",
+    "version": "4.11.0",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "targets": [
+          [
+            ".text-slate-400"
+          ],
+          [
+            ".bg-\\[\\#f4f7fb\\].py-20.lg\\:py-28 > .gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".mt-9.font-semibold.text-\\[\\#0077cc\\]"
+          ],
+          [
+            ".md\\:ml-auto"
+          ]
+        ],
+        "description": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passes": 39
+  },
+  {
+    "route": "productos",
+    "version": "4.11.0",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 6,
+        "targets": [
+          [
+            "#gases > .max-w-7xl.mx-auto > .mb-14.max-w-3xl > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(1) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(2) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(3) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(4) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            "#equipos > .gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ]
+        ],
+        "description": "Elements must meet minimum color contrast ratio thresholds"
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passes": 33
+  },
+  {
+    "route": "login",
+    "version": "4.11.0",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 1
+      }
+    ],
+    "passes": 39
+  },
+  {
+    "route": "register",
+    "version": "4.11.0",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "targets": [
+          [
+            ".text-blue-200\\/60"
+          ],
+          [
+            ".text-slate-400"
+          ]
+        ],
+        "description": "Elements must meet minimum color contrast ratio thresholds"
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1,
+        "targets": [
+          [
+            "aside"
+          ]
+        ],
+        "description": "Aside should not be contained in another landmark"
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 6
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ],
+    "passes": 39
+  }
+]

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DatabaseSeeder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.config.seed</a> &gt; <span class="el_source">DatabaseSeeder.java</span></div><h1>DatabaseSeeder.java</h1><pre class="source lang-java linenums">package com.without.without_backend.config.seed;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import com.without.without_backend.entities.atencion.*;
+import com.without.without_backend.entities.cisterna.*;
+import com.without.without_backend.entities.cliente.Cliente;
+import com.without.without_backend.entities.documento.*;
+import com.without.without_backend.entities.pedido.*;
+import com.without.without_backend.entities.trabajador.*;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.utils.*;
+import com.without.without_backend.utils.atencion.*;
+import com.without.without_backend.utils.cisterna.EstadoFalla;
+import com.without.without_backend.utils.pedido.*;
+import com.without.without_backend.utils.trabajador.*;
+import jakarta.persistence.EntityManager;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+/** Datos ficticios para una base de desarrollo vacia. */
+@Component
+@Profile(&quot;dev&quot;)
+@RequiredArgsConstructor
+<span class="fc" id="L34">@Slf4j</span>
+public class DatabaseSeeder implements CommandLineRunner {
+    private final PasswordEncoder passwordEncoder;
+    private final EntityManager entityManager;
+<span class="fc" id="L38">    private static final List&lt;Class&lt;?&gt;&gt; ENTIDADES = List.of(</span>
+<span class="fc" id="L39">        Usuario.class, Cliente.class, Trabajador.class, Conductor.class, Programador.class,</span>
+<span class="fc" id="L40">        Tecnico.class, Cisterna.class, Producto.class, Pedido.class, DetallePedido.class,</span>
+<span class="fc" id="L41">        SeguimientoPedido.class, Atencion.class, Alerta.class, Falla.class,</span>
+<span class="fc" id="L42">        HistorialMantenimiento.class, Factura.class, GuiaRemision.class);</span>
+
+    @Override
+    @Transactional
+    public void run(String... args) {
+<span class="fc bfc" id="L47" title="All 2 branches covered.">        for (Class&lt;?&gt; entidad : ENTIDADES) {</span>
+<span class="fc" id="L48">            Long cantidad = entityManager.createQuery(</span>
+<span class="fc" id="L49">                &quot;select count(e) from &quot; + entidad.getSimpleName() + &quot; e&quot;, Long.class).getSingleResult();</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">            if (cantidad &gt; 0) {</span>
+<span class="fc" id="L51">                log.info(&quot;Seeder omitido: {} ya contiene datos. La carga requiere tablas vacias.&quot;, entidad.getSimpleName());</span>
+<span class="fc" id="L52">                return;</span>
+            }
+        }
+<span class="fc" id="L55">        LocalDateTime ahora = LocalDateTime.now(ZoneId.of(&quot;America/Lima&quot;));</span>
+<span class="fc" id="L56">        LocalDate hoy = ahora.toLocalDate();</span>
+<span class="fc" id="L57">        String password = passwordEncoder.encode(&quot;without1234*&quot;);</span>
+<span class="fc" id="L58">        trabajador(&quot;admin&quot;, RolesEnum.ADMIN, &quot;Andrea&quot;, &quot;Torres&quot;, 1, password, hoy);</span>
+<span class="fc" id="L59">        trabajador(&quot;analista&quot;, RolesEnum.ANALISTA, &quot;Luis&quot;, &quot;Ramos&quot;, 2, password, hoy);</span>
+<span class="fc" id="L60">        List&lt;Conductor&gt; conductores = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L61">        List&lt;Programador&gt; programadores = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L62">        List&lt;Tecnico&gt; tecnicos = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L63">        String[] nombres = {&quot;Carlos&quot;, &quot;Maria&quot;, &quot;Jorge&quot;, &quot;Lucia&quot;, &quot;Pedro&quot;};</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc" id="L65">            conductores.add(guardar(Conductor.builder()</span>
+<span class="fc" id="L66">                .trabajador(trabajador(&quot;conductor&quot; + (i + 1), RolesEnum.CONDUCTOR, nombres[i], &quot;Quispe&quot;, 10 + i, password, hoy))</span>
+<span class="fc" id="L67">                .licenciaConducir(&quot;Q&quot; + (70000000 + i)).categoriaLicencia(CategoriaLicencia.A_IIIC)</span>
+<span class="fc" id="L68">                .fechaVencimientoLicencia(hoy.plusYears(3)).build()));</span>
+<span class="fc" id="L69">            programadores.add(guardar(Programador.builder()</span>
+<span class="fc" id="L70">                .trabajador(trabajador(&quot;programador&quot; + (i + 1), RolesEnum.PROGRAMADOR, nombres[i], &quot;Flores&quot;, 20 + i, password, hoy))</span>
+<span class="fc" id="L71">                .nivelIngles(NivelIngles.B2).turno(Turno.values()[i % Turno.values().length]).build()));</span>
+<span class="fc" id="L72">            tecnicos.add(guardar(Tecnico.builder()</span>
+<span class="fc" id="L73">                .trabajador(trabajador(&quot;tecnico&quot; + (i + 1), RolesEnum.TECNICO, nombres[i], &quot;Medina&quot;, 30 + i, password, hoy))</span>
+<span class="fc" id="L74">                .especialidad(EspecialidadTecnico.values()[i]).nivelTecnico(NivelTecnico.values()[i % NivelTecnico.values().length]).build()));</span>
+        }
+<span class="fc" id="L76">        List&lt;Cliente&gt; clientes = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L77">        String[] empresas = {&quot;Clinica Demo Lima SAC&quot;, &quot;Metalurgica Demo Sur SAC&quot;, &quot;Alimentos Demo Peru SAC&quot;,</span>
+<span class="fc" id="L78">            &quot;Laboratorio Demo Andino SAC&quot;, &quot;Hospital Demo Norte SAC&quot;};</span>
+<span class="fc" id="L79">        List&lt;Cisterna&gt; cisternas = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L80">        List&lt;Producto&gt; productos = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L81">        String[] gases = {&quot;Oxigeno medicinal&quot;, &quot;Oxigeno industrial&quot;, &quot;Nitrogeno&quot;, &quot;Argon&quot;, &quot;Dioxido de carbono&quot;};</span>
+<span class="fc" id="L82">        String[] precios = {&quot;8.50&quot;, &quot;6.20&quot;, &quot;4.80&quot;, &quot;15.00&quot;, &quot;5.50&quot;};</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        for (int i = 0; i &lt; 5; i++) {</span>
+<span class="fc" id="L84">            clientes.add(guardar(Cliente.builder().ruc(&quot;2090000000&quot; + (i + 1)).razonSocial(empresas[i])</span>
+<span class="fc" id="L85">                .direccion(&quot;Av. Industrial &quot; + (100 + i) + &quot;, Lima&quot;).telefono(&quot;91000000&quot; + (i + 1))</span>
+<span class="fc" id="L86">                .usuario(usuario(&quot;cliente&quot; + (i + 1), RolesEnum.CLIENTE, password)).build()));</span>
+<span class="fc" id="L87">            cisternas.add(guardar(Cisterna.builder().nombre(&quot;Cisterna Demo &quot; + (i + 1)).placa(&quot;DEM-10&quot; + i)</span>
+<span class="fc" id="L88">                .capacidad(new BigDecimal(&quot;20000.00&quot;)).estado(Estado.ACTIVO).build()));</span>
+<span class="fc" id="L89">            productos.add(guardar(Producto.builder().nombre(gases[i]).tipoGas(gases[i]).unidadMedida(&quot;m3&quot;)</span>
+<span class="fc" id="L90">                .precioUnitario(new BigDecimal(precios[i])).estado(Estado.ACTIVO).build()));</span>
+        }
+<span class="fc" id="L92">        Cisterna enMantenimiento = guardar(Cisterna.builder().nombre(&quot;Cisterna Demo Mantenimiento&quot;)</span>
+<span class="fc" id="L93">            .placa(&quot;DEM-105&quot;).capacidad(new BigDecimal(&quot;20000.00&quot;)).estado(Estado.INACTIVO).build());</span>
+        // Cinco escenarios por cliente, con recursos distintos y sin cruces activos.
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        for (int i = 0; i &lt; clientes.size() * 5; i++) {</span>
+<span class="fc" id="L96">            int cliente = i / 5;</span>
+<span class="fc" id="L97">            EstadoPedido estado = EstadoPedido.values()[i % 5];</span>
+<span class="fc" id="L98">            LocalDateTime registro = hoy.minusDays(12 + cliente).atTime(8, 0);</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">            LocalDateTime traslado = estado == EstadoPedido.EN_PREPARACION ? hoy.plusDays(1 + cliente).atTime(9, 0)</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">                : estado == EstadoPedido.DESPACHADO ? ahora.minusHours(1)</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">                : estado == EstadoPedido.ENTREGADO ? hoy.minusDays(2 + cliente).atTime(9, 0)</span>
+<span class="fc" id="L102">                : hoy.plusDays(3 + cliente).atTime(9, 0);</span>
+<span class="fc" id="L103">            Pedido pedido = guardar(Pedido.builder().cliente(clientes.get(cliente)).fechaRegistro(registro.toLocalDate())</span>
+<span class="fc" id="L104">                .fechaEntregaEstimada(traslado.toLocalDate()).prioridad(PrioridadPedido.values()[i % 3]).estado(estado).build());</span>
+<span class="fc" id="L105">            Producto producto = productos.get(i % 5);</span>
+<span class="fc" id="L106">            DetallePedido detalle = guardar(DetallePedido.builder().pedido(pedido).producto(producto)</span>
+<span class="fc" id="L107">                .cantidad(new BigDecimal(&quot;1500.00&quot;)).precioUnitario(producto.getPrecioUnitario())</span>
+<span class="fc" id="L108">                .estado(Estado.ACTIVO).build());</span>
+<span class="fc" id="L109">            pedido.setDetalles(List.of(detalle));</span>
+<span class="fc" id="L110">            seguimiento(pedido, EstadoPedido.RECIBIDO, registro);</span>
+<span class="fc bfc" id="L111" title="All 2 branches covered.">            if (estado == EstadoPedido.CANCELADO) {</span>
+<span class="fc" id="L112">                seguimiento(pedido, EstadoPedido.EN_PREPARACION, registro.plusHours(1));</span>
+<span class="fc" id="L113">                visitaCancelada(pedido, conductores.get(cliente), programadores.get(cliente),</span>
+<span class="fc" id="L114">                    cisternas.get(cliente), registro.plusDays(2));</span>
+<span class="fc" id="L115">                seguimiento(pedido, estado, registro.plusHours(2));</span>
+<span class="fc" id="L116">            } else {</span>
+<span class="fc" id="L117">                List&lt;EstadoPedido&gt; flujo = List.of(EstadoPedido.RECIBIDO, EstadoPedido.EN_PREPARACION,</span>
+<span class="fc" id="L118">                    EstadoPedido.DESPACHADO, EstadoPedido.ENTREGADO);</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">                for (EstadoPedido paso : flujo.subList(1, flujo.size())) {</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">                    if (flujo.indexOf(paso) &lt;= flujo.indexOf(estado)) {</span>
+<span class="fc bfc" id="L121" title="All 2 branches covered.">                        seguimiento(pedido, paso, paso == EstadoPedido.EN_PREPARACION ? registro.plusHours(2)</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">                            : paso == EstadoPedido.DESPACHADO ? traslado : traslado.plusHours(3));</span>
+                    }
+                }
+            }
+<span class="fc bfc" id="L126" title="All 2 branches covered.">            if (estado == EstadoPedido.EN_PREPARACION) {</span>
+<span class="fc" id="L127">                visitaCancelada(pedido, conductores.get(cliente), programadores.get(cliente),</span>
+<span class="fc" id="L128">                    cisternas.get(cliente), registro.plusDays(2));</span>
+<span class="fc" id="L129">                seguimiento(pedido, EstadoPedido.RECIBIDO, registro.plusHours(3));</span>
+<span class="fc" id="L130">                seguimiento(pedido, EstadoPedido.EN_PREPARACION, registro.plusHours(4));</span>
+            }
+<span class="fc bfc" id="L132" title="All 6 branches covered.">            if (estado == EstadoPedido.EN_PREPARACION || estado == EstadoPedido.DESPACHADO || estado == EstadoPedido.ENTREGADO) {</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">                EstadoAtencion ea = estado == EstadoPedido.ENTREGADO ? EstadoAtencion.FINALIZADA</span>
+<span class="fc bfc" id="L134" title="All 2 branches covered.">                    : estado == EstadoPedido.DESPACHADO ? EstadoAtencion.EN_CURSO : EstadoAtencion.PROGRAMADA;</span>
+<span class="fc" id="L135">                Atencion atencion = guardar(Atencion.builder().pedido(pedido).conductor(conductores.get(cliente))</span>
+<span class="fc" id="L136">                    .programador(programadores.get(cliente)).cisterna(cisternas.get(cliente))</span>
+<span class="fc" id="L137">                    .fechaInicioProgramada(traslado).fechaFinProgramada(traslado.plusHours(3))</span>
+<span class="fc bfc" id="L138" title="All 2 branches covered.">                    .fechaInicio(ea == EstadoAtencion.PROGRAMADA ? null : traslado)</span>
+<span class="fc bfc" id="L139" title="All 2 branches covered.">                    .fechaFin(ea == EstadoAtencion.FINALIZADA ? traslado.plusHours(3) : null)</span>
+<span class="fc" id="L140">                    .estado(ea).observaciones(&quot;Entrega de demostracion&quot;).build());</span>
+<span class="fc bfc" id="L141" title="All 2 branches covered.">                if (ea != EstadoAtencion.PROGRAMADA) guardar(Alerta.builder().atencion(atencion).tipo(TipoAlerta.RETRASO)</span>
+<span class="fc" id="L142">                    .mensaje(&quot;Demora reportada en ruta de demostracion&quot;)</span>
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">                    .fechaHora(ea == EstadoAtencion.PROGRAMADA ? ahora : traslado.plusMinutes(15))</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">                    .estado(ea == EstadoAtencion.FINALIZADA ? EstadoAlerta.ATENDIDA : EstadoAlerta.PENDIENTE).build());</span>
+            }
+            // RF05: documentos solo despues de finalizar la entrega.
+<span class="fc bfc" id="L147" title="All 2 branches covered.">            if (estado == EstadoPedido.ENTREGADO) {</span>
+<span class="fc" id="L148">                guardar(Factura.builder().pedido(pedido).numero(&quot;FDEM-&quot; + String.format(&quot;%08d&quot;, i + 1))</span>
+<span class="fc" id="L149">                    .fechaEmision(traslado.toLocalDate()).tipoComprobante(&quot;FACTURA&quot;).moneda(&quot;PEN&quot;).build());</span>
+<span class="fc" id="L150">                guardar(GuiaRemision.builder().pedido(pedido).numero(&quot;TDEM-&quot; + String.format(&quot;%08d&quot;, i + 1))</span>
+<span class="fc" id="L151">                    .fechaEmision(traslado.toLocalDate()).fechaInicioTraslado(traslado.toLocalDate())</span>
+<span class="fc" id="L152">                    .motivoTraslado(&quot;Venta&quot;).puntoPartida(&quot;Planta Demo, Callao&quot;)</span>
+<span class="fc" id="L153">                    .puntoLlegada(pedido.getCliente().getDireccion()).build());</span>
+            }
+        }
+        // Ocho fallas: tres pendientes y cinco con historial de mantenimiento.
+<span class="fc bfc" id="L157" title="All 2 branches covered.">        for (int i = 0; i &lt; 8; i++) {</span>
+<span class="fc" id="L158">            Falla falla = guardar(Falla.builder().cisterna(enMantenimiento).tecnico(tecnicos.get(i % tecnicos.size()))</span>
+<span class="fc" id="L159">                .descripcion(&quot;Revision de componente de prueba &quot; + (i + 1)).fechaHora(ahora.minusDays(10 - i))</span>
+<span class="fc" id="L160">                .estado(EstadoFalla.values()[i % EstadoFalla.values().length]).build());</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">            if (falla.getEstado() != EstadoFalla.PENDIENTE) {</span>
+<span class="fc" id="L162">                guardar(HistorialMantenimiento.builder().falla(falla).fecha(falla.getFechaHora().plusHours(2))</span>
+<span class="fc" id="L163">                    .descripcion(&quot;Inspeccion y ajuste del componente&quot;)</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">                    .resultado(falla.getEstado() == EstadoFalla.RESUELTA ? &quot;Reparacion completada&quot; : &quot;Reparacion en curso&quot;)</span>
+<span class="fc" id="L165">                    .observaciones(&quot;Registro de demostracion&quot;).costo(new BigDecimal(&quot;350.00&quot;)).build());</span>
+            }
+        }
+<span class="fc" id="L168">        entityManager.flush();</span>
+<span class="fc" id="L169">        log.info(&quot;Seeder de desarrollo: datos insertados en las 17 tablas de negocio.&quot;);</span>
+        // Los tokens se generan mediante el login real.
+<span class="fc" id="L171">    }</span>
+
+    private void visitaCancelada(Pedido pedido, Conductor conductor, Programador programador,
+            Cisterna cisterna, LocalDateTime inicio) {
+<span class="fc" id="L175">        guardar(Atencion.builder().pedido(pedido).conductor(conductor).programador(programador)</span>
+<span class="fc" id="L176">            .cisterna(cisterna).fechaInicioProgramada(inicio).fechaFinProgramada(inicio.plusHours(3))</span>
+<span class="fc" id="L177">            .estado(EstadoAtencion.CANCELADA)</span>
+<span class="fc" id="L178">            .observaciones(&quot;Visita cancelada antes de la salida; sin ejecucion real&quot;).build());</span>
+<span class="fc" id="L179">    }</span>
+
+    private Usuario usuario(String cuenta, RolesEnum rol, String password) {
+<span class="fc" id="L182">        return guardar(Usuario.builder().correo(cuenta + &quot;@without.example&quot;).contraseña(password)</span>
+<span class="fc" id="L183">            .estado(Estado.ACTIVO).rol(rol).build());</span>
+    }
+
+    private Trabajador trabajador(String cuenta, RolesEnum rol, String nombres, String apellidos,
+            int numero, String password, LocalDate hoy) {
+<span class="fc" id="L188">        return guardar(Trabajador.builder().usuario(usuario(cuenta, rol, password)).nombres(nombres).apellidos(apellidos)</span>
+<span class="fc" id="L189">            .dni(String.format(&quot;%08d&quot;, 90000000 + numero)).telefono(&quot;920000001&quot;).direccion(&quot;Av. Demo 123, Lima&quot;)</span>
+<span class="fc" id="L190">            .fechaIngreso(hoy.minusYears(2)).estado(Estado.ACTIVO).build());</span>
+    }
+
+    private void seguimiento(Pedido pedido, EstadoPedido estado, LocalDateTime fecha) {
+<span class="fc" id="L194">        guardar(SeguimientoPedido.builder().pedido(pedido).estado(estado).fechaHora(fecha)</span>
+<span class="fc" id="L195">            .observacion(&quot;Estado de demostracion: &quot; + estado.name()).build());</span>
+<span class="fc" id="L196">    }</span>
+
+    private &lt;T&gt; T guardar(T entidad) {
+<span class="fc" id="L199">        entityManager.persist(entidad);</span>
+<span class="fc" id="L200">        return entidad;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

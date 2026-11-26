@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.config</a> &gt; <span class="el_source">JwtConfig.java</span></div><h1>JwtConfig.java</h1><pre class="source lang-java linenums">package com.without.without_backend.config;
+
+import java.nio.charset.StandardCharsets;
+
+import javax.crypto.SecretKey;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import io.jsonwebtoken.Jwts;
+
+import io.jsonwebtoken.security.Keys;
+import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
+import jakarta.validation.constraints.Min;
+
+@Data
+<span class="fc" id="L20">@Slf4j</span>
+@Validated
+@Configuration
+@ConfigurationProperties(prefix = &quot;application.jwt&quot;)
+public class JwtConfig {
+  private String secretKey;
+  @Min(1)
+  private Integer accessTokenExpirationMinutes = 15;
+  @Min(1)
+  private Integer refreshTokenExpirationAfterDays = 30;
+
+  public long getTokenExpirationInMillis() {
+<span class="fc" id="L32">    return accessTokenExpirationMinutes * 60L * 1000;</span>
+  }
+
+  public long getRefreshTokenExpirationInMillis() {
+<span class="fc" id="L36">    return refreshTokenExpirationAfterDays * 24L * 60 * 60 * 1000;</span>
+  }
+
+  @Bean
+  SecretKey secretKey(Environment environment) {
+<span class="pc bpc" id="L41" title="2 of 4 branches missed.">    if (secretKey == null || secretKey.isBlank()) {</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">      if (environment.matchesProfiles(&quot;prod&quot;)) {</span>
+<span class="nc" id="L43">        throw new IllegalStateException(&quot;JWT_SECRET es obligatorio en produccion&quot;);</span>
+      }
+      // Clave efimera local: reiniciar invalida los JWT emitidos anteriormente.
+<span class="fc" id="L46">      log.warn(&quot;JWT_SECRET no configurado: se usa una clave efimera local; reiniciar invalida las sesiones.&quot;);</span>
+<span class="fc" id="L47">      return Jwts.SIG.HS256.key().build();</span>
+    }
+<span class="nc" id="L49">    return Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

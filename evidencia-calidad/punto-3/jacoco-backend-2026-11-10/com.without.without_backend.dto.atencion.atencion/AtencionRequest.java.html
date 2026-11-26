@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AtencionRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.dto.atencion.atencion</a> &gt; <span class="el_source">AtencionRequest.java</span></div><h1>AtencionRequest.java</h1><pre class="source lang-java linenums"><span class="nc" id="L1">package com.without.without_backend.dto.atencion.atencion;</span>
+
+import java.time.LocalDateTime;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+public record AtencionRequest(
+
+        @NotNull(message = &quot;El pedido es obligatorio&quot;)
+        Integer idPedido,
+
+        @NotNull(message = &quot;El conductor es obligatorio&quot;)
+        Integer idConductor,
+
+        @NotNull(message = &quot;La cisterna es obligatoria&quot;)
+        Integer idCisterna,
+
+        @NotNull(message = &quot;La fecha de inicio programada es obligatoria&quot;)
+        LocalDateTime fechaInicioProgramada,
+
+        @NotNull(message = &quot;La fecha de fin programada es obligatoria&quot;)
+        LocalDateTime fechaFinProgramada,
+
+        @Size(
+            max = 250,
+            message = &quot;Las observaciones no pueden superar los 250 caracteres&quot;
+        )
+        String observaciones
+
+) {}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

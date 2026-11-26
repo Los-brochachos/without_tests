@@ -1,0 +1,304 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/features/auth/register/register.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">app/features/auth/register</a> register.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/56</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/44</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/6</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/41</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputMaskModule } from 'primeng/inputmask';
+import { ButtonModule } from 'primeng/button';
+import { ClienteService } from '../../../core/services/cliente/cliente-service';
+&nbsp;
+@<span class="cstat-no" title="statement not covered" >Component({ selector: 'app-register', imports: [ReactiveFormsModule, RouterLink, InputTextModule, InputMaskModule, ButtonModule], templateUrl: './register.html' })</span>
+export <span class="cstat-no" title="statement not covered" >class Register {</span>
+  private readonly clientes = <span class="cstat-no" title="statement not covered" >inject(ClienteService);</span>
+  private readonly destroyRef = <span class="cstat-no" title="statement not covered" >inject(DestroyRef);</span>
+  readonly guardando = <span class="cstat-no" title="statement not covered" >signal(false);</span>
+  readonly registrado = <span class="cstat-no" title="statement not covered" >signal(false);</span>
+  readonly error = <span class="cstat-no" title="statement not covered" >signal('');</span>
+  readonly mostrarClave = <span class="cstat-no" title="statement not covered" >signal(false);</span>
+  readonly form = <span class="cstat-no" title="statement not covered" >inject(FormBuilder).nonNullable.group({</span>
+    ruc: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
+    razonSocial: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(100)]],
+    direccion: ['', Validators.maxLength(150)],
+    telefono: ['', Validators.pattern(/^(?:[1-8]\d{7}|9\d{8})$/)],
+    correo: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
+    contraseña: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100), Validators.pattern(/\S/)]],
+    confirmarContraseña: ['', Validators.required],
+  }, { <span class="fstat-no" title="function not covered" >validators: (c</span>ontrol: AbstractControl) =&gt; <span class="cstat-no" title="statement not covered" >control.get('contraseña')?.value === control.get('confirmarContraseña')?.value ? null : { clavesDistintas: true } }</span>);
+  readonly campos = <span class="cstat-no" title="statement not covered" >[</span>
+    { key: 'ruc', label: 'RUC', type: 'text', autocomplete: 'off', max: 11, placeholder: '11 dígitos', required: true },
+    { key: 'razonSocial', label: 'Razón social', type: 'text', autocomplete: 'organization', max: 100, placeholder: 'Nombre de la empresa', required: true },
+    { key: 'direccion', label: 'Dirección', type: 'text', autocomplete: 'street-address', max: 150, placeholder: 'Dirección de la empresa', required: false },
+    { key: 'telefono', label: 'Teléfono', type: 'tel', autocomplete: 'tel', max: 11, placeholder: '987 654 321', required: false },
+    { key: 'correo', label: 'Correo electrónico', type: 'email', autocomplete: 'email', max: 100, placeholder: 'correo@empresa.com', required: true },
+  ] as const;
+<span class="fstat-no" title="function not covered" >  invalido(c</span>ampo: string) { const c = <span class="cstat-no" title="statement not covered" >this.form.get(campo); <span class="cstat-no" title="statement not covered" >r</span>eturn !!c?.touched &amp;&amp; !!c.invalid; }</span>
+<span class="fstat-no" title="function not covered" >  mensaje(c</span>ampo: string): string {
+    const c = <span class="cstat-no" title="statement not covered" >this.form.get(campo);</span>
+<span class="cstat-no" title="statement not covered" >    if (c?.hasError('server')) <span class="cstat-no" title="statement not covered" >return c.getError('server');</span></span>
+<span class="cstat-no" title="statement not covered" >    if (c?.hasError('required')) <span class="cstat-no" title="statement not covered" >return 'Este campo es obligatorio.';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (campo === 'ruc') <span class="cstat-no" title="statement not covered" >return 'El RUC debe contener exactamente 11 dígitos.';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (campo === 'telefono') <span class="cstat-no" title="statement not covered" >return 'Ingresa un fijo de 8 dígitos con código de área, o un celular de 9 dígitos que comience con 9. Sin +51 ni cero inicial.';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (campo === 'correo' &amp;&amp; c?.hasError('email')) <span class="cstat-no" title="statement not covered" >return 'Ingresa un correo electrónico válido.';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (campo === 'contraseña') <span class="cstat-no" title="statement not covered" >return 'La contraseña debe tener entre 8 y 100 caracteres y no contener solo espacios.';</span></span>
+<span class="cstat-no" title="statement not covered" >    if (campo === 'razonSocial' &amp;&amp; c?.hasError('pattern')) <span class="cstat-no" title="statement not covered" >return 'Ingresa la razón social.';</span></span>
+<span class="cstat-no" title="statement not covered" >    return 'El texto supera la longitud permitida.';</span>
+  }
+<span class="fstat-no" title="function not covered" >  registrar() {</span>
+<span class="cstat-no" title="statement not covered" >    if (this.guardando() || this.registrado()) <span class="cstat-no" title="statement not covered" >return;</span></span>
+<span class="cstat-no" title="statement not covered" >    this.error.set('');</span>
+    const datos = <span class="cstat-no" title="statement not covered" >this.form.getRawValue();</span>
+<span class="cstat-no" title="statement not covered" >    this.form.patchValue({ ruc: datos.ruc.trim(), razonSocial: datos.razonSocial.trim(), direccion: datos.direccion.trim(), telefono: (datos.telefono ?? '').replace(/\s/g, ''), correo: datos.correo.trim() });</span>
+<span class="cstat-no" title="statement not covered" >    this.form.markAllAsTouched();</span>
+<span class="cstat-no" title="statement not covered" >    if (this.form.invalid) { <span class="cstat-no" title="statement not covered" >this.error.set('Revisa los campos indicados antes de crear tu cuenta.'); <span class="cstat-no" title="statement not covered" >r</span>eturn; }</span></span>
+    const { confirmarContraseña, ...request } = <span class="cstat-no" title="statement not covered" >this.form.getRawValue();</span>
+<span class="cstat-no" title="statement not covered" >    this.guardando.set(true);</span>
+<span class="cstat-no" title="statement not covered" >    this.clientes.registrar(request).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({</span>
+<span class="fstat-no" title="function not covered" >      next: () =&gt; {</span> <span class="cstat-no" title="statement not covered" >this.registrado.set(true); <span class="cstat-no" title="statement not covered" >t</span>his.guardando.set(false); <span class="cstat-no" title="statement not covered" >t</span>his.form.reset(); }</span>,
+<span class="fstat-no" title="function not covered" >      error: r</span>espuesta =&gt; {
+<span class="cstat-no" title="statement not covered" >        this.guardando.set(false);</span>
+<span class="cstat-no" title="statement not covered" >        if (respuesta.status === 400) {</span>
+          const detalles = <span class="cstat-no" title="statement not covered" >respuesta.error?.details;</span>
+<span class="cstat-no" title="statement not covered" >          if (detalles &amp;&amp; typeof detalles === 'object') {</span>
+<span class="cstat-no" title="statement not covered" >            for (const [campo, mensaje] of Object.entries(detalles)) {</span>
+              const c = <span class="cstat-no" title="statement not covered" >this.form.get(campo);</span>
+<span class="cstat-no" title="statement not covered" >              if (c &amp;&amp; typeof mensaje === 'string') <span class="cstat-no" title="statement not covered" >c.setErrors({ ...c.errors, server: mensaje });</span></span>
+            }
+          }
+<span class="cstat-no" title="statement not covered" >          this.error.set(respuesta.error?.message || 'Revisa los datos de tu registro.');</span>
+        } else <span class="cstat-no" title="statement not covered" >if (respuesta.status === 0) <span class="cstat-no" title="statement not covered" >this.error.set('No se pudo conectar con el servidor. Intenta nuevamente.');</span></span>
+        else <span class="cstat-no" title="statement not covered" >this.error.set('No se pudo confirmar el registro. Si ya creaste la cuenta, intenta iniciar sesión antes de repetirlo.');</span>
+      },
+    });
+  }
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-11-10T08:53:44.281Z
+            </div>
+        <script src="../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
+    </body>
+</html>
+    

@@ -1,0 +1,15 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Credenciales locales de pruebas
+/.env
+/resultados-actividad08/
+
+# Evidencias actuales de WITHOUT
+resultados-without/

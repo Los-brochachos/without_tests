@@ -1,0 +1,1412 @@
+{
+  "elaborated": "2026-11-10 America/Lima",
+  "kind": "Elaboración documental de evidencia histórica; ninguna prueba nueva",
+  "scope": [
+    {
+      "name": "Frontend",
+      "files": [
+        {
+          "path": "without_frontend/src/app/app.config.ts",
+          "lines": 21,
+          "sha256": "90868f75bae4020a896d723f9c1413b7ee303b9cdca14053be79514b12d53b2c"
+        },
+        {
+          "path": "without_frontend/src/app/app.css",
+          "lines": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "without_frontend/src/app/app.html",
+          "lines": 1,
+          "sha256": "06bd2baeb3576ccfaef4d7fa965d35b3ad25cd7386efe570ff7d13683cacb84f"
+        },
+        {
+          "path": "without_frontend/src/app/app.routes.ts",
+          "lines": 59,
+          "sha256": "38dfa5be5af541682b9f38227d87e43219eec74946b765e8f056ae2f12c086ae"
+        },
+        {
+          "path": "without_frontend/src/app/app.ts",
+          "lines": 14,
+          "sha256": "d9beb82e677d1fd2af9fb689ad69a8227b38dae6bcfc687c6108cf04be9978ef"
+        },
+        {
+          "path": "without_frontend/src/app/core/auth/access.ts",
+          "lines": 15,
+          "sha256": "2ce2312a14f0fc248f0ae2a8935ee06986ad0679f5c46f7e09b9a43505738c8a"
+        },
+        {
+          "path": "without_frontend/src/app/core/auth/auth-guard.ts",
+          "lines": 23,
+          "sha256": "c961ab9cc2afd70a3519d0eb145a196b81d43320e96f9db4a6ef6c228a38239d"
+        },
+        {
+          "path": "without_frontend/src/app/core/auth/auth.models.ts",
+          "lines": 21,
+          "sha256": "b09caa26612bdb6b51da00c7c11cdd2b13307907c5aa2b6d1f7d7e4545e4b68f"
+        },
+        {
+          "path": "without_frontend/src/app/core/auth/auth.ts",
+          "lines": 122,
+          "sha256": "b74e3f039fcf6717e1338b82cf26d943cfd7d076c1badc824c88f2d661f3c6f9"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/AtencionModel.ts",
+          "lines": 16,
+          "sha256": "dfaff7612b27154b888b697a03cfa5a42a564c524422182f4230b7aae668e31d"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/CisternaModel.ts",
+          "lines": 28,
+          "sha256": "e95d9db4c588a97e7a3634a82df22a64f7007b337211d854d860276099ee9a9f"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/ClienteModel.ts",
+          "lines": 29,
+          "sha256": "6ec0639606ddcc26d2c0a0b5ab6abb858421dca1bd04dd5d6ad99e4f56db0759"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/PedidoModel.ts",
+          "lines": 38,
+          "sha256": "52d583f455ab0a01872fc7a27534e3453aa20935d7b32512cb1848fc51292496"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/ProductoModel.ts",
+          "lines": 15,
+          "sha256": "1b741b56f7618a8cc7896777e34a412b2b84234b96d6eede5279908e244e9b7d"
+        },
+        {
+          "path": "without_frontend/src/app/core/models/TrabajadorModel.ts",
+          "lines": 14,
+          "sha256": "dd206ff922a278fe80f934309f137bdfc5fce36c02138b0861055868320fc078"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/api.service.ts",
+          "lines": 36,
+          "sha256": "b16e83e43a8d0dcabedd9ac704347d4750692be6f1d88ad7723e825c31bf6c32"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/atencion/atencion-service.ts",
+          "lines": 9,
+          "sha256": "978a3379a1e6177feccff065359e37afaf4f90c266545e7892c590806cff939c"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/cisterna/cisterna-service.ts",
+          "lines": 9,
+          "sha256": "307429c98d8b8da200f9da147d8243f222602a9e879f3f33afff5dc19f375559"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/cisterna/falla-service.ts",
+          "lines": 5,
+          "sha256": "c7eb179f808349d385199eeb5d7a3b448b5b37d254b359f3ac05fffd1177cc3a"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/cisterna/historial-mantenimiento-service.ts",
+          "lines": 5,
+          "sha256": "f2ab8b93b14d9258aa5919c7e3d90860dce2cbf2d1fab70adfbb33964ace34ac"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/cliente/cliente-service.ts",
+          "lines": 19,
+          "sha256": "cb046b56f1060e72dc6ae04981d115e49398adf0e5942752006357cd43151625"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/pedido/detalle-pedido-service.ts",
+          "lines": 5,
+          "sha256": "0de808d8abe5fe62175f26df16b77f9bde2b16a1191c95eef8ef006062379d53"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/pedido/pedido-service.ts",
+          "lines": 13,
+          "sha256": "11984cbd20127597b559c0594f1bc29bbe9f55520a98fb6a4add34f6c8be046a"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/pedido/producto-service.ts",
+          "lines": 9,
+          "sha256": "2e53eccced6932442c1b9ede65376d3d2ce70c7314244796e85fa9f22cbde21f"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/pedido/seguimiento-pedido-service.ts",
+          "lines": 9,
+          "sha256": "dbec4d15ab86d38901bf1e19d3e967cbb3f24b802f5bc92f3b40017d24d4d43e"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/portal-preferencias.ts",
+          "lines": 23,
+          "sha256": "a0c1c851202713e8817478967fe55cf767c04aaf3112a7656ea3e7f21da04d9d"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/trabajador/conductor-service.ts",
+          "lines": 5,
+          "sha256": "ef720e346d3c67cb9843083be5a83fae9074c62e41b5c50761cf10764fcc9ccc"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/trabajador/programador-service.ts",
+          "lines": 5,
+          "sha256": "4a88b73d68671a33eab42f3e3355c42edabe00cb1036d951e184f2d676f52222"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/trabajador/tecnico-service.ts",
+          "lines": 5,
+          "sha256": "1a1c4c53e9534fed22142efb2ca0d9d705cf88f1f310fbeb690f4cca12f98494"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/trabajador/trabajador-service.ts",
+          "lines": 17,
+          "sha256": "dd8e89fc59a8e99370659a46b6736f19fa38f0e20dcf84abc0d39916868cfbcc"
+        },
+        {
+          "path": "without_frontend/src/app/core/services/usuario/usuario-service.ts",
+          "lines": 5,
+          "sha256": "fd8f4468eb85747f127e292b0c566f128cca53c3de2d0963633dfbc81267e8fe"
+        },
+        {
+          "path": "without_frontend/src/app/features/auth/login/login.html",
+          "lines": 181,
+          "sha256": "098229d1538d17c634f9bf7ae972898a4f85bddef0aedeb4a0a366eaaaae4ade"
+        },
+        {
+          "path": "without_frontend/src/app/features/auth/login/login.ts",
+          "lines": 65,
+          "sha256": "69da19d428dc03aaf769a2f2fcaed3dea6741145206472fba9fef08ec4243f3d"
+        },
+        {
+          "path": "without_frontend/src/app/features/auth/register/register.html",
+          "lines": 297,
+          "sha256": "2934aed3bdbf50c32b95e8571a1dafc6e56ba5eb79f77de6df04e47f617c9074"
+        },
+        {
+          "path": "without_frontend/src/app/features/auth/register/register.ts",
+          "lines": 73,
+          "sha256": "6825ad504ebc28f3627e7aee02badef2790ba3423c770a52da9856952ed3d57d"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/citas/citas.html",
+          "lines": 497,
+          "sha256": "f44ff5fb387baaaf2c2b49bebf5f4f7904c3b67d682124964614f73ffc32e10c"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/citas/citas.ts",
+          "lines": 64,
+          "sha256": "943e69363b712e8ceafa4aff33053860e04c5ca64ded83eb82a12f99dda05dd5"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/inicio/inicio.html",
+          "lines": 351,
+          "sha256": "905e320b3e0268b49c59b4181e044dc8a8cd0c35ea4cf3d509d765734a4e219f"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/inicio/inicio.ts",
+          "lines": 45,
+          "sha256": "3b52a91dcf27a6c0ce21bfb8e304b8e075ed9e9f090aacdcc868e4fdbc704b9b"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/opciones/opciones.html",
+          "lines": 18,
+          "sha256": "b2583bf24f8ab605a64e2a9005ee96aacf37bf98e66650e1e1f270141fdfea79"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/opciones/opciones.ts",
+          "lines": 52,
+          "sha256": "446fa8d5b0b430c376ba00156b72a5cd1c6ecfe14dc8b4d8a5c2ee8968032499"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/pedidos/detalle-pedido.html",
+          "lines": 27,
+          "sha256": "93519c21d9a19a05b4a750cbe0fcdc17a60d99398af9bc5c1f2fa7c3ba69dffc"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/pedidos/detalle-pedido.ts",
+          "lines": 51,
+          "sha256": "4da6872545fca8b0a05d99e2f0bda5bd3cf8bd84de1ef110c0bf8353c52eec30"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/pedidos/nuevo-pedido.html",
+          "lines": 319,
+          "sha256": "0c54b47a8c14ca6b0c387304f5cbb9fa8f37a6a6d39b2215a834864ffa40ebdd"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/pedidos/nuevo-pedido.ts",
+          "lines": 82,
+          "sha256": "b8f418588d703c548b4f1f3eed1e2fe358d27fa76f06e23d7957d626da188a26"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/perfil-cliente/perfil-cliente.html",
+          "lines": 266,
+          "sha256": "e1116156f8759ac5fbb15a50bd65499fa97550afa14ce81246aa19709daaa7cf"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/perfil-cliente/perfil-cliente.ts",
+          "lines": 47,
+          "sha256": "f08bdbb7d3fe720b1410bef3dcc94deca09880b14e75aed5ec55a8746b71522f"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/productos-cliente/productos-cliente.html",
+          "lines": 265,
+          "sha256": "afb2bf21370e4da3d8b2209795a94feae627cd5d492dea342184716e632eb9de"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/productos-cliente/productos-cliente.ts",
+          "lines": 24,
+          "sha256": "c84c29dcf2519f326d96575943233d16672afdd9317230fa22ee0df1cb135ebd"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/seguimiento/seguimiento.html",
+          "lines": 323,
+          "sha256": "79d9e58224dc507eb64c0fbfe1206cb56bdfa30b427ed472f3a9e175fe2797d5"
+        },
+        {
+          "path": "without_frontend/src/app/features/cliente/seguimiento/seguimiento.ts",
+          "lines": 49,
+          "sha256": "58a493c99ad7a7757d0c93690772411e1ac1a94bdbcf58c1f731022c35e15189"
+        },
+        {
+          "path": "without_frontend/src/app/features/contacto/contacto.html",
+          "lines": 306,
+          "sha256": "ce7bd018565558fd9f16a07a7f985305ee49416b68d8f39c56d69496780cfa1b"
+        },
+        {
+          "path": "without_frontend/src/app/features/contacto/contacto.ts",
+          "lines": 36,
+          "sha256": "84c21dda40bf9eff93ec3625c323e206792abcbcdf10f379e15cfd1cf1a74dd9"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/dashboard-data.ts",
+          "lines": 27,
+          "sha256": "a974dba5f23dce0b368c6c479b6ceaff8806c0718f71c32253ce89b63e5c968b"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/dashboard.html",
+          "lines": 19,
+          "sha256": "f565957c6a4202aa6cfa2279a8d4447dccf257837ab1f7aa4d04e42015618407"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/dashboard.ts",
+          "lines": 35,
+          "sha256": "dd3d669d3599ab8b8d4b7c86cfa063eae926b11d2decae7bf8e1b45cc314ddf5"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/listado/listado.html",
+          "lines": 283,
+          "sha256": "60e08a3e251c82288fe5337c9770e628506bbaea200819bd7d89782714e4f14c"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/listado/listado.ts",
+          "lines": 71,
+          "sha256": "8b822a073b622781aab6888ee2dc7de668af438ef055f4b10bbee456fc8dc67b"
+        },
+        {
+          "path": "without_frontend/src/app/features/dashboard/vista-rol/vista-rol.ts",
+          "lines": 44,
+          "sha256": "be7a46afc7266522dd0a3622d02a01ed27f5ed4ee7b48a4c015ef75fd42aee7f"
+        },
+        {
+          "path": "without_frontend/src/app/features/inicio/inicio.html",
+          "lines": 302,
+          "sha256": "98c03157642f73e116ead18f89b9d3803448ad6bb1be7491695b9bcf4fe9aedc"
+        },
+        {
+          "path": "without_frontend/src/app/features/inicio/inicio.ts",
+          "lines": 54,
+          "sha256": "9fd0a150b8acabbf99fd9f85840585dbcbeab61e24976faae76cf413655099a4"
+        },
+        {
+          "path": "without_frontend/src/app/features/nosotros/nosotros.html",
+          "lines": 387,
+          "sha256": "34cb86273fd4448205f54fc5bea8c9d97e682615bdaab1d70ee8457a782f071d"
+        },
+        {
+          "path": "without_frontend/src/app/features/nosotros/nosotros.ts",
+          "lines": 57,
+          "sha256": "d056eb0efde809becbbca1b9d4198207bf6060ac6640b5b38d8bc8affd7d4adc"
+        },
+        {
+          "path": "without_frontend/src/app/features/productos/productos.html",
+          "lines": 461,
+          "sha256": "55abcc54a2872f9d1ca4c0b0dc1565016cf8011138b5f1df1f6543b0d66f9ecb"
+        },
+        {
+          "path": "without_frontend/src/app/features/productos/productos.ts",
+          "lines": 90,
+          "sha256": "2a6d6c73331484a085b4ebadceaa2ba4df2ae5db79a742a4a2a97d7f4dc7841b"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/admin/trabajadores/formulario/formulario.html",
+          "lines": 373,
+          "sha256": "07a08dacd9a7b5f22e7154cd7289adb11fa88b3ff069cba9b31c06839c2efb26"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/admin/trabajadores/formulario/formulario.ts",
+          "lines": 122,
+          "sha256": "6f7d6d64b2df3d50f4e67dcf00bdfe03689c0e5e224f6cb258526bda88ad3d6c"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/admin/trabajadores/listado/listado.html",
+          "lines": 513,
+          "sha256": "737126ed8bd3e30ff10b6f8e869a7e1991987444d8a51674f81205901af82c17"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/admin/trabajadores/listado/listado.ts",
+          "lines": 69,
+          "sha256": "b8dfe8be6a856d21350e13f6a46427bc4b431857d35fe88c1fff88ab0072438f"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/conductor/atenciones/detalle/atencion-conductor.html",
+          "lines": 29,
+          "sha256": "a667d3f3784a616ed3aa85ebce617e779fc32fa1d640bda4d77c1adf754b5e7c"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/conductor/atenciones/detalle/atencion-conductor.ts",
+          "lines": 46,
+          "sha256": "461018c6a6ceb649af4f127893b6413ac3af793c3b68e4a64a1a9390300418af"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/conductor/atenciones/listado/listado.html",
+          "lines": 10,
+          "sha256": "56acd60144389d1f5b117b027ecca393d29a93d7bca5c302bd4e7e5d9f382ff9"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/conductor/atenciones/listado/listado.ts",
+          "lines": 40,
+          "sha256": "e7adce2c8f87df91d6fd5705e761a4d6eb42f6050f419fe8e7115a2c6fcc9ace"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/perfil/perfil.html",
+          "lines": 176,
+          "sha256": "44cda9045341bba3030f6f41e351f759e5796d1d373fdb9863a4c5863f26bec1"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/perfil/perfil.ts",
+          "lines": 55,
+          "sha256": "55a4bb1c52342d4603275e51ed5bfd19ce62637b8adbc37250f7ed04bfdd7a10"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/cancelar-atencion/cancelar-atencion.html",
+          "lines": 26,
+          "sha256": "8bb0a2a55afff30549f8357f0f6fe1f5b14294fc0c5f68cfd4839f904e09a93b"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/cancelar-atencion/cancelar-atencion.ts",
+          "lines": 45,
+          "sha256": "38773a42e6b82944290487860b405670a6fb343cbc8c4a41fa8e75a6ffdbb76c"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/listado/listado.html",
+          "lines": 590,
+          "sha256": "3b1617269b2b07af7e2af87c4643356fefbeedbd5319d36e979123727ded05d5"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/listado/listado.ts",
+          "lines": 65,
+          "sha256": "11ef8a4d1c4d0460c0546f81269ce574c8c4e19cbbbd31da8779cc215338f5d4"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/programar-atencion/programar-atencion.html",
+          "lines": 606,
+          "sha256": "5b95c68d3b69d99eca4fbf7fae98863a9708a276fe0172a863dec3d9b2d53a33"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/atenciones/programar-atencion/programar-atencion.ts",
+          "lines": 118,
+          "sha256": "4876d02874a40daa19c1b6f1078166a3b32ae4df82f440d90fbe9584cc37c058"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/inicio/inicio.html",
+          "lines": 541,
+          "sha256": "8345e23148326e613ecab47c3360b6941baead1f91b519f9dbe0574d2d0debd5"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/inicio/inicio.ts",
+          "lines": 45,
+          "sha256": "462efb566a878457346454c8559cb7fe5d314eb89169d7754cdf03de5d9df7f0"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/pedidos/pedidos.html",
+          "lines": 1049,
+          "sha256": "f1999eaf82438580b2ba0942fd71557b8590fbf898b3c7af8524fd341ca43491"
+        },
+        {
+          "path": "without_frontend/src/app/features/trabajador/programador/pedidos/pedidos.ts",
+          "lines": 58,
+          "sha256": "d417b5afd295e1e3862f38d2f07f36628822c60a8e93f6ad1cda5c4e7030db95"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/client-layout/client-layout.html",
+          "lines": 1,
+          "sha256": "595428404980f18ed8c67b744d495b4720d4db82caf43bd8cc769265705456e0"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/client-layout/client-layout.ts",
+          "lines": 9,
+          "sha256": "a27c21614c3dc56d1238c2a39dc74d8bda7e3d7a1599db5bf2905560ae8a11ae"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/dashboard-layout.html",
+          "lines": 45,
+          "sha256": "5810e83beaf9d2467480d1fcd84187a9ec781b898fd29e9389b716be389ea03a"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/dashboard-layout.ts",
+          "lines": 44,
+          "sha256": "5c44db44df921bf00adeaad0cae7c560cc8d7c3682611206e7bcbeed9bc8e864"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/header/header.html",
+          "lines": 101,
+          "sha256": "98ffbf03ab685152540da7d177d1eb396caa884178bac2921ec366f901c47099"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/header/header.ts",
+          "lines": 126,
+          "sha256": "d5fe8af57b54f40f7b0145b50a5261cc41ed6e42199787f98e92c46f7cc32a5a"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/sidebar/sidebar.html",
+          "lines": 183,
+          "sha256": "db7964e72362eb39113d1ca31ef2cc9bb91c6dd2e1558887a1a2dcb60f6929c7"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/dashboard-layout/sidebar/sidebar.ts",
+          "lines": 204,
+          "sha256": "f9ca0060908f089aad2d70f41c5e0131ce54a0875f50a2757f95f2fe83ff6ca9"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/footer/footer.html",
+          "lines": 202,
+          "sha256": "5438d154504896fa5f9a766dfad0d9b4bfd21ce37e342f2e5f48fd38b6851215"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/footer/footer.ts",
+          "lines": 58,
+          "sha256": "908660cb9134da6244d1f31306f9e5bc87375333ca2a698ba29d9004cd771f37"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/navbar/navbar.html",
+          "lines": 134,
+          "sha256": "db1e960d452f0e0c8208d77f861c5e69a3e228b43ec9f24b228c7820b261a0c9"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/navbar/navbar.ts",
+          "lines": 67,
+          "sha256": "283b24848dc51cdda86f71875e5318b81afef9773cec516e714e47d4258974d2"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/public-layout.html",
+          "lines": 7,
+          "sha256": "207a5a2844259b60e5f580d4defcca24f78630c38f775065fa39ce8ebc788f60"
+        },
+        {
+          "path": "without_frontend/src/app/layouts/public-layout/public-layout.ts",
+          "lines": 11,
+          "sha256": "0064a7f6f0717dbc6acaf3e4936747868e45afdb05ebcefbe1080a36c2e04be7"
+        },
+        {
+          "path": "without_frontend/src/environments/environment.development.ts",
+          "lines": 4,
+          "sha256": "e837102de7f88173250323ac1e96b609c4c23eb36c394ea40b91165a74f39400"
+        },
+        {
+          "path": "without_frontend/src/environments/environment.ts",
+          "lines": 4,
+          "sha256": "66972709374a427daf7fe672d7ace589f1b26d5837ab7e4ba47eb82a40024f38"
+        },
+        {
+          "path": "without_frontend/src/index.html",
+          "lines": 13,
+          "sha256": "0f347930923c39253370029044f60b4009663a4853c4915404fda64b803c3472"
+        },
+        {
+          "path": "without_frontend/src/main.ts",
+          "lines": 6,
+          "sha256": "a53d8bf50034149a8d8b171377d40bfa2cb72535f30894af63a4429355332c76"
+        },
+        {
+          "path": "without_frontend/src/styles.css",
+          "lines": 59,
+          "sha256": "a0a5f4a76f8650bc3a5d3e0b85350592e228e5c667fbecad247f124feb34035c"
+        }
+      ],
+      "lines": 11717
+    },
+    {
+      "name": "Backend",
+      "files": [
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/components/JwtAuthFilter.java",
+          "lines": 57,
+          "sha256": "21ffa53e6b12cd00a2b7f5b0458709a25564cb43bd846e587dda95cad1064e87"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/config/JwtConfig.java",
+          "lines": 52,
+          "sha256": "610fc22d1d7882c0505e3107742571e5ba7c3b0331bfb919c50eca0d6e222e16"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/config/SecurityConfig.java",
+          "lines": 558,
+          "sha256": "5f8bbd46992bc27bec4c31f732e7e49bb5efea07d9cd59f3a27f52560ee9df6a"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/config/seed/DatabaseSeeder.java",
+          "lines": 202,
+          "sha256": "0e110b8b3142751b66316110cd10b80c0229bc67caa4e9d1e51e948fb4602297"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/atencion/AlertaRestController.java",
+          "lines": 91,
+          "sha256": "45d27c35eb28bfda559601d8400bf880cdaf25a93e02e639a9e81d8ef74da589"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/atencion/AtencionRestController.java",
+          "lines": 129,
+          "sha256": "088635754ee4bfdc675c377c7ec175b093bdbede9944a5e8050e162a46edcf68"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/AuthRestController.java",
+          "lines": 79,
+          "sha256": "5faeca9a3ec857402c4945a6b3460e311a4db1ade39e4ca9c6490176537a34a5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/cisterna/CisternaRestController.java",
+          "lines": 113,
+          "sha256": "5760d1cfe4a92de0dc49a2235309d74de88a295f12887ff7bfccfe5d4fac3a16"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/cisterna/FallaRestController.java",
+          "lines": 66,
+          "sha256": "06e6495add80ea57d6096b9f7ea959b763c13ea448724779750b54e650864ee7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/cisterna/HistorialMantenimientoRestController.java",
+          "lines": 69,
+          "sha256": "cc61690a961b93ea46e0e4cb1ff1e9f32d1799bf705f88107b6a66403dfc3e94"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/cliente/ClienteRestController.java",
+          "lines": 130,
+          "sha256": "0619156898c0215021780e495e39b2de3c0c585c512a73ccf6e9329606607304"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/pedido/DetallePedidoRestController.java",
+          "lines": 116,
+          "sha256": "bcde296cdc6191d7c3df3d88a76c4797a5392545379ea1fbeeb22494438f94da"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/pedido/PedidoRestController.java",
+          "lines": 112,
+          "sha256": "700542d0d3c4b0dd70d35a5356e850a4bd5bb5d201af7740632055bb7ab0cf29"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/pedido/ProductoRestController.java",
+          "lines": 90,
+          "sha256": "ffb00648c14185159b30e46d395c0db8dcb638a72a88b53ae18588bc2c2ebaa0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/pedido/SeguimientoPedidoRestController.java",
+          "lines": 47,
+          "sha256": "9693289ee4ea1135f21c56aac7b6e882484e0aed35b0da8cd8a3ec6bcf9a1701"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/PruebaRestController.java",
+          "lines": 15,
+          "sha256": "2175e409fb806c160683ee012767f6f1b35a508fba562715adf0ab6f171f042c"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/trabajador/ConductorRestController.java",
+          "lines": 120,
+          "sha256": "faa5d7ffbd38f98e58d3e2cecf7e096ba43315aaff7c84b30a872a7b7ef56837"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/trabajador/ProgramadorRestController.java",
+          "lines": 108,
+          "sha256": "a85aef207ba888421fbe9414e34fd36fd3df5500a5a7cc458f365d8a623bbbef"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/trabajador/TecnicoRestController.java",
+          "lines": 106,
+          "sha256": "05bd68666c8cac34010b755bee118b62993d03c5ff40dc610e63d9e4bb68c9ee"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/trabajador/TrabajadorRestController.java",
+          "lines": 114,
+          "sha256": "3381c1fa4407f21977e3ff4451724ddf4b0f9a689ef832a9bcbb06f8816c23f0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/usuario/SeguridadCuentaRestController.java",
+          "lines": 19,
+          "sha256": "976a7701831cb465a8deee54e21db8fba4f1cfa2b6319caee4afc708f80cea02"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/controllers/usuario/UsuarioRestController.java",
+          "lines": 78,
+          "sha256": "3600e9fe24bd5175377af02da6ba12c961eb95a8ff0ad76e8cc66c8c5a8f6cf1"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/alerta/AlertaRequest.java",
+          "lines": 24,
+          "sha256": "7e52100901c03f9a8b999d8f391f6888a8b5fd434afed4469c0a4982391df17e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/alerta/AlertaResponse.java",
+          "lines": 18,
+          "sha256": "fc0f2675b32a0c8b770bdd4c37f4c084e705aa5f8008525d2d4fde7a877a6fe0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/atencion/AtencionRequest.java",
+          "lines": 31,
+          "sha256": "9a98611ccfcd4af0c656caef8fa65042ea4296db8b17bf35cbba67d0a58ee6a5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/atencion/AtencionResponse.java",
+          "lines": 34,
+          "sha256": "a559e39f403633bb42cf47e08afd3ec65cf181fab2c7346b3bcb07dbf1d893f7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/atencion/CancelarAtencionRequest.java",
+          "lines": 15,
+          "sha256": "46e38308b36903ba58a81d7c052dbeb17a41a67d9a72a2681b756db110dd4772"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/atencion/atencion/EditarAtencionRequest.java",
+          "lines": 13,
+          "sha256": "e24373d8445dfb9dc7311bafae14517b81e4461bc2785375b54d21bcc8704c16"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/cisterna/CisternaRequest.java",
+          "lines": 15,
+          "sha256": "a75cb4c76a76629efac9b9f114bd7c54bd63974e80ec0275a37cfa159bdf3058"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/cisterna/CisternaResponse.java",
+          "lines": 13,
+          "sha256": "a97964d416656554ae6191d587261d4208007a4e1e1df78d9c6f753a70ad5430"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/cisterna/EditarCisternaRequest.java",
+          "lines": 22,
+          "sha256": "666d8efda8621753a9a970e7a04992ca91170f80447ab01e56fea661e03aff9d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/cisterna/EliminarCisternaRequest.java",
+          "lines": 12,
+          "sha256": "49b8f18f6c1390c109de24de300ca9486e6a1239b45c8b8795a74ead3e1f7a1d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/falla/CambiarEstadoFallaRequest.java",
+          "lines": 15,
+          "sha256": "cf1a177b0a311607cca79b129e9176db6469396107c284ab392e8db6f652dc26"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/falla/FallaRequest.java",
+          "lines": 20,
+          "sha256": "29495637b6da13645945bc70f3efadbea3f1870f2c5a0f3133e40bb1bdbb2344"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/falla/FallaResponse.java",
+          "lines": 16,
+          "sha256": "b8172ade3d477afa574d053106f0570accf7a1c3586fd3705b70f3f06f54ddac"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/historialmantenimiento/HistorialMantenimientoRequest.java",
+          "lines": 32,
+          "sha256": "8a546d71d338062d928589df2f7fcab5b3855b239fde1effc3b407b6a3bcbb39"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cisterna/historialmantenimiento/HistorialMantenimientoResponse.java",
+          "lines": 26,
+          "sha256": "5fd17bd8f02cec9a678ec1b86418ee2c0a46aa2eb83f3eacfd7a7ebf0f393e05"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cliente/ClienteCreateRequest.java",
+          "lines": 52,
+          "sha256": "0d10204e6de2ec85d1252187d2812d5bd7d118eacca5b139eeb39a9668e90bb6"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cliente/ClienteResponse.java",
+          "lines": 27,
+          "sha256": "f6c5dbefddd5da61c0f9ca41ecfa1f65069713f1aca840ec5656b8c0ffb18ac5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/cliente/ClienteUpdateRequest.java",
+          "lines": 49,
+          "sha256": "6ec6907e0250d99126001f34950c48ac46ccb94819509c70e718b649bc6380d8"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/detallepedido/AgregarCantidadDetalleRequest.java",
+          "lines": 17,
+          "sha256": "4d7313957442cb3f8f1f23dd09ce4302bbcc9509e6cf1df577ffc2f6f92cae5d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/detallepedido/DetallePedidoRequest.java",
+          "lines": 20,
+          "sha256": "7271211e6dd3088cff5314bea290df6ab22a339452444667fe745a69cc1774b8"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/detallepedido/DetallePedidoResponse.java",
+          "lines": 16,
+          "sha256": "bd545904d23eefa22b2d2563af844a2f6d47f924014fb83909e5ff444e5e6029"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/pedido/PedidoRequest.java",
+          "lines": 25,
+          "sha256": "7c96819c8305203b5db683c87f345ae1f4f913bfca6553fe84dbc40dec58ec53"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/pedido/PedidoResponse.java",
+          "lines": 18,
+          "sha256": "51703769fa157f86f1d430e2d60c2c669a63c4b52efcae096c8a60b8ad6911b4"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/producto/ProductoCreateRequest.java",
+          "lines": 29,
+          "sha256": "f56c6cb43ab37e0413b148982ddc1aebe0d8bc6ebab7d721d063d341264ba359"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/producto/ProductoResponse.java",
+          "lines": 14,
+          "sha256": "173affeffa6fde32666b35904d461f5cfcc8fabc34bb95a6b8b9a6c240d19ea8"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/producto/ProductoUpdateRequest.java",
+          "lines": 22,
+          "sha256": "eac5133744e7fc46f35f6a67af86403ebdfdc7e4826c744f611ffa35207dca49"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/seguimientopedido/CambioEstadoPedidoRequest.java",
+          "lines": 16,
+          "sha256": "d41efed3095ad97d6603f2a011b2e63f1cc3fd804afea1e821bf939167790dda"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/seguimientopedido/CancelarPedidoRequest.java",
+          "lines": 13,
+          "sha256": "fa1f3f4188bfb763e0fdbdc7b1e5af5ba4b09582a8cd5c7dd13e1c29ca925319"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/pedido/seguimientopedido/SeguimientoPedidoResponse.java",
+          "lines": 15,
+          "sha256": "0e5f01626f3203578b151e7f9e0e81db289727f749b7edcb2f6a76a6498f11ef"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/conductor/ConductorCreateRequest.java",
+          "lines": 66,
+          "sha256": "dcaec7b1ea9bb730a9e6f80df153ef2df4c9924bee37af3cd043e4eb69c03cc8"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/conductor/ConductorResponse.java",
+          "lines": 37,
+          "sha256": "0aff1c268c9ac02bb568a83edc24b2d2558032193050cbc0fda669611553700b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/conductor/ConductorUpdateRequest.java",
+          "lines": 72,
+          "sha256": "4f17015b5ae61f26112db6b05ff19bbf815d7b2b639afe06303b73405f633ec2"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/programador/ProgramadorCreateRequest.java",
+          "lines": 58,
+          "sha256": "7133f597feeaca549d1734ebf1eb0b3ecb7c8c6e54644c6d9f8397fbe7a69eae"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/programador/ProgramadorResponse.java",
+          "lines": 34,
+          "sha256": "15f4d520ddfdd8a20a48e1603f9fd85585c99e4bacad1e12442d5ae39cb42fb7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/programador/ProgramadorUpdateRequest.java",
+          "lines": 60,
+          "sha256": "c9be6d51b791ea3f34cb198b2c7f6c3aa950c6239d6a60d73994b2dacc7ad6ef"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/tecnico/TecnicoCreateRequest.java",
+          "lines": 58,
+          "sha256": "d8d451507cf84fea2e639809d442a6d0f0169361a3160c4dd2ca4b1c527f7b20"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/tecnico/TecnicoRequest.java",
+          "lines": 20,
+          "sha256": "b0f6e9777c200d69ba0219faf6e3fddbac1cb665b9a1209f600bc0971160d9ac"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/tecnico/TecnicoResponse.java",
+          "lines": 26,
+          "sha256": "4e15c94e7726cddb704408731ca8b0536e184c81a8f7934453f1e0026ba9621f"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/tecnico/TecnicoUpdateRequest.java",
+          "lines": 60,
+          "sha256": "48ef7caa8a873fa490dad9fb9cc0c7da518dcf9ec2064400e30e14afcce675bd"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/TrabajadorCreateRequest.java",
+          "lines": 52,
+          "sha256": "b919852973677d645318447362ca33ae81dcbb2e354022032909b1c23221aecb"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/TrabajadorRequest.java",
+          "lines": 51,
+          "sha256": "cf134a302f46859702116d3eaf24431bedbe80f5fceca67203d052b2e8fea54c"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/TrabajadorResponse.java",
+          "lines": 21,
+          "sha256": "11c12964808d6e10a88634716d2e5e6f9775f468ab19682a75370229568d10ca"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/trabajador/TrabajadorUpdateRequest.java",
+          "lines": 14,
+          "sha256": "b4c67dcbb593208d4b71717e4be60b09489d7611e53f371b32fa28f87d76970f"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/usuario/CambiarClaveRequest.java",
+          "lines": 10,
+          "sha256": "572059418744153c8f65a3846ab6cd5d1567feb2c58b8d8723506ac5b4c82347"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/usuario/UsuarioResponse.java",
+          "lines": 11,
+          "sha256": "6187102dbb316c773adc19dce542ad2a39061d6258588a02b45ff5b2b44252bf"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/dto/usuario/UsuarioUpdateRequest.java",
+          "lines": 14,
+          "sha256": "f563f418f292c9a3195e0d7bbf4d486f825c6079f769daf25de63662f16b9a1b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/atencion/Alerta.java",
+          "lines": 55,
+          "sha256": "156e08422af0669ba87704b21af6bba4c88c6fd0441bcc2e719b3fa1f46b40ad"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/atencion/Atencion.java",
+          "lines": 75,
+          "sha256": "f31d669c72a3bb3f7618f90ce76d9280783740f4575de2cce98d049055516439"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/cisterna/Cisterna.java",
+          "lines": 46,
+          "sha256": "ca6c15a34addd7252fec5893109519c4d135438c6ca37e2a62a768adfedb78de"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/cisterna/Falla.java",
+          "lines": 49,
+          "sha256": "25e37ea018147a06bf7f8d0a56b4d482003cfd8f0f5f087b0761929c4793c58a"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/cisterna/HistorialMantenimiento.java",
+          "lines": 53,
+          "sha256": "81b437f9177426b4a8d9cafefd1cda94163816a0fcff816f7479212293b08a5e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/cliente/Cliente.java",
+          "lines": 69,
+          "sha256": "e88eb210f6ae5eb93f67a00303f02842fe7b85df1dee987c05d0baa97971e5bf"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/documento/Factura.java",
+          "lines": 44,
+          "sha256": "e4a9573e1d8c1fdaed6c58242134427d7c20d61855b44005b0469e3b7379b122"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/documento/GuiaRemision.java",
+          "lines": 48,
+          "sha256": "1e9534dad93e821442cde2352da8731255fe24969b7aec04ece5a39e2a4763cf"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/pedido/DetallePedido.java",
+          "lines": 58,
+          "sha256": "fa91bd884332fc1a3acd82dfd322cd8db508fb38060ec3fdc03aa28d062d0ab7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/pedido/Pedido.java",
+          "lines": 65,
+          "sha256": "a48015e0b48ebda562149e612acb0b0cdb895caaf8bceb0bc2d16fc17b99a72e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/pedido/Producto.java",
+          "lines": 49,
+          "sha256": "db9d4e710c0ab5381dc15bb68439286a8efbd1b1daa2e2ee65bf2b14f5e2a130"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/pedido/SeguimientoPedido.java",
+          "lines": 49,
+          "sha256": "bbee18c5af20aad0075298405540a92cd6efa55e0d70921daae7ec6c1b4db050"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/trabajador/Conductor.java",
+          "lines": 46,
+          "sha256": "5d9119ddce63b886c96b320f3893e50b4a2180cc95dd35d61e0b8e5f0b48019e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/trabajador/Programador.java",
+          "lines": 44,
+          "sha256": "4e558b4e88508589ed0b8e0878c5ca2bed61b946666f166d375bb553b55201cb"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/trabajador/Tecnico.java",
+          "lines": 45,
+          "sha256": "348ee1607a1513388142cedc198668df5bb1a0080c599b0d83638602ef4952da"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/trabajador/Trabajador.java",
+          "lines": 94,
+          "sha256": "bf4f176283d59f6ba0a7b948881120b683ea29668542c1895394f53242a68748"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/usuario/Token.java",
+          "lines": 51,
+          "sha256": "8fbe6f34dfc4ec0e9e35c1e6d80c87cb5d5c94a5dc03af88808e0f0492066505"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/entities/usuario/Usuario.java",
+          "lines": 121,
+          "sha256": "ab1e8ce364a222c578cc302b398af35e877e0f0949d9ee84abd1c3f161889799"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/handler/GlobalExceptionHandler.java",
+          "lines": 96,
+          "sha256": "0ecc6f2bf4ab91970c6fcf470381550464d02a19a496ac54573a2f3a31fd718f"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/atencion/AlertaMapper.java",
+          "lines": 47,
+          "sha256": "1411f176243bd2090e47356392171785a3f63613f53088ed8f7c0ca8286319eb"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/atencion/AtencionMapper.java",
+          "lines": 81,
+          "sha256": "9dc2343ae30d6a8246b987d9de59daefe05dd6512c170c313a7aac6912ed80bc"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/cisterna/CisternaMapper.java",
+          "lines": 26,
+          "sha256": "93973e25e1a08b4efc9f9935e74d16ead4040c3cdaef2d366019c8a383ee574e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/cisterna/FallaMapper.java",
+          "lines": 45,
+          "sha256": "30bc6261d985cf2d82d12b1f0770720d99c167ecaa43c55a2d5692988077d2d5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/cisterna/HistorialMantenimientoMapper.java",
+          "lines": 64,
+          "sha256": "927543b76f33d407e2b2d3b7505703a2f2cf3e3a6b720445c44a53f028e1fcc2"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/cliente/ClienteMapper.java",
+          "lines": 38,
+          "sha256": "8fe4b6d8b47a2943fee06c3fa89b22991ce600cf367c290e8e4a16e6b2cd53d7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/pedido/DetallePedidoMapper.java",
+          "lines": 38,
+          "sha256": "86157f1252458355d54cd16a69857e0bd3802ae554670acfadf77ea0e9b123d0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/pedido/PedidoMapper.java",
+          "lines": 36,
+          "sha256": "eef1e6c84dc21f47d924c01c4972ad2b0cea69afcc323a8805884c5a91098872"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/pedido/ProductoMapper.java",
+          "lines": 33,
+          "sha256": "627bd5360cc58b66602b867850657fbdc853be65c90052a1a3046ff395c575fe"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/pedido/SeguimientoPedidoMapper.java",
+          "lines": 22,
+          "sha256": "b420e16339d2980093505ade64f5fa1d15f786728cf601ebbde56c13852f0e82"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/trabajador/ConductorMapper.java",
+          "lines": 51,
+          "sha256": "a156591b47f25a9f922e9d35570977f6d70b1052fb136fda0e57a76b7f5709cf"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/trabajador/ProgramadorMapper.java",
+          "lines": 46,
+          "sha256": "108e53df7972acebf0b97412149b380f1d500468f5f16e9f300c3eb746d21102"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/trabajador/TecnicoMapper.java",
+          "lines": 46,
+          "sha256": "63af12ea5b8872e929fa40298de86abd802764fc9cca0665749fd7b3a59f4b07"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/trabajador/TrabajadorMapper.java",
+          "lines": 26,
+          "sha256": "a4627416a032ea4af461b68d4ea92ee2e31a505c587eff22c139a1485143f1bd"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/mappers/usuario/UsuarioMapper.java",
+          "lines": 20,
+          "sha256": "8028ac21ac41feba4411f5aadd72b4ae61a33cc932e77626f3b4852bd8008544"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/atencion/AlertaRepository.java",
+          "lines": 30,
+          "sha256": "002b167b7c8ca17743e2b8034cffa757d64a75340d2fb678f6bb9c9117717d4e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/atencion/AtencionRepository.java",
+          "lines": 34,
+          "sha256": "abbc03524aa616adb8693e645340db967df6fcaec50408aba2fd6d7424dee209"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/cisterna/CisternaRepository.java",
+          "lines": 26,
+          "sha256": "d4f302a3f70b9c9596b6f6fd52b6ed4848b33c3cd754dab44f9b688bc9e4f747"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/cisterna/FallaRepository.java",
+          "lines": 17,
+          "sha256": "44d42b887f70994d7d2fe8bbb3551d714e784bdf714ee1b86b75865aff129d39"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/cisterna/HistorialMantenimientoRepository.java",
+          "lines": 52,
+          "sha256": "435689c52b8c335cf630d7b7880ec2bdaf03d2e04fbba3aa90a9d11092780a22"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/cliente/ClienteRepository.java",
+          "lines": 23,
+          "sha256": "7c7a6b2695d0c41b0b1b468300bc0e44cf93d1bad8a4a54970ac97bba828a59d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/pedido/DetallePedidoRepository.java",
+          "lines": 24,
+          "sha256": "06f9257239d5a753c4dab6ce53752eb1fa14c9a7c9a3c70af973f9d645b468d0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/pedido/PedidoRepository.java",
+          "lines": 22,
+          "sha256": "a1030a14e6c492d7976ba0aa1a459f1411659f2afe10c7d6998dcb8df10d3185"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/pedido/ProductoRepository.java",
+          "lines": 26,
+          "sha256": "d8e9fa10ef6f1afd88b1d75f1cdda7ab5a18c88f0e319669b5a61e6e7aa25015"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/pedido/SeguimientoPedidoRepository.java",
+          "lines": 16,
+          "sha256": "5a4b6b42bfff6a89b98faf277601fe074316b73665751e0da614c1a07c50c4cb"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/TokenRepository.java",
+          "lines": 20,
+          "sha256": "8cb93afe92f0b60a1e7f08f47115237f57e7af8917e7dd89e354cb6d72400be8"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/trabajador/ConductorRepository.java",
+          "lines": 30,
+          "sha256": "efda755d01541b4b256bbe65c331c8bdec75b602093bdd2d15721dd82a86cc4c"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/trabajador/ProgramadorRepository.java",
+          "lines": 24,
+          "sha256": "bfe9aa7d91bf495de2e094dc450d1a0aa6d10597268a6211dafa9e3825ae6940"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/trabajador/TecnicoRepository.java",
+          "lines": 25,
+          "sha256": "efedad8f1527e3f5ed8172999ac385c06cb89cc3db88fa09c259a42de422b53b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/trabajador/TrabajadorRepository.java",
+          "lines": 34,
+          "sha256": "75fd6f6b901b6e3c2b60f690ef0566f96a637ceae048986f359b1fe6be72eb28"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/repositories/usuario/UsuarioRepository.java",
+          "lines": 12,
+          "sha256": "ff7acd759ac8a8f9cb25999ed0b2820d7c22e8c775eacf808efeedd99638162d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/atencion/AlertaService.java",
+          "lines": 179,
+          "sha256": "ba3e7bf349d03406a3a9fcf465043f59206e0f8fd98e4ad235ea928641c98af4"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/atencion/AtencionService.java",
+          "lines": 323,
+          "sha256": "8651e21a9fa6a8db897828682e044265397c55024ada85b3df596e0147448413"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/AuthService.java",
+          "lines": 57,
+          "sha256": "657aa9fcaacbd4c3e95e5eaca359883c811c623840116efbc90f0472194fa8bf"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/cisterna/CisternaService.java",
+          "lines": 176,
+          "sha256": "d0e5e30dcaec546f3469280e912495413fb847c116c5bfcee0fd2c95d8e4801b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/cisterna/FallaService.java",
+          "lines": 115,
+          "sha256": "1bb95272befe19029f97a5efc87d4e792305e3ae422b1ddebaf4010a0d9858ff"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/cisterna/HistorialMantenimientoService.java",
+          "lines": 92,
+          "sha256": "1b4fc9f8dc3098d71deebc82b2065b9c662d52fd9135c891089248ec501cac71"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/cliente/ClienteService.java",
+          "lines": 251,
+          "sha256": "9ad96331a11e3e9ae6ea3d57b1e336b39782bead7edbca16570b2a45bd5f3402"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/JwtService.java",
+          "lines": 96,
+          "sha256": "5e2e996ab0db78b06a0b31cdb8a3bd3f0be79d9f73b672cff10faf45ab77f04d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/pedido/DetallePedidoService.java",
+          "lines": 295,
+          "sha256": "aa14366abd53df8b3fbdf873076d84b4c3f867b7d0826b5fb6beadda7ae1b18a"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/pedido/PedidoService.java",
+          "lines": 319,
+          "sha256": "4c938602140061f1224307d0443e8db39f535ce9b64d76f93448fa940bbb14dd"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/pedido/ProductoService.java",
+          "lines": 137,
+          "sha256": "b7ba5d51c29887bc0b1317b212b058123c576b72cb31a186f5b6eeb34958dd70"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/pedido/SeguimientoPedidoService.java",
+          "lines": 68,
+          "sha256": "8539aebe768cdb0b8252975a710f48d7c23346093ed4aa985f891ca6c68e4af2"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/TokenService.java",
+          "lines": 66,
+          "sha256": "65352c2a8c98c1aaa881036bc56a447a96246242a661e9f30c33df6a4e170629"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/trabajador/ConductorService.java",
+          "lines": 365,
+          "sha256": "ec7f7889c3b728478d693463567bce53f459fe05d7ecf44fd46de697f19feecc"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/trabajador/ProgramadorService.java",
+          "lines": 269,
+          "sha256": "68873746b6e9d7514e6989c5ca6fe77b5a532b23acd40ee32fe8b119520c0609"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/trabajador/TecnicoService.java",
+          "lines": 266,
+          "sha256": "dc9a4b731ed4c4ac93dba54e60ce337b0c160c8af0ab2437e6167014037d13b4"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/trabajador/TrabajadorService.java",
+          "lines": 193,
+          "sha256": "46c6234039667af4da4f0a941f224cf1b26112e6f897d2944b89713f62a70557"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/usuario/SeguridadCuentaService.java",
+          "lines": 25,
+          "sha256": "ff301a12b89e35a81dc81297dd8cb2a33a5b824ce9ae69b22ed89f9e1331011d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/services/usuario/UsuarioService.java",
+          "lines": 106,
+          "sha256": "b1feb68adeec485b67a13149eaab2c1f9879b5fe9e7b09b5777666a8fdb7b1e7"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/atencion/EstadoAlerta.java",
+          "lines": 7,
+          "sha256": "05ce060a79bda2ea0b2e980b15c2cf6ff89a4c2b6e80565abebc00cd860b8892"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/atencion/EstadoAtencion.java",
+          "lines": 8,
+          "sha256": "2314e64fe05a94b404b046f80cd7063c7b6e4b9f472913af23f01514ff5a12c2"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/atencion/TipoAlerta.java",
+          "lines": 11,
+          "sha256": "719c16701b9fc8688d1cc2306a1e8ca9d9a25a2c744679ceaa48fd124811d59e"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/auth/AuthRequest.java",
+          "lines": 16,
+          "sha256": "c3e825a045eb7025d144cbc713f90260d4f6c0a26c89febae38b244522d7e27c"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/auth/AuthResponse.java",
+          "lines": 10,
+          "sha256": "0dde30d73d9549036c2b12fe7bf9d1ec9a7009e5806818c6b9d0ce56efb2eef3"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/auth/AuthTokens.java",
+          "lines": 4,
+          "sha256": "c8d9753f6e8e8683e8e428e0c8cabbeed8c175aeae711c4696f2d8d729d9742d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/auth/RefreshTokenRequest.java",
+          "lines": 11,
+          "sha256": "67d65a110cb2d8af9da2400591b407b504d66aa484b245f59a5e32eee8d1af4d"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/auth/RegisterResponse.java",
+          "lines": 11,
+          "sha256": "46cd97a5994520dca19094f40adba15816cf9080208767c1490619183ab427d5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/cisterna/EstadoFalla.java",
+          "lines": 18,
+          "sha256": "36ab268258d3a35fdfae277b2a437bb7b0c302d3011120b851b977263e54b204"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/Estado.java",
+          "lines": 7,
+          "sha256": "6043567642985844faca98ae17bf6de09d7d2864af017f8c1b44dca12d91df4b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/pedido/EstadoPedido.java",
+          "lines": 23,
+          "sha256": "437cd3a78b22bd89f398ea1f494f82f65377fa7032e4fdd20658cd06149d1a69"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/pedido/PrioridadPedido.java",
+          "lines": 7,
+          "sha256": "b435071ae93d71977c4d103a1dcf38d02a564452d05185f9ca40cb0e964d2037"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/RolesEnum.java",
+          "lines": 10,
+          "sha256": "d054178ccc3402331925c0944444efad1468915b982b3f265135fe502c4c0f27"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/trabajador/CategoriaLicencia.java",
+          "lines": 11,
+          "sha256": "c9ef738f2ddffd3a84ac2748285caf331d385c05c71bca8f36c656dd88584b5b"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/trabajador/EspecialidadTecnico.java",
+          "lines": 9,
+          "sha256": "e22b78f397850d2716c6319f661284925abb8a9b1531ad6e16bf7080d12c97a0"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/trabajador/NivelIngles.java",
+          "lines": 10,
+          "sha256": "d7e6ba14d7511d3019734d6dc2a04b191ae5e446031ff9d8b2df554638733753"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/trabajador/NivelTecnico.java",
+          "lines": 7,
+          "sha256": "fa88ed292ff690f6f36dee56306c22845a99432b28ce44ab4103eb2cd2897da5"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/utils/trabajador/Turno.java",
+          "lines": 7,
+          "sha256": "337cc5c3a8634485448fdffbc98e53ca8f3940a7f226dccee393f1c848d84c8f"
+        },
+        {
+          "path": "without_backend/src/main/java/com/without/without_backend/WithoutBackendApplication.java",
+          "lines": 13,
+          "sha256": "f11eeffc0503458b9188ae8ac7a3389e85444d51af24abc25c8269ea20a088f9"
+        }
+      ],
+      "lines": 9563
+    }
+  ],
+  "counts": {
+    "front": {
+      "total": 32,
+      "passed": 26,
+      "failed": 6,
+      "date": "09/11/2026, inicio 20:26:25 (Lima); fecha inferida del mtime del archivo, no incluida en la línea de inicio"
+    },
+    "back": {
+      "total": 141,
+      "passed": 141,
+      "failed": 0,
+      "date": "09/11/2026, fin 20:26:15 -05:00 (fecha explícita en el log)"
+    },
+    "e2e": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "date": "28/10/2026, inicio 02:19:25.632 (Lima); startTime original 2026-10-28T07:19:25.632Z"
+    },
+    "historicalAggregate": {
+      "total": 206,
+      "passed": 200,
+      "failed": 6
+    }
+  },
+  "density": {
+    "confirmedProductDefects": 7,
+    "physicalLines": 21280,
+    "kloc": 21.28,
+    "defectsPerKloc": 0.3289473684210526,
+    "grouping": "Una incidencia de contraste por plantilla, un landmark y un idioma global; no equivale a causas raíz independientes"
+  },
+  "originals": [
+    {
+      "path": "evidencia-calidad/unitarias-frontend.log",
+      "mtimeUTC": "2026-11-10T01:26:30.128Z",
+      "sha256": "b7f8989c6c3c01922ec897647f22c493717464955f3affb30bc3fae93c01b89e"
+    },
+    {
+      "path": "evidencia-calidad/unitarias-backend.log",
+      "mtimeUTC": "2026-11-10T01:26:15.826Z",
+      "sha256": "0cb62d2a77b45de216be56d3fc3fb370f1fecb54de509b84f4658034c7959b68"
+    },
+    {
+      "path": "evidencia-calidad/cobertura-intentos.txt",
+      "mtimeUTC": "2026-11-10T01:30:14.740Z",
+      "sha256": "5bb78208ee9cb4be6a4dcc21f03b0e6866d9fde0052a23295ef54aa7be52c8f8"
+    },
+    {
+      "path": "without_teste2e/resultados-without/resultados.json",
+      "mtimeUTC": "2026-10-28T07:23:18.065Z",
+      "sha256": "5d9f3b2593b5f72a7ba33cf1c2d1891cc935010725db834ec513cbb12943f679"
+    },
+    {
+      "path": "without_teste2e/resultados-without/consola-final.txt",
+      "mtimeUTC": "2026-10-28T07:23:18.061Z",
+      "sha256": "f9670e63f73ccaa5688a4ca2078dd6702951ede4c8b9a1cbd16e1528b8faa611"
+    },
+    {
+      "path": "without_teste2e/resultados-without/reporte-html/index.html",
+      "mtimeUTC": "2026-10-28T07:23:18.472Z",
+      "sha256": "3f72a6c053ec5593de16e05f1326c6bc7e66018b87ad5b2609a22ad6317261ee"
+    },
+    {
+      "path": "evidencia-calidad/axe-inicio.json",
+      "mtimeUTC": "2026-11-10T01:27:21.023Z",
+      "sha256": "e008e4b6112ae300f036951d85f97de21b470c4708a2ab2dd992451d4370dff8"
+    },
+    {
+      "path": "evidencia-calidad/axe-nosotros.json",
+      "mtimeUTC": "2026-11-10T01:27:21.792Z",
+      "sha256": "3349dc76bd2ddb1187ff93a2b388f8f3d639a2775bef4b8a2f3d049c9e7bf9be"
+    },
+    {
+      "path": "evidencia-calidad/axe-contacto.json",
+      "mtimeUTC": "2026-11-10T01:27:22.464Z",
+      "sha256": "a1049df6b3a8019c8c5d5e89122cf632935819e74ba7fbeb3f0718a12546826a"
+    },
+    {
+      "path": "evidencia-calidad/axe-productos.json",
+      "mtimeUTC": "2026-11-10T01:27:23.177Z",
+      "sha256": "da72142289d7d71d399fd871763d6b079025d7191afd783ba4b1ff5893fb3fdd"
+    },
+    {
+      "path": "evidencia-calidad/axe-login.json",
+      "mtimeUTC": "2026-11-10T01:27:23.859Z",
+      "sha256": "dc1895f6e05824714edf1a7ea6dbde9161ab5cd550b2e4ca8c1d26b3d479f148"
+    },
+    {
+      "path": "evidencia-calidad/axe-register.json",
+      "mtimeUTC": "2026-11-10T01:27:24.402Z",
+      "sha256": "339ef1db1e6e62b98ea7a09110414c4a18707b05ad55b4baa08be1f7334ffb41"
+    }
+  ]
+}

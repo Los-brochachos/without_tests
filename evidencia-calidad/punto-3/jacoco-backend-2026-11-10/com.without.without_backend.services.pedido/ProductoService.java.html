@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.pedido</a> &gt; <span class="el_source">ProductoService.java</span></div><h1>ProductoService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.pedido;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.pedido.producto.ProductoCreateRequest;
+import com.without.without_backend.dto.pedido.producto.ProductoResponse;
+import com.without.without_backend.dto.pedido.producto.ProductoUpdateRequest;
+import com.without.without_backend.entities.pedido.Producto;
+import com.without.without_backend.mappers.pedido.ProductoMapper;
+import com.without.without_backend.repositories.pedido.ProductoRepository;
+import com.without.without_backend.utils.Estado;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ProductoService {
+
+    private final ProductoRepository productoRepository;
+    private final ProductoMapper productoMapper;
+
+    public List&lt;ProductoResponse&gt; listarTodos() {
+
+<span class="nc" id="L28">        return productoRepository.findAll()</span>
+<span class="nc" id="L29">                .stream()</span>
+<span class="nc" id="L30">                .map(productoMapper::toResponse)</span>
+<span class="nc" id="L31">                .toList();</span>
+    }
+
+    public List&lt;ProductoResponse&gt; listarActivos() {
+
+<span class="nc" id="L36">        return productoRepository</span>
+<span class="nc" id="L37">                .findByEstado(Estado.ACTIVO)</span>
+<span class="nc" id="L38">                .stream()</span>
+<span class="nc" id="L39">                .map(productoMapper::toResponse)</span>
+<span class="nc" id="L40">                .toList();</span>
+    }
+
+    public ProductoResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L45">        Producto producto = productoRepository</span>
+<span class="nc" id="L46">                .findById(id)</span>
+<span class="nc" id="L47">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L48">                        new NoSuchElementException(&quot;Producto no encontrado&quot;));</span>
+
+<span class="nc" id="L50">        return productoMapper.toResponse(producto);</span>
+    }
+
+    public ProductoResponse buscarActivoPorId(Integer id) {
+
+<span class="nc" id="L55">        Producto producto = productoRepository</span>
+<span class="nc" id="L56">                .findByIdProductoAndEstado(id, Estado.ACTIVO)</span>
+<span class="nc" id="L57">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L58">                        new NoSuchElementException(&quot;Producto no encontrado&quot;));</span>
+
+<span class="nc" id="L60">        return productoMapper.toResponse(producto);</span>
+    }
+
+    @Transactional
+    public ProductoResponse crearProducto(
+            ProductoCreateRequest request) {
+
+<span class="nc" id="L67">        if (productoRepository</span>
+<span class="nc" id="L68">                .findByNombre(request.nombre())</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                .isPresent()) {</span>
+
+<span class="nc" id="L71">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L72">                    &quot;Ya existe un producto con ese nombre&quot;);</span>
+        }
+
+<span class="nc" id="L75">        Producto producto = productoMapper.toEntity(request);</span>
+
+<span class="nc" id="L77">        producto.setEstado(Estado.ACTIVO);</span>
+
+<span class="nc" id="L79">        producto = productoRepository.save(producto);</span>
+
+<span class="nc" id="L81">        return productoMapper.toResponse(producto);</span>
+    }
+
+    @Transactional
+    public ProductoResponse actualizarProducto(
+            Integer id,
+            ProductoUpdateRequest request) {
+
+<span class="nc" id="L89">        Producto producto = productoRepository</span>
+<span class="nc" id="L90">                .findById(id)</span>
+<span class="nc" id="L91">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L92">                        new NoSuchElementException(&quot;Producto no encontrado&quot;));</span>
+
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        if (request.nombre() != null</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">                &amp;&amp; !producto.getNombre().equals(request.nombre())</span>
+<span class="nc" id="L96">                &amp;&amp; productoRepository</span>
+<span class="nc" id="L97">                        .findByNombre(request.nombre())</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                        .isPresent()) {</span>
+
+<span class="nc" id="L100">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L101">                    &quot;Ya existe un producto con ese nombre&quot;);</span>
+        }
+
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        if (request.nombre() != null) {</span>
+<span class="nc" id="L105">            producto.setNombre(request.nombre());</span>
+        }
+
+<span class="nc bnc" id="L108" title="All 2 branches missed.">        if (request.tipoGas() != null) {</span>
+<span class="nc" id="L109">            producto.setTipoGas(request.tipoGas());</span>
+        }
+
+<span class="nc bnc" id="L112" title="All 2 branches missed.">        if (request.unidadMedida() != null) {</span>
+<span class="nc" id="L113">            producto.setUnidadMedida(request.unidadMedida());</span>
+        }
+
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        if (request.precioUnitario() != null) {</span>
+<span class="nc" id="L117">            producto.setPrecioUnitario(request.precioUnitario());</span>
+        }
+
+<span class="nc" id="L120">        producto = productoRepository.save(producto);</span>
+
+<span class="nc" id="L122">        return productoMapper.toResponse(producto);</span>
+    }
+
+    @Transactional
+    public void eliminarProducto(Integer id) {
+
+<span class="nc" id="L128">        Producto producto = productoRepository</span>
+<span class="nc" id="L129">                .findById(id)</span>
+<span class="nc" id="L130">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L131">                        new NoSuchElementException(&quot;Producto no encontrado&quot;));</span>
+
+<span class="nc" id="L133">        producto.setEstado(Estado.INACTIVO);</span>
+
+<span class="nc" id="L135">        productoRepository.save(producto);</span>
+<span class="nc" id="L136">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
