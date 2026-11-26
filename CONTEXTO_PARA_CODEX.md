@@ -1,0 +1,262 @@
+# Continuidad del proyecto WITHOUT para otro Codex
+
+**Actualizado:** 26 de noviembre de 2026, zona America/Lima.
+
+Este documento resume una conversación extensa y verificaciones locales. No es un resultado de nuevas pruebas, no contiene credenciales y no sustituye los reportes originales. Sirve para continuar el trabajo en otro equipo o conversación. Las autorizaciones técnicas y el estado de la base del equipo anterior no deben suponerse vigentes en otro equipo.
+
+## 1. Objetivo actual
+
+Preparar el proyecto integrador final de aseguramiento y calidad de software de WITHOUT. Antes se trabajó T3/PC13, con código, pruebas, cobertura, AXE, defectos e informe. El trabajo final exige actividades adicionales; no basta con cambiar la portada de PC13.
+
+El usuario está trabajando en VS Code con la extensión Codex. Prefiere explicaciones claras en español, pasos concretos, texto listo para Word y comandos PowerShell para abrir evidencias. No conoce todos los términos de QA. Distinguir siempre implementación, diseño, ejecución real, resultado histórico y actividad pendiente.
+
+## 2. Estructura actual y cambio de carpetas
+
+La carpeta raíz del equipo original es `C:\Users\Smartgo\Desktop\T2_GRUPO_06`. En otro equipo usar la raíz real, no imponer esta ruta.
+
+```text
+T2_GRUPO_06/
+├── without_backend/
+├── without_frontend/
+└── without_tests/
+    ├── .git/
+    ├── CONTEXTO_PARA_CODEX.md
+    ├── without_teste2e/
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── playwright.config.ts
+    │   ├── tests/e2e/
+    │   └── resultados-without/
+    └── evidencias_calidad/
+        ├── axe-*.json
+        ├── resumen-axe.json
+        ├── inicio.png y otras capturas
+        └── punto-3/
+```
+
+Backend, frontend y el contenedor de pruebas tienen repositorios Git independientes; comprobar límites y estado antes de operar con Git.
+
+Antes, `without_teste2e` era la carpeta contenedora y dentro estaban otra `without_teste2e` y `evidencia-calidad`. El usuario pidió expresamente la estructura actual. El contenedor se renombró a `without_tests` y las evidencias a **`evidencias_calidad`** (guion bajo, plural). No volver a anidar otra carpeta del mismo nombre.
+
+Después del cambio se corrigieron dos rutas:
+
+- El import inicial de `without_teste2e/playwright.config.ts` es `./tests/e2e/entorno`.
+- `tsconfig.json` incluye `playwright*.config.ts` y `tests/**/*.ts`, sin prefijo repetido.
+
+El 26/11/2026 se verificó TypeScript sin errores y Playwright identificó 33 ejecuciones en 11 archivos. **Solo se listaron: no se ejecutaron casos ni se tocó MySQL en esa verificación.**
+
+### Rutas antiguas: atención
+
+Numerosos Markdown, enlaces HTML y scripts históricos siguen usando `evidencia-calidad`, el nombre anterior del contenedor o rutas absolutas del equipo original. No considerar una evidencia perdida solo por un enlace roto: buscar su ubicación actual.
+
+`metricas.cjs`, `punto-3/generar-resumenes.cjs` y `punto-3/VerificarBaseTest.java` contienen supuestos de ubicación anteriores. Revisarlos antes de ejecutarlos. No regenerar resúmenes históricos indiscriminadamente: algunos conservan valores fijos y pueden sobrescribir estados actuales con textos viejos.
+
+## 3. Producto implementado
+
+- Frontend: Angular 22.2, TypeScript 6, PrimeNG 22, Tailwind CSS 4, RxJS.
+- Backend: Java 25, Spring Boot 4.1.1, MVC, Security, JWT, JPA/Hibernate, MySQL, Bean Validation y Lombok. Confirmar versiones desde los manifiestos antes de instalar.
+- Hay Swagger/OpenAPI, paginación de pedidos y cierre de sesión por inactividad.
+- Roles: CLIENTE, PROGRAMADOR, CONDUCTOR, TECNICO, ANALISTA, ADMIN y SUPERADMIN. Este último utiliza una jerarquía de roles.
+- Flujos: autenticación, perfil, pedidos/detalles/seguimiento, programación, modificación y cancelación de atenciones, inicio/finalización por conductor, administración, alertas, fallas y mantenimiento.
+- Hay español/quechua y preferencias visuales. `IdiomaService` actualiza `document.documentElement.lang`; los diccionarios quechuas requieren validación lingüística, no certificarlos solo por existir.
+- `src/index.html` conserva una declaración inicial `lang="en"`. Evaluar carga inicial y estado posterior, sin ignorar el cambio dinámico.
+
+En la revisión del 25–26/11 se encontraron como HEAD:
+
+| Componente | Commit | Fecha del commit |
+|---|---|---|
+| Backend | b26e3a5 | 15/11/2026 |
+| Frontend | 62f7164 | 15/11/2026 |
+
+El borrador del usuario menciona 892f890 y 5c4a6bd: existen, pero son referencias anteriores. Si cambia HEAD, actualizar este dato y asociar cada ejecución con su versión real. No atribuir resultados del 10/11 al código del 15/11.
+
+## 4. Seguridad, base de datos y autorizaciones
+
+- No publicar ni imprimir contraseñas, tokens, `.env`, cookies o trazas de autenticación. No trasladar credenciales a este documento.
+- El usuario autorizó anteriormente corregir el estado inicial de detalles, reparar las seis pruebas frontend, integrar herramientas de cobertura y ejecutar sobre la base de pruebas. No interpretar eso como permiso para modificar datos de producción o desplegar.
+- Para una solicitud de análisis, no modificar archivos ni ejecutar pruebas que escriban datos.
+- Las credenciales locales están en la configuración habitual y no se reproducen aquí.
+- Perfil `test`: `without_backend/src/test/resources/application-test.properties` apunta a `jdbc:mysql://localhost:3306/withoutdb_test`.
+- Por decisión explícita del usuario, las pruebas heredan las credenciales locales; **no necesitan TEST_DB_USER/TEST_DB_PASSWORD en la configuración actual**. La cuenta no está necesariamente limitada por permisos a la base de pruebas. No afirmar aislamiento por usuario.
+- Hibernate usa **create-drop**: crea tablas al abrir el contexto y las elimina al cerrarlo. No prometer tablas persistentes tras ejecutar.
+- `TestDatabaseInitializer` exige el perfil test, rechaza dev/prod y restringe host/puerto/base a localhost:3306/withoutdb_test, sin parámetros JDBC. Revisarlo y verificar la conexión efectiva ANTES de ejecutar en otro equipo.
+- Los inicializadores de datos de desarrollo están bajo `dev`. No activar ese perfil para integración aislada. El seeder no es una copia de seguridad.
+- Actualmente también existe `ConsultasJpaTest`, con integración MySQL real. No asumir que solo dos clases del backend conectan a MySQL.
+- Playwright crea y modifica pedidos/atenciones y puede crear recursos de preparación. Su configuración no arranca servidores automáticamente. El README E2E histórico usa dev y datos del seeder: no confundirlo con el entorno aislado de las pruebas Maven.
+- No ejecutar dos contextos/procesos create-drop concurrentes sobre la misma base.
+
+## 5. Pruebas y cobertura: evidencia histórica real
+
+Las rutas de esta tabla son relativas a **without_tests/**.
+
+| Evidencia | Resultado | Fecha Lima | Ubicación actual |
+|---|---|---|---|
+| Backend completo anterior | 203 ejecutadas, 203 aprobadas, 0 fallos | 10/11/2026, fin 03:52:10 | evidencias_calidad/punto-3/backend-suite-completa-2026-11-10.log |
+| Frontend después de correcciones | 32 ejecutadas, 32 aprobadas, 0 fallos | 10/11/2026, inicio 03:57:18 | evidencias_calidad/punto-3/frontend-corregido-2026-11-10.log |
+| Playwright | 11 casos × 3 navegadores = 33 aprobadas | 28/10/2026, inicio 02:19:25 | without_teste2e/resultados-without/resultados.json y consola-final.txt |
+
+### Cobertura del backend conservada (JaCoCo 0.8.14, 10/11)
+
+Directorio: `evidencias_calidad/punto-3/jacoco-backend-suite-completa-2026-11-10/`.
+
+| Métrica | Cubiertas / medibles | Porcentaje |
+|---|---|---|
+| Instrucciones | 7677 / 12258 | 62,63 % |
+| Líneas | 1345 / 2668 | 50,41 % |
+| Ramas | 261 / 522 | 50,00 % |
+| Métodos | 231 / 545 | 42,39 % |
+
+Originales: `index.html`, `jacoco.xml` y archivo `.exec`. El primer porcentaje del HTML es de instrucciones, no líneas.
+
+### Cobertura frontend conservada (Vitest 5.0.3 + V8, después de reparar pruebas)
+
+Directorio: `evidencias_calidad/punto-3/vitest-frontend-corregido-2026-11-10/`.
+
+| Métrica | Cubiertas / medibles | Porcentaje |
+|---|---|---|
+| Statements | 278 / 1549 | 17,94 % |
+| Branches | 186 / 789 | 23,57 % |
+| Functions | 95 / 499 | 19,03 % |
+| Lines | 202 / 1056 | 19,12 % |
+
+Originales: `index.html` y `coverage-summary.json`. Alcance de aquella medición: 64 archivos TypeScript bajo src/app, excluyendo spec. No es cobertura de HTML/CSS ni E2E.
+
+También existen reportes de selecciones anteriores de 20, 44, 68 y 97 pruebas y frontend con seis fallos. **No sumarlos:** contienen casos repetidos y estados de versiones anteriores. No borrar historia ni tratar esas cifras como últimas.
+
+### Evidencia local más reciente observada, pendiente de consolidar
+
+El 25/11 se inspeccionaron 30 XML en `without_backend/target/surefire-reports`, que sumaban **262 pruebas, 0 fallos, 0 errores y 0 omitidas**, con reportes del 15/11. Esto fue una lectura de artefactos, NO una ejecución nueva. Verificar consistencia de timestamps, selección, versión y log antes de presentarlo como una corrida única reproducible.
+
+El JaCoCo de target todavía tenía fecha 10/11; no atribuir esos porcentajes a las 262 pruebas. Se encontraron 30 clases de prueba backend y 17 `.spec.ts` frontend. Número de archivos no es número de casos ni cobertura.
+
+## 6. Correcciones ya hechas y defectos
+
+- Cuatro fallos sidebar provenían de mock incompleto de Auth: se agregó getAccessToken y control HTTP simulado.
+- Dos fallos dashboard provenían de expectativas antiguas: conductor consulta atenciones/asignadas y ADMIN incluye trabajadores. El menú actual debe reevaluarse porque hubo cambios posteriores.
+- No se eliminaron pruebas para obtener 32/32; se comprobaron perfil, encabezado Bearer y navegación.
+- Defecto de producto D08: `DetallePedidoService.agregarDetalleValidado` no asignaba estado al detalle nuevo. Se agregó `detalle.setEstado(Estado.ACTIVO)` antes de guardar.
+- Su prueba original es **DetallePedidoServiceTest.agregarDetallePropioDebeGuardarEstadoActivoYPrecioVigente**, NO PedidoServiceTest.insertarPedidoCreaDetalleYSeguimiento. El borrador del usuario confunde ambas; corregir trazabilidad.
+- Log de corrección: `evidencias_calidad/punto-3/correccion-estado-detalle.log` (68 aprobadas). El fallo inicial con repositorio simulado confirmó estado nulo, no una excepción SQL reproducida en la base habitual.
+
+### Línea base de accesibilidad y densidad
+
+AXE Core 4.11.0 se ejecutó mediante script el **09/11/2026, 20:27 Lima** sobre seis páginas públicas. No fue una sesión de la extensión axe DevTools.
+
+| ID original | Ubicación | Evidencia histórica | Severidad propuesta |
+|---|---|---|---|
+| D01 | Inicio | 4 ocurrencias de contraste | Alta |
+| D02 | Nosotros | 6 ocurrencias de contraste | Alta |
+| D03 | Contacto | 4 ocurrencias de contraste | Alta |
+| D04 | Productos | 6 ocurrencias de contraste | Alta |
+| D05 | Registro | 2 ocurrencias de contraste | Alta |
+| D06 | Registro | 1 ocurrencia landmark-complementary-is-top-level, selector aside | Baja |
+| D07 | HTML inicial | lang=en para contenido español, confirmado por código | Media |
+
+Son **23 ocurrencias AXE = 22 de contraste + 1 de estructura**, agrupadas en seis incidencias. D07 se añadió por revisión del código. Hay 31 ocurrencias incomplete pendientes de revisión humana; no son defectos automáticamente confirmados.
+
+Reportes: `evidencias_calidad/axe-inicio.json`, `axe-nosotros.json`, `axe-contacto.json`, `axe-productos.json`, `axe-login.json`, `axe-register.json`, `resumen-axe.json`. Las capturas PNG corresponden a la interfaz, no a la extensión AXE. Un ejemplo medido: Sectores industriales en inicio, contraste 4,33:1 frente a 4,5:1.
+
+D06 es una buena práctica semántica, no automáticamente una infracción WCAG. El JSON sí conserva regla y cantidad: el borrador dice erróneamente que falta esa información. La persistencia del problema en la versión actual requiere reevaluación.
+
+D01–D07 no tienen cierre documentado. No afirmar vigencia de todos por haberlos observado históricamente. En D07 considerar que ahora IdiomaService cambia lang a es/qu. D08 fue corregido. Separar defectos del producto, defectos de scripts y riesgos no reproducidos.
+
+Línea base física documentada en `evidencias_calidad/punto-3/trazabilidad.json`:
+
+- Frontend: 104 archivos, 11 717 líneas (.ts/.html/.css bajo src, sin .spec.ts).
+- Backend: 156 archivos, 9563 líneas (.java bajo src/main/java).
+- Total: **21 280 líneas físicas = 21,280 KLOC**. Incluye comentarios y vacíos; archivo vacío cuenta cero. No incluye pruebas, dependencias, recursos ni generados.
+- Densidad inicial: **7 / 21,280 = 0,329 defectos/KLOC**. Agrupación por plantilla, no siete causas raíz independientes.
+- No añadir D08 retroactivamente ni presentar ese tamaño como actual. Falta densidad nueva si se quiere evaluar la versión final.
+- Un script antiguo contó app.css vacío como una línea: metricas.json conserva 11 718 frontend. El inventario corregido es el de trazabilidad.json.
+- Críticos confirmados en la evaluación anterior: **0**, sin demostrar ausencia. Riesgos pendientes: configuración, privilegios, concurrencia y divulgación de errores. No inferir vulnerabilidades explotadas a partir de riesgos.
+
+## 7. Entrega final: requisitos del profesor
+
+PDF grupal: `EF_grupoXX.pdf`, penalización de 2 puntos por nombre/formato incorrecto. El borrador más reciente dice **Grupo 9**, aunque la carpeta se llame GRUPO_06. Confirmar el grupo oficial; si es 9, nombre `EF_grupo09.pdf`. Esta consigna final NO exige paper adicional; PC13 anterior sí lo pedía.
+
+Estructura: portada, resumen ejecutivo, 1 descripción, 2 validación de requisitos, 3 casos, 4 resultados, 5 defectos, 6 ISO/IEC 25010, 7 accesibilidad/ODS10, 8 automatización, 9 integración continua, 10 métricas, 11 mejoras e IA, 12 conclusiones, anexos con evidencias/scripts/capturas/repositorio. Incluir participación de todos.
+
+Mínimos:
+
+- 10 requisitos funcionales, relacionados con historias, casos y evidencias; añadir criterios de aceptación.
+- 15 casos funcionales DISEÑADOS Y EJECUTADOS, con esperado/obtenido/Pass-Fail.
+- 5 escenarios de aceptación ejecutados.
+- 3 sesiones exploratorias reales documentadas (objetivo, responsable, fecha, duración real, recorrido, datos, hallazgos y evidencias).
+- 5 incidencias: ID, descripción, evidencia, severidad, prioridad, estado, acción correctiva.
+- ISO/IEC 25010: usabilidad, rendimiento, fiabilidad, seguridad, compatibilidad, mantenibilidad, accesibilidad. Declarar edición, adaptar sin afirmar certificación; documentar criterios y límites.
+- Herramientas enumeradas: WAVE, Lighthouse y axe DevTools. No está claro si son alternativas; hasta aclaración, planificar las tres. AXE Core histórico no demuestra uso de la extensión.
+- Al menos 3 pruebas automatizadas con código, evidencia y resultados. Ya existe Playwright; no añadir frameworks sin necesidad.
+- Pipeline GitHub Actions O Jenkins: compilación, pruebas y resultados, con ejecución real y capturas. Un YAML sin corrida no cumple.
+- Métricas: aprobación, fallo, cobertura de requisitos, densidad, distribución por severidad; gráficos y conclusiones. Cobertura de requisitos NO es cobertura de código.
+- Corrección A15 para sección 11: **3 mejoras técnicas + 3 mejoras de proceso + 3 riesgos futuros + 3 aportes de IA**, cada uno justificado, y reflexión de aproximadamente **80–100 palabras** sobre uso reflexivo de IA.
+
+## 8. Borrador del usuario y evaluación previa
+
+El usuario redactó hasta apartado 7. Su documento tiene buena descripción y planificación, pero no está terminado como evaluación ejecutada:
+
+- Diseña RF01–RF10 y HU01–HU07, CP01–CP15, PA01–PA05 y PE01–PE03.
+- CP01–CP11 son casos anteriores con comprobaciones ampliadas; no extender el Pass histórico a comprobaciones nuevas sin ejecutarlas.
+- CP12: conductor ocupado; CP13: cisterna ocupada; CP14: atención ajena; CP15: cancelar sin motivo.
+- CP11 existente YA comprueba motivo vacío/espacios. CP15 puede separarse, pero explicar su ejecución y no duplicar conteos sin criterio.
+- CP07 agrupa muchas variantes; registrar resultado individual de cada variante.
+- PA01–PA05 y PE01–PE03 están diseñados/planificados, no acreditados como ejecutados. No inventar sesiones retrospectivas.
+- Falta apartado 4 de resultados y apartados 8–12 en el texto recibido, además del resumen ejecutivo y anexos.
+- Las evidencias de matriz dicen genéricamente “Unidad 3”; sustituir por identificadores/rutas/fechas y resultados precisos.
+- Dice que los scripts Playwright están ausentes: **falso para esta carpeta**, sí se conservan.
+- Confunde la prueba original de D08; ver sección 6.
+- Dice que D06 no tiene regla/cantidad: sí existe el detalle en axe-register.json.
+- Hay restos de conversación (“vamos ir con este punto”, “5:31 PM”) y salto de tabla 14 a 20; limpiar antes de exportar.
+- Las tablas/fuentes con APA necesitan numeración coherente, títulos y notas; no son evidencias nuevas por estar redactadas.
+
+## 9. Qué falta ejecutar o acreditar
+
+1. Inventariar la versión final, dependencias y pruebas actuales.
+2. Completar matriz RF-HU-CA-CP-evidencia, con estados reales.
+3. Diseñar con detalle y ejecutar 15 casos funcionales, 5 aceptaciones y 3 exploratorias, en entorno preparado.
+4. Renovar cobertura y resultados, sin mezclar fechas o alcances.
+5. Aplicar WAVE/Lighthouse/axe DevTools y revisar teclado, foco, formularios, lectores de pantalla y temas/idiomas. No existe evidencia verificada previa de las tres extensiones/herramientas actuales.
+6. Actualizar incidencias según evidencia y corregir solo dentro del alcance autorizado.
+7. Configurar CI y conservar una corrida real. No se encontró configuración local de GitHub Actions/Jenkins en la revisión; no se verificó el estado remoto.
+8. Medir rendimiento de manera reproducible: la duración de una suite no es rendimiento de la aplicación.
+9. Preparar gráficos, mejoras A15, conclusiones y PDF con grupo confirmado.
+
+## 10. Comandos de orientación
+
+Desde la raíz, comprobación TypeScript de las pruebas sin ejecutar casos ni generar JS:
+
+```powershell
+node .\without_frontend\node_modules\typescript\bin\tsc --noEmit --project .\without_tests\without_teste2e\tsconfig.json
+```
+
+Desde `without_tests/without_teste2e`, solo listar casos sin reemplazar los reporteros de evidencia con nuevas salidas:
+
+```powershell
+.\node_modules\.bin\playwright.cmd test --list --reporter=list
+```
+
+Frontend, desde `without_frontend` (ejecuta pruebas y escribe cobertura):
+
+```powershell
+npm.cmd run test:coverage
+```
+
+Backend, SOLO tras verificar MySQL y aislamiento en el nuevo equipo (ejecuta pruebas y crea/elimina tablas test):
+
+```powershell
+.\mvnw.cmd test jacoco:report
+```
+
+Antes de una corrida nueva conservar originales y usar un archivo JaCoCo .exec nuevo o un procedimiento de limpieza seguro: no mezclar instrumentación anterior. En portátil nuevo pueden faltar Java, Node, MySQL, dependencias y navegadores de Playwright. Avisar antes de instalar o alterar configuraciones; no copiar node_modules como única estrategia de instalación reproducible.
+
+Para abrir un reporte sin ejecutar pruebas:
+
+```powershell
+Start-Process '.\without_tests\evidencias_calidad\punto-3\vitest-frontend-corregido-2026-11-10\index.html'
+Start-Process '.\without_tests\evidencias_calidad\punto-3\jacoco-backend-suite-completa-2026-11-10\index.html'
+```
+
+## 11. Primer mensaje recomendado para continuar
+
+> Lee `without_tests/CONTEXTO_PARA_CODEX.md`. Verifica primero las rutas y el estado actual del repositorio. Ayúdame a completar la entrega EF, diferenciando evidencia histórica, código implementado y actividades pendientes. No publiques credenciales ni ejecutes pruebas que escriban en MySQL hasta verificar la base de pruebas en este equipo. No inventes resultados, capturas, requisitos aprobados ni sesiones exploratorias. Primero presenta el diagnóstico y las siguientes acciones que correspondan a mi solicitud.
+
+Este archivo conserva contexto técnico, no la conversación completa. Copiarlo junto con código y reportes; el historial de Codex no se transporta con Git. Verificar archivos ignorados: los reportes y configuraciones locales pueden no estar en el repositorio remoto. Revisar datos sensibles antes de compartir la carpeta.
