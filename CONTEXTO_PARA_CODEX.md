@@ -2,6 +2,8 @@
 
 **Actualizado:** 26 de noviembre de 2026, zona America/Lima.
 
+**Leer también las secciones 12 y 13:** contienen la continuidad posterior a la creación inicial de este archivo: apartados 1–7 redactados en el chat, comprobación directa de GitHub y pendientes vigentes. Esta actualización no representa nuevas ejecuciones de pruebas.
+
 Este documento resume una conversación extensa y verificaciones locales. No es un resultado de nuevas pruebas, no contiene credenciales y no sustituye los reportes originales. Sirve para continuar el trabajo en otro equipo o conversación. Las autorizaciones técnicas y el estado de la base del equipo anterior no deben suponerse vigentes en otro equipo.
 
 ## 1. Objetivo actual
@@ -260,3 +262,121 @@ Start-Process '.\without_tests\evidencias_calidad\punto-3\jacoco-backend-suite-c
 > Lee `without_tests/CONTEXTO_PARA_CODEX.md`. Verifica primero las rutas y el estado actual del repositorio. Ayúdame a completar la entrega EF, diferenciando evidencia histórica, código implementado y actividades pendientes. No publiques credenciales ni ejecutes pruebas que escriban en MySQL hasta verificar la base de pruebas en este equipo. No inventes resultados, capturas, requisitos aprobados ni sesiones exploratorias. Primero presenta el diagnóstico y las siguientes acciones que correspondan a mi solicitud.
 
 Este archivo conserva contexto técnico, no la conversación completa. Copiarlo junto con código y reportes; el historial de Codex no se transporta con Git. Verificar archivos ignorados: los reportes y configuraciones locales pueden no estar en el repositorio remoto. Revisar datos sensibles antes de compartir la carpeta.
+
+## 12. Actualización posterior: trabajo del informe EF, apartados 1–7
+
+Después de crear este archivo, el usuario fue enviando su borrador por partes. Se revisaron los adjuntos y se entregaron versiones corregidas en el chat, listas para copiar a Word. **No se creó ni actualizó un documento Word/PDF ni se guardó aquí el texto completo de esos apartados.** Pedir el borrador consolidado del usuario si se necesita revisar exactamente lo que incorporó. Los adjuntos en la carpeta personal .codex del equipo original no se trasladan automáticamente.
+
+### Dinámica acordada
+
+- Mantener las 12 secciones principales exigidas por el profesor. Organizar subapartados sin inventar requisitos adicionales de la rúbrica.
+- Diferenciar diseño, ejecución, evidencia histórica y pendiente. No redactar como completadas las actividades que solo están planificadas.
+- El usuario decidió que el subapartado de commits del Punto 1 puede retirarse porque no es un requisito explícito. Mantener identificación de versión/fecha dentro del ambiente y las ejecuciones; no insistir en una tabla independiente obligatoria.
+- No se realizaron pruebas, instalaciones, cambios de frontend/backend ni operaciones de base de datos durante estas revisiones documentales.
+
+### Apartado 1 entregado
+
+Descripción/problemática, objetivos, alcance, siete roles, arquitectura/tecnologías y relación potencial con ODS 10. Los objetivos incluyen los mínimos de la consigna. No afirmar beneficios sociales ya medidos. Español/quechua y temas visuales son implementaciones cuya calidad requiere evaluación.
+
+### Apartado 2 entregado
+
+Se mantuvieron RF01–RF10 y HU01–HU07, con prioridades, criterios observables y una matriz RF–HU–CA–CP–evidencia.
+
+- RF09 exige programador, atención PROGRAMADA, recursos activos/disponibles, horario válido y conservación de identificadores.
+- RF10 precisa atención PROGRAMADA y pedido EN_PREPARACION, motivo no vacío de hasta 250 caracteres y retorno a RECIBIDO.
+- Se conservaron los CA ligados a historias, aunque su número no coincida con RF.
+- Nuevos criterios de diseño: CA01.5 productos repetidos; CA01.6 cantidad 0.01 válida; CA02.5 recursos inactivos; CA02.6 conservación de datos tras rechazo; CA03.5 rechazo sin cambios; CA04.5 límites 250/251; CA04.6 edición inválida; CA04.7 cancelación en estado no permitido; CA04.8 cancelación rechazada sin cambios. No presentarlos como criterios históricos ya ejecutados.
+- La matriz usa E-HIST para el JSON Playwright del 28/10, S-CP para scripts y P-BE para pruebas Java; no equiparar código existente con Pass.
+- Diferenciar cobertura de diseño, cobertura de ejecución y cumplimiento completo. Un requisito con un caso ejecutado puede conservar criterios pendientes.
+
+### Apartado 3 entregado
+
+Diseño de 15 CP, 5 PA y 3 PE. Datos válidos/invalidos/límite, ambiente y registro de estados. Se explicaron las diferencias entre mocks, integración MySQL create-drop y pruebas funcionales con servidores y datos persistentes durante el recorrido. El perfil test de Maven NO configura automáticamente Playwright.
+
+- CP07 incluye variantes de campos obligatorios, 0/0.009 inválidos, 0.01 válido, producto inactivo y repetido.
+- CP08 incluye programación válida, horarios inválidos, recursos inactivos y segunda atención activa.
+- CP10 incluye edición válida y rechazos por estado, horario, recursos y disponibilidad.
+- CP11 incluye motivo válido y 250 caracteres.
+- CP14 separa iniciar atención ajena PROGRAMADA y finalizar otra ajena EN_CURSO.
+- CP15 se amplió y tituló **Cancelaciones rechazadas**: vacío, espacios, 251 caracteres y estado no PROGRAMADA. Ajustar las referencias antiguas que solo dicen «sin motivo» si se consolida el informe.
+- Variantes CPxx-Vxx con resultado y evidencia propios. No inflar el total de casos principales contando variantes y navegadores como casos nuevos.
+- PA01 registro; PA02 programación; PA03 entrega; PA04 cancelación; PA05 protección de atenciones.
+- PE01 sesión (incluye expiración/inactividad), PE02 pedidos/paginación, PE03 atenciones y acciones repetidas. Treinta minutos es duración propuesta, no sesión realizada.
+
+### Apartado 4 entregado
+
+El usuario no lo tenía. Se preparó un registro honesto con resultados existentes y actividades pendientes, **sin ejecutar los 15 CP finales**:
+
+- CP01–CP11: Pass histórico según alcance original del 28/10; no extenderlo a nuevas comprobaciones.
+- CP12–CP15 y variantes ampliadas: sin resultados finales documentados.
+- PA01–PA05 y PE01–PE03: no ejecutados como escenarios/sesiones finales acreditados.
+- Tabla con backend 203/203 y frontend 32/32 del 10/11; conjunto backend posterior 262/262 en 30 XML del 15/11, pendiente de consolidar como corrida con versión/log.
+- No sumar estas filas ni corridas intermedias: hay pruebas repetidas.
+- Se repitió la lectura de los 30 XML: todos indicaban fecha 15/11, total 262, fallos/errores/omitidas cero. Esa lectura no fue una ejecución nueva.
+
+### Apartado 5 entregado
+
+Numeración consolidada DEF01–DEF08 equivalente a D01–D08.
+
+- DEF01–DEF05: contraste histórico, pendiente de reevaluar, no «corregido».
+- DEF06: una ocurrencia de landmark-complementary-is-top-level en registro, buena práctica; severidad propuesta baja, prioridad baja; no «regla desconocida».
+- DEF07: idioma inicial y efecto dinámico es/qu; no asumir comportamiento completo por lectura estática.
+- DEF08: corregido/verificado históricamente; prueba correcta DetallePedidoServiceTest.agregarDetallePropioDebeGuardarEstadoActivoYPrecioVigente.
+- Severidad y prioridad del informe son propuestas, no traducción automática de impacto AXE ni CVSS.
+- Críticos confirmados anteriores: cero; no afirmar ausencia. Separar riesgos no reproducidos y defectos de scripts.
+
+### Apartado 6 entregado
+
+Evaluación cualitativa preliminar, sin calificaciones numéricas inventadas. Usabilidad, rendimiento, fiabilidad, seguridad, compatibilidad, mantenibilidad y accesibilidad.
+
+- Se mantuvo ISO/IEC 25010:2011 como referencia académica explícita del borrador, indicando que está retirada y existen sucesoras. No presentarla como edición vigente ni afirmar certificación. Fuente oficial consultada: https://www.iso.org/standard/35733.html ; edición 2023: https://www.iso.org/standard/78176.html . No afirmar que los siete aspectos de la consigna sean la lista completa de características de ISO.
+- La paginación en memoria es una observación implementativa; falta medir rendimiento. Duración de tests no es tiempo de respuesta de la aplicación.
+- El bloqueo del conductor no prueba ausencia de todas las carreras. Seguridad implementada no equivale a auditoría exhaustiva.
+- Se corrigió expresamente la falsa ausencia de scripts Playwright.
+- Cobertura y compatibilidad históricas no acreditan automáticamente la versión final.
+
+### Apartado 7 entregado
+
+Se explicó AXE Core histórico frente a las herramientas pendientes. Seis páginas públicas históricas (incluye login), sin extender cobertura a módulos autenticados ni estados interactivos.
+
+- AXE Core: archivos JSON reales, 23 ocurrencias (22 contraste + 1 estructura), 31 incomplete pendientes.
+- **WAVE, Lighthouse y axe DevTools: sin reportes verificados de esta evaluación final.** No se ejecutaron en estas conversaciones recientes.
+- Teclado, lector de pantalla, validación lingüística y temas visuales: pendientes de documentar.
+- No transformar una captura de la web en supuesto reporte de extensión. Los PNG muestran interfaz; los JSON prueban resultados automáticos.
+- ODS 10: contribución potencial a inclusión, sin impacto social medido.
+
+### Numeración propuesta de tablas para el borrador consolidado
+
+Punto 1: tablas 1–3, sin tabla de commits si el usuario la quitó.
+Punto 2: tablas 5–9 en el texto entregado; **revisar si queda un hueco de tabla 4** tras retirar la tabla de commits. No renumerar a ciegas sin ver el Word final.
+Punto 3: tablas 10–15 (incluye tabla nueva de variantes).
+Punto 4: tablas 16–20.
+Punto 5: tablas 21–25.
+Punto 6: tablas 26–34.
+Punto 7: tablas 35–39.
+
+La numeración es la utilizada en las respuestas, no una comprobación de un documento final. Revisar secuencia global de tablas/figuras y referencias antes de exportar.
+
+### Siguiente trabajo esperado
+
+El usuario está construyendo el informe por partes. Tras el apartado 7, quedan redactar/revisar 8 automatización, 9 CI, 10 métricas, 11 mejoras A15 y 12 conclusiones, además de resumen y anexos. No completar estos apartados con ejecuciones inventadas. Después deberá pasarse del diseño a las actividades reales pendientes, dentro del alcance autorizado y con MySQL verificado.
+
+## 13. Estado Git comprobado directamente en GitHub el 26/11/2026
+
+Se consultó `git status`, el historial y `git ls-remote origin refs/heads/main`. No se hizo fetch, pull, push, commit ni cambio de rama. Resultados de ese momento:
+
+| Repositorio | Rama | HEAD local | main remoto | Situación |
+|---|---|---|---|---|
+| without_backend | main | b26e3a5 | 892f890 | Un commit local pendiente de push |
+| without_frontend | main | 62f7164 | 5c4a6bd | Un commit local pendiente de push |
+| without_tests | main | e42d1e3 | e42d1e3 | Sincronizado antes de esta actualización del contexto |
+
+Remotos verificados:
+
+- https://github.com/Los-brochachos/without_backend.git
+- https://github.com/Los-brochachos/without_frontend.git
+- https://github.com/Los-brochachos/without_tests.git
+
+Los tres directorios estaban limpios antes de editar este archivo. Los commits pendientes backend/frontend son del 15/11; **no son cambios nuevos hechos durante la revisión del informe**. No hay que crear commits duplicados: si el usuario quiere compartirlos, basta con publicar los existentes, previa instrucción correspondiente.
+
+La presente actualización modifica solo `without_tests/CONTEXTO_PARA_CODEX.md`. Quedará pendiente de commit/push en tests hasta que el usuario lo solicite o lo haga. No afirmar que el otro equipo puede verla desde GitHub hasta comprobar su publicación. Tampoco confundir repositorios sincronizados con entrega académica completada o pruebas actuales aprobadas.
