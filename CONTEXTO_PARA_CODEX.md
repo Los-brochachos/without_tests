@@ -2,7 +2,7 @@
 
 **Actualizado:** 26 de noviembre de 2026, zona America/Lima.
 
-**Leer también las secciones 12 y 13:** contienen la continuidad posterior a la creación inicial de este archivo: apartados 1–7 redactados en el chat, comprobación directa de GitHub y pendientes vigentes. Esta actualización no representa nuevas ejecuciones de pruebas.
+**Empezar por la sección 14.** Contiene el estado más reciente del informe, los acuerdos con el profesor y las diferencias encontradas en la segunda PC. Las secciones 12 y 13 conservan el contexto histórico de la primera PC. Esta actualización no representa nuevas ejecuciones de pruebas.
 
 Este documento resume una conversación extensa y verificaciones locales. No es un resultado de nuevas pruebas, no contiene credenciales y no sustituye los reportes originales. Sirve para continuar el trabajo en otro equipo o conversación. Las autorizaciones técnicas y el estado de la base del equipo anterior no deben suponerse vigentes en otro equipo.
 
@@ -359,7 +359,7 @@ La numeración es la utilizada en las respuestas, no una comprobación de un doc
 
 ### Siguiente trabajo esperado
 
-El usuario está construyendo el informe por partes. Tras el apartado 7, quedan redactar/revisar 8 automatización, 9 CI, 10 métricas, 11 mejoras A15 y 12 conclusiones, además de resumen y anexos. No completar estos apartados con ejecuciones inventadas. Después deberá pasarse del diseño a las actividades reales pendientes, dentro del alcance autorizado y con MySQL verificado.
+Al cerrar esta etapa, quedaban por redactar los apartados 8–12. Esa redacción ya avanzó en la segunda PC. Consultar la sección 14 para los pendientes actuales.
 
 ## 13. Estado Git comprobado directamente en GitHub el 26/11/2026
 
@@ -379,4 +379,51 @@ Remotos verificados:
 
 Los tres directorios estaban limpios antes de editar este archivo. Los commits pendientes backend/frontend son del 15/11; **no son cambios nuevos hechos durante la revisión del informe**. No hay que crear commits duplicados: si el usuario quiere compartirlos, basta con publicar los existentes, previa instrucción correspondiente.
 
-La presente actualización modifica solo `without_tests/CONTEXTO_PARA_CODEX.md`. Quedará pendiente de commit/push en tests hasta que el usuario lo solicite o lo haga. No afirmar que el otro equipo puede verla desde GitHub hasta comprobar su publicación. Tampoco confundir repositorios sincronizados con entrega académica completada o pruebas actuales aprobadas.
+Esta comprobación pertenece a la primera PC. Para el estado de la segunda copia y del informe, consultar la sección 14.
+
+## 14. Continuidad más reciente del informe EF
+
+El usuario compartió la consigna completa y dos versiones del borrador como texto pegado. La última versión revisada contiene la portada del Grupo 9 y los apartados **1–9**. Después se entregaron en el chat los textos de **10 (métricas), 11 (mejoras e IA) y 12 (conclusiones)**, listos para integrar. Los apartados 1–12 ya tienen redacción de trabajo. Verificar en el Word si incorporó los tres últimos. Quedan el **resumen ejecutivo**, que va después de la portada y se cierra con los resultados finales, y los **anexos**. No se abrió ni editó un Word o PDF durante esta revisión. La consigna pide PDF grupal, participación de todos y nombre `EF_grupoXX.pdf`, con penalización de dos puntos por nombre o formato incorrecto. Para Grupo 9 corresponde `EF_grupo09.pdf`, si ese es el grupo oficial.
+
+### Revisión de la segunda PC
+
+La raíz de esta copia fue `D:\Descargas\without`. La lectura local de Git encontró backend en `Erick` (`c42dda9`), frontend en `Erick` (`3533f1c`) y tests en `main` (`4856cec`). Son repositorios independientes. El estado remoto no se consultó en esta revisión. Las referencias `b26e3a5` y `62f7164` del equipo anterior no estaban disponibles en el historial local de esta copia. Antes de ejecutar o atribuir resultados en la otra PC, comprobar rama, commit y archivos en el equipo correspondiente.
+
+- Backend: `PedidoService` usa paginación de Spring Data mediante `Pageable`, `findAll(pageable)` y consultas paginadas por estado o cliente. Corregir la observación antigua de «paginación en memoria» del punto 6 si sigue en el Word. El `Dockerfile` de despliegue empaqueta con las pruebas omitidas. Se encontraron solamente dos XML locales de Surefire con 20 pruebas aprobadas en total. El conjunto anterior de 30 XML con 262 resultados requiere recuperarse y asociarse con su corrida y versión.
+- Frontend: se encontraron 18 archivos `.spec.ts` en esta copia. Sigue existiendo `lang="en"` en el HTML inicial y el servicio de idioma lo actualiza a partir de la preferencia. El marcador local `.last-run.json` indicaba `failed` con la lista de fallos vacía. No permite establecer una causa ni el resultado de la suite actual.
+- Tests: existen los 11 scripts CP01–CP11 y la configuración de Playwright para Chromium, Firefox y WebKit. Los originales `resultados.json` y `consola-final.txt` del 28/10 faltaban en esta copia. La salida `resultados-without/` está ignorada por Git. `evidencias_calidad/metricas.json` conserva el resumen agregado de 33 ejecuciones aprobadas. Recuperar los originales desde la primera PC o conservar los reportes de una nueva corrida. Los seis JSON originales de AXE Core sí estaban disponibles y se verificaron 23 ocurrencias y 31 pendientes de revisión. Los logs históricos del 10/11 respaldan backend 203/203 y frontend 32/32.
+- En este trabajo se inspeccionaron archivos y se redactó el informe. No se ejecutaron suites, no se usó MySQL y no se cambió Render. No se creó el workflow ni se hizo commit o push.
+
+### Apartado 8. Automatización
+
+El texto presenta Playwright y TypeScript, e incluye fragmentos reales de tres scripts de `without_teste2e/tests/e2e/`: `cp01-login-valido.spec.ts` (administrador, menú Usuarios y botón Actualizar datos), `cp06-registrar-pedido.spec.ts` (creación HTTP 201, estado RECIBIDO y persistencia del pedido) y `cp09-registrar-atencion.spec.ts` (conductor, transiciones a EN_CURSO y FINALIZADA, y horas reales). Tablas 40–41. La evidencia histórica se presenta con su alcance y fecha. Para los anexos, incorporar código completo o enlaces al repo y reportes de ejecución. Evitar enlaces absolutos de esta PC en el PDF.
+
+### Apartado 9. Integración continua
+
+**Acuerdo posterior con el profesor. Cada push al repositorio del backend activará GitHub Actions y ejecutará toda la suite del backend, incluidas las pruebas de integración con MySQL.** Esto reemplaza la idea inicial de ejecutar únicamente dos clases JUnit. Render ya se usó para desplegar WITHOUT. Mantener separado el estado del despliegue y el de la CI. Vincular Render a la aprobación de los checks era una opción discutida y no se acordó ni se configuró durante esta revisión.
+
+El diseño redactado contempla `without_backend/.github/workflows/ci.yml`, evento `push`, Java 25, MySQL temporal con `withoutdb_test` y ejecución sin filtros con `./mvnw -B verify`. El workflow deberá comprobar la configuración efectiva del perfil de pruebas y usar el MySQL temporal dentro de la corrida conforme a las restricciones del inicializador. Publicar los XML de Surefire como artefactos, incluidos los disponibles si alguna prueba falla. Revisar el proyecto real al implementar. No basarse en el YAML antiguo con `-Dtest=PedidoServiceTest,DetallePedidoServiceTest`. La tabla del flujo es la 42.
+
+El usuario decidió **dejar el apartado 9 sin figuras en el cuerpo**. Las capturas requeridas por la consigna van en los **anexos**, junto con el enlace al workflow y el reporte Surefire. Conservar evidencia de una corrida real por push con fecha, rama, commit, estado, compilación y pruebas, artefacto y totales de aprobadas, fallidas, errores y omitidas. El apartado sigue redactado en futuro hasta que el workflow exista y se ejecute.
+
+### Apartado 10. Métricas y resultados
+
+- Tabla 43, resultados históricos por corrida. Playwright 33/33 del 28/10, backend 203/203 y frontend 32/32 del 10/11. Cada fila tiene 100 % de aprobación y 0 % de fallos. Las omisiones se registran aparte. No sumar corridas con pruebas repetidas ni usar esos datos como medición final. El conjunto de 262 resultados reportados en XML quedó fuera de esta tabla por su evidencia pendiente.
+- Tabla 44, cobertura de diseño de requisitos **10/10 (100 %)**. La de ejecución final se calcula como requisitos con al menos un caso ejecutado y respaldado en la versión evaluada, dividido entre 10. Queda pendiente. Evaluar aparte el cumplimiento de todos los criterios de cada requisito.
+- Densidad histórica **7 / 21,280 KLOC = 0,329 incidencias/KLOC**. El inventario de esa línea base fue de 21 280 líneas entre frontend y backend. Para la densidad final, usar incidencias y tamaño del mismo alcance y versión. DEF08 se incorporó después al registro consolidado.
+- Tabla 45, distribución del registro consolidado de ocho incidencias. Crítica 0 (0 %), alta 6 (75 %, DEF01–DEF05 y DEF08), media 1 (12,5 %, DEF07), baja 1 (12,5 %, DEF06). Cinco incidencias altas son de contraste pendientes de reevaluación. DEF08 tiene corrección verificada históricamente.
+- **Figura 1**, pruebas aprobadas por suite (Playwright 33, backend 203, frontend 32). **Figura 2**, incidencias por severidad (crítica 0, alta 6, media 1, baja 1). Los SVG se crearon en la raíz de la segunda PC, fuera del repo de tests, como `figura-1-pruebas-aprobadas.svg` y `figura-2-incidencias-severidad.svg`. Copiarlos con el informe o regenerarlos con esos datos si no se trasladaron. El texto pegado más reciente no tenía figuras rotuladas antes del punto 10. Si el Word incorpora otras, verificar la secuencia antes de exportar.
+
+### Apartados 11 y 12. Mejoras, IA y conclusiones
+
+El punto 11 se redactó con cuatro tablas (46–49) y una reflexión de aproximadamente 90 palabras. Contiene tres mejoras técnicas (contraste, idioma inicial y automatizar CP12/CP13/CP15), tres mejoras de proceso (trazabilidad versionada, revisión de CI antes de integrar y cierre/reapertura con pruebas), tres riesgos (asignaciones concurrentes, regresiones de accesibilidad y datos de prueba inestables) y tres aportes de IA (sugerir casos límite, revisar trazabilidad y formular hipótesis a partir de reportes). Cada propuesta tiene justificación. La reflexión centra la responsabilidad en QA, la validación humana contra requisitos y evidencia, y la protección de credenciales y datos personales.
+
+El punto 12 se entregó con seis conclusiones que recogen la trazabilidad de diseño, resultados históricos, defectos, prioridades de accesibilidad, evaluación ISO/IEC 25010, automatización, CI pendiente y revisión humana del uso de IA. Actualizar las conclusiones y el resumen ejecutivo cuando haya nuevos resultados acreditados.
+
+### Pendientes prioritarios
+
+1. Integrar 10–12 en el Word si aún faltan. Unificar CP15 como «Cancelaciones rechazadas» en la matriz y evitar contar dos veces el rechazo de motivo ya verificado históricamente en CP11. Corregir la observación de paginación y revisar el salto de Tabla 3 a Tabla 5 que quedó al retirar la tabla de commits. Las referencias 40–49 siguen la numeración del borrador antes de corregir ese salto.
+2. Implementar y verificar el workflow de alcance completo acordado con el profesor. Conservar las capturas y reportes en anexos.
+3. Ejecutar y acreditar 15 casos funcionales y sus variantes, 5 escenarios de aceptación y 3 sesiones exploratorias documentadas. Usar entorno de pruebas y comprobar aislamiento antes de operaciones que modifiquen datos. Registrar versión, caso, esperado, obtenido, estado y evidencia.
+4. Completar WAVE, Lighthouse y axe DevTools, comprobaciones de teclado y lector de pantalla, reevaluación de incidencias y medición de rendimiento. Los reportes AXE Core históricos son evidencia del motor mediante script.
+5. Actualizar matriz, métricas y conclusiones. Preparar resumen ejecutivo, anexos y PDF con nombre y grupo confirmados. Verificar que las evidencias y enlaces sean accesibles desde la otra PC o para el docente. El traspaso de este Markdown requiere copiarlo o publicarlo por separado.
