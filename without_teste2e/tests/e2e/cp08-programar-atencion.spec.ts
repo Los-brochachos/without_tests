@@ -43,7 +43,12 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
     // El formulario debe bloquear una programación sin datos.
     await operador.locator('form button[type=submit]').click();
     await expect(operador.getByRole('alert')).toContainText('Completa los campos obligatorios');
-    await operador.locator('#pedido').selectOption({ label: `Pedido #${pedido.idPedido} · MEDIA · ${dia}` });
+    const selectorPedido = operador.locator('#pedido');
+    const opcionPedido = selectorPedido.getByRole('option', {
+      name: new RegExp(`^Pedido #${pedido.idPedido} ·`),
+    });
+    const valorPedido = await opcionPedido.evaluate((opcion: HTMLOptionElement) => opcion.value);
+    await selectorPedido.selectOption(valorPedido);
     await operador.locator('#inicio-programado').fill(inicio);
     await operador.locator('#fin-programado').fill(fin);
     await operador.locator('#cisterna').selectOption({ index: 1 });

@@ -12,8 +12,9 @@ test('CP05 - Navegación y búsqueda de usuarios desde el sidebar ADMIN', async 
   await menu.getByRole('link', { name: 'Listar usuarios', exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard\/usuarios$/);
   await expect(page.getByRole('heading', { name: 'Usuarios', exact: true })).toBeVisible();
-  await page.locator('#buscar-registros').fill(correo!);
-  await expect(page.getByRole('table')).toContainText(correo!);
-  await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(1);
+  await page.getByRole('searchbox', { name: 'Buscar', exact: true }).fill(correo!);
+  const tabla = page.getByRole('table');
+  await expect(tabla.getByText(correo!, { exact: true })).toBeVisible();
+  await expect(tabla.locator('tbody tr').filter({ hasNotText: correo! })).toHaveCount(0);
   await evidencia(page, info, 'CP05-busqueda-usuarios');
 });
