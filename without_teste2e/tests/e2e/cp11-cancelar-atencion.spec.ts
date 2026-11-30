@@ -2,6 +2,7 @@ import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
 import { esperarRespuesta } from './esperar-respuesta';
+import { enlaceAtenciones } from './soporte-atenciones';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -53,7 +54,7 @@ test('CP11 - Programador cancela una atención con motivo y verifica su persiste
   ]);
   expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.goto('/dashboard/atenciones');
+  await (await enlaceAtenciones(page, 'Listar atenciones')).click();
   await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
   const fila = page.getByRole('table').locator('tbody tr').filter({ has: page.getByText('#' + atencion.idAtencion, { exact: true }) });
   await expect(page.getByRole('table')).toBeVisible();
@@ -87,16 +88,20 @@ test('CP11 - Programador cancela una atención con motivo y verifica su persiste
   await expect(page.getByTestId('estado-atencion')).toHaveText('CANCELADA');
   await expect(page.getByTestId('motivo-registrado')).toHaveText(motivo);
   await evidencia(page, info, 'CP11-atencion-cancelada');
-  const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
+  const consultaPersistencia = await capturarJson(page, '/api/v1/atenciones', 'GET');
   const [persistida] = await Promise.all([
     consultaPersistencia.respuesta,
-    page.reload(),
+    page.getByRole('link', { name: /Volver a Atenciones$/ }).click(),
   ]);
   expect(persistida.status).toBe(200);
-  expect(persistida.body).toMatchObject({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, estado: 'CANCELADA', observaciones: motivo });
-  await expect(page.getByTestId('estado-atencion')).toHaveText('CANCELADA');
-  await expect(page.getByTestId('motivo-registrado')).toHaveText(motivo);
-  await expect(page.getByRole('button', { name: /Cancelar atención/ })).toHaveCount(0);
+  expect(persistida.body).toEqual(expect.arrayContaining([
+    expect.objectContaining({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, estado: 'CANCELADA', observaciones: motivo }),
+  ]));
+  await page.getByRole('button', { name: /Historial Consultar atenciones/ }).click();
+  await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
+  await expect(fila).toContainText(/Cancelada/i);
+  await expect(fila).toContainText(motivo);
+  await expect(fila.getByRole('link', { name: /Cancelar/ })).toHaveCount(0);
   await evidencia(page, info, 'CP11-persistencia-confirmada');
   const repetida = await request.patch(`${backend}/api/v1/atenciones/${atencion.idAtencion}/cancelar`, { headers: { Authorization: resultado.headers['authorization'] }, data: { observaciones: motivo } });
   expect(repetida.status()).toBe(400);

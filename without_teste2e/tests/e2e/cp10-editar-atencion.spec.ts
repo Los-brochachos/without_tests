@@ -2,6 +2,7 @@ import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
 import { esperarRespuesta } from './esperar-respuesta';
+import { enlaceAtenciones } from './soporte-atenciones';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -12,7 +13,7 @@ async function autenticar(request: APIRequestContext, base: string, correo: stri
   return (await login.json()).access_token as string;
 }
 
-test('CP10 - Programador modifica una atención y conserva los cambios al recargar', async ({ page, request }, info) => {
+test('CP10 - Programador modifica una atención y conserva los cambios al reabrirla', async ({ page, request }, info) => {
   test.setTimeout(90000);
   const backend = process.env['E2E_API_URL'] || 'http://localhost:8080';
   const clave = process.env['E2E_CLAVE'];
@@ -61,7 +62,7 @@ test('CP10 - Programador modifica una atención y conserva los cambios al recarg
   ]);
   expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.goto('/dashboard/atenciones');
+  await (await enlaceAtenciones(page, 'Listar atenciones')).click();
   await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
   const fila = page.getByRole('table').locator('tbody tr').filter({ has: page.getByText('#' + atencion.idAtencion, { exact: true }) });
   await expect(page.getByRole('table')).toBeVisible();
@@ -85,10 +86,14 @@ test('CP10 - Programador modifica una atención y conserva los cambios al recarg
   expect(respuesta.entrada).not.toHaveProperty('idPedido');
   await expect(page.getByRole('status')).toHaveText('Atención actualizada');
   await evidencia(page, info, 'CP10-cambios-guardados');
+  await page.getByRole('link', { name: /Volver a Atenciones$/ }).click();
+  await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
+  const editar = fila.getByRole('link', { name: /Editar/ });
+  await expect(editar).toBeVisible();
   const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
   const [persistida] = await Promise.all([
     consultaPersistencia.respuesta,
-    page.reload(),
+    editar.click(),
   ]);
   expect(persistida.status).toBe(200);
   expect(persistida.body).toMatchObject({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, estado: 'PROGRAMADA', idCisterna: otraCisterna.idCisterna, idConductor: otroConductor.idTrabajador, fechaInicioProgramada: inicioNuevo, fechaFinProgramada: finNuevo, observaciones });

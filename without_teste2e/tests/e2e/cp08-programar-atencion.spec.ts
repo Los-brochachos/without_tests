@@ -1,5 +1,6 @@
 import { capturarJson } from './capturar-json';
 import { esperarRespuesta } from './esperar-respuesta';
+import { enlaceAtenciones } from './soporte-atenciones';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { ingresarCliente } from './soporte-cliente';
 
@@ -43,7 +44,8 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
     ]);
     expect(usuario.status()).toBe(200);
     await expect(operador).toHaveURL(/\/dashboard$/);
-    await operador.goto('/dashboard/atenciones/nueva');
+    await (await enlaceAtenciones(operador, 'Crear atención')).click();
+    await expect(operador).toHaveURL(/\/dashboard\/atenciones\/nueva$/);
     await expect(operador.locator('#pedido')).toBeVisible();
     // El formulario debe bloquear una programación sin datos.
     await operador.locator('form button[type=submit]').click();

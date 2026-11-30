@@ -2,6 +2,7 @@ import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
 import { esperarRespuesta } from './esperar-respuesta';
+import { enlaceAtenciones } from './soporte-atenciones';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -64,10 +65,11 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   ]);
   expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
+  const misAtenciones = await enlaceAtenciones(page, 'Mis atenciones');
   const consultaAsignadas = await capturarJson(page, '/api/v1/atenciones/asignadas', 'GET');
   const [asignadas] = await Promise.all([
     consultaAsignadas.respuesta,
-    page.goto('/dashboard/atenciones'),
+    misAtenciones.click(),
   ]);
   expect(asignadas.status).toBe(200);
   expect(asignadas.body.length).toBeGreaterThan(0);
@@ -98,10 +100,15 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   expect(new Date(registroFin.body.fechaFin).getTime()).toBeGreaterThanOrEqual(new Date(registroFin.body.fechaInicio).getTime());
   await expect(page.getByTestId('estado-atencion')).toHaveText('FINALIZADA');
   await evidencia(page, info, 'CP09-atencion-finalizada');
+  await page.getByRole('link', { name: 'Volver a mis atenciones', exact: true }).click();
+  await page.getByRole('button', { name: /^Historial/ }).click();
+  await page.locator('#buscar-mis-atenciones').fill(String(atencion.idAtencion));
+  const verAtencion = fila.getByRole('link', { name: /Ver atención/ });
+  await expect(verAtencion).toBeVisible();
   const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/asignadas/${atencion.idAtencion}`, 'GET');
   const [persistido] = await Promise.all([
     consultaPersistencia.respuesta,
-    page.reload(),
+    verAtencion.click(),
   ]);
   expect(persistido.status).toBe(200);
   expect(persistido.body).toMatchObject({ idAtencion: atencion.idAtencion, estado: 'FINALIZADA', fechaInicio: registroInicio.body.fechaInicio, fechaFin: registroFin.body.fechaFin });
