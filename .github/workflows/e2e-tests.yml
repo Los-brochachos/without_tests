@@ -1,0 +1,66 @@
+# Pruebas E2E (Playwright) de WITHOUT contra el despliegue real en Render.
+# Este archivo va dentro del repositorio without_tests, en la ruta:
+#   .github/workflows/e2e-tests.yml
+# (junto a evidencias_calidad y without_teste2e, NO dentro de ellos).
+#
+# Corre con cada push a main, y tambien se puede lanzar a mano desde la
+# pestaña Actions de GitHub ("Run workflow").
+#
+# IMPORTANTE: estas pruebas crean y modifican pedidos/atenciones reales
+# contra la base de datos de produccion (TiDB). Cada ejecucion deja datos
+# de prueba en esa base.
+name: E2E - Playwright (Render)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: {}
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: without_teste2e
+
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: without_teste2e/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar navegadores de Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Ejecutar la suite E2E contra Render
+        run: npx playwright test
+        env:
+          CI: "true"
+          E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+          E2E_API_URL: ${{ secrets.E2E_API_URL }}
+          E2E_CORREO: ${{ secrets.E2E_CORREO }}
+          E2E_CLAVE: ${{ secrets.E2E_CLAVE }}
+          E2E_CLIENTE_CORREO: ${{ secrets.E2E_CLIENTE_CORREO }}
+          E2E_CLIENTE_CLAVE: ${{ secrets.E2E_CLIENTE_CLAVE }}
+          E2E_PROGRAMADOR_CORREO: ${{ secrets.E2E_PROGRAMADOR_CORREO }}
+          E2E_PROGRAMADOR_CLAVE: ${{ secrets.E2E_PROGRAMADOR_CLAVE }}
+          E2E_CONDUCTOR_CORREO: ${{ secrets.E2E_CONDUCTOR_CORREO }}
+          E2E_CONDUCTOR_CLAVE: ${{ secrets.E2E_CONDUCTOR_CLAVE }}
+
+      - name: Publicar el reporte HTML y las evidencias (incluso si falla)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: |
+            without_teste2e/resultados-without/reporte-html/
+            without_teste2e/resultados-without/resultados.json
+          retention-days: 15
