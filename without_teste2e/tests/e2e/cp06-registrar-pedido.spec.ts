@@ -32,20 +32,28 @@ test('CP06 - Cliente registra un pedido y consulta los datos persistidos', async
   await expect(page.getByRole('definition').filter({ hasText: /^RECIBIDO$/ })).toBeVisible();
   await expect(page.getByRole('table')).toContainText(nombreProducto);
   await evidencia(page, info, 'CP06-pedido-registrado');
-  // Recargar fuerza una nueva consulta al backend y verifica persistencia real.
+  // Reabrir el pedido desde el listado fuerza nuevas consultas con la sesión actual.
+  await page.getByRole('link', { name: 'Volver a Mis pedidos', exact: true }).click();
+  await expect(page).toHaveURL(/\/cliente\/pedidos$/);
+  const verPedido = page.getByRole('link', { name: /Ver pedido$/ })
+    .and(page.locator(`[href="/cliente/pedidos/${pedido.idPedido}"]`));
+  await expect(verPedido).toBeVisible();
   const consultaPedido = await capturarJson(page, `/api/v1/pedidos/mis-pedidos/${pedido.idPedido}`, 'GET');
   const consultaDetalles = await capturarJson(page, `/api/v1/pedidos/${pedido.idPedido}/detalles`, 'GET');
   const [persistido, lineas] = await Promise.all([
     consultaPedido.respuesta,
     consultaDetalles.respuesta,
-    page.reload(),
+    verPedido.click(),
   ]);
-  expect(persistido.status, 'Consulta del pedido recargado').toBe(200);
+  expect(persistido.status, 'Consulta del pedido reabierto').toBe(200);
   expect(persistido.body).toMatchObject({ idPedido: pedido.idPedido, fechaEntregaEstimada: entrega, prioridad: 'MEDIA', estado: 'RECIBIDO' });
-  expect(lineas.status, 'Consulta de los detalles recargados').toBe(200);
+  expect(lineas.status, 'Consulta de los detalles del pedido reabierto').toBe(200);
   expect(lineas.body).toHaveLength(1);
   expect(lineas.body[0]).toMatchObject({ idProducto: entrada.detalles[0].idProducto, cantidad: 2, nombreProducto });
-  await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: `Pedido #${pedido.idPedido}`, exact: true })).toBeVisible();
+  const filas = page.getByRole('table').locator('tbody tr');
+  await expect(filas).toHaveCount(1);
+  await expect(filas.first()).toContainText(nombreProducto);
   await evidencia(page, info, 'CP06-persistencia-confirmada');
   await info.attach('pedido-creado', { body: JSON.stringify({ idPedido: pedido.idPedido, entrega, prioridad: 'MEDIA' }), contentType: 'application/json' });
 });

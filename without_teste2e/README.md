@@ -56,7 +56,7 @@ Las carpetas copiadas `playwright-report`, `test-results` y `resultados-activida
 | CP03 | Campos obligatorios del login |
 | CP04 | Consulta de Mi perfil mediante `/usuarios/me` |
 | CP05 | Navegación y búsqueda de usuarios |
-| CP06 | Registro de pedido y persistencia tras recargar |
+| CP06 | Registro de pedido y persistencia al reabrirlo desde Mis pedidos |
 | CP07 | Campos obligatorios y cantidad cero en pedidos |
 | CP08 | Programación y rechazo de una segunda atención activa |
 | CP09 | Inicio/finalización por conductor y fechas reales persistidas |
