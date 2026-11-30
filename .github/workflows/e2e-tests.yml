@@ -40,6 +40,24 @@ jobs:
       - name: Instalar navegadores de Playwright
         run: npx playwright install --with-deps chromium firefox webkit
 
+      # El backend gratuito de Render se duerme tras un rato sin trafico y
+      # puede tardar cerca de un minuto en responder a la primera peticion.
+      # El login de los tests solo espera 10s (actionTimeout de
+      # playwright.config.ts), asi que sin este paso el primer test falla
+      # por timeout aunque el backend este sano. "/prueba" es publica.
+      - name: Despertar el backend antes de las pruebas
+        run: |
+          echo "Despertando ${{ secrets.E2E_API_URL }} ..."
+          for i in $(seq 1 30); do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.E2E_API_URL }}/prueba" || echo "000")
+            echo "Intento $i: HTTP $codigo"
+            if [ "$codigo" = "200" ]; then
+              echo "Backend despierto."
+              break
+            fi
+            sleep 5
+          done
+
       - name: Ejecutar la suite E2E contra Render
         run: npx playwright test
         env:
