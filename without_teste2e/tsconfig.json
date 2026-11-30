@@ -10,4 +10,5 @@
   },
   "include": ["playwright*.config.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "resultados-without", "resultados-actividad08", "playwright-report", "test-results"]
+
 }
