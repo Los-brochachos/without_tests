@@ -1,4 +1,5 @@
 import { test, expect, Page, TestInfo } from '@playwright/test';
+import { esperarRespuesta } from './esperar-respuesta';
 
 // Cuenta de prueba ADMIN existente. Las credenciales se reciben por entorno.
 const correo = process.env['E2E_CORREO'];
@@ -32,11 +33,13 @@ export async function ingresar(page: Page) {
   await page.goto('/login');
   await page.locator('#correo').fill(correo);
   await page.locator('input[type="password"]').fill(clave);
-  const login = page.waitForResponse(r => r.url().endsWith('/auth/login') && r.request().method() === 'POST');
-  const usuario = page.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-  await page.locator('form button[type=submit]').click();
-  expect((await login).status()).toBe(200);
-  expect((await usuario).status()).toBe(200);
+  const [login, usuario] = await Promise.all([
+    esperarRespuesta(page, '/auth/login', 'POST'),
+    esperarRespuesta(page, '/api/v1/usuarios/me'),
+    page.locator('form button[type=submit]').click(),
+  ]);
+  expect(login.status()).toBe(200);
+  expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
 }

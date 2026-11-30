@@ -1,6 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
+import { esperarRespuesta } from './esperar-respuesta';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -57,13 +58,17 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   await page.goto('/login');
   await page.locator('#correo').fill(correo);
   await page.locator('input[type="password"]').fill(clave);
-  const usuario = page.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-  await page.locator('form button[type=submit]').click();
-  expect((await usuario).status()).toBe(200);
+  const [usuario] = await Promise.all([
+    esperarRespuesta(page, '/api/v1/usuarios/me'),
+    page.locator('form button[type=submit]').click(),
+  ]);
+  expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
-  const listado = await capturarJson(page, '/api/v1/atenciones/asignadas', 'GET');
-  await page.goto('/dashboard/atenciones');
-  const asignadas = await listado.respuesta;
+  const consultaAsignadas = await capturarJson(page, '/api/v1/atenciones/asignadas', 'GET');
+  const [asignadas] = await Promise.all([
+    consultaAsignadas.respuesta,
+    page.goto('/dashboard/atenciones'),
+  ]);
   expect(asignadas.status).toBe(200);
   expect(asignadas.body.length).toBeGreaterThan(0);
   expect(asignadas.body.every((a: any) => a.idConductor === conductor.idTrabajador)).toBe(true);
@@ -93,9 +98,11 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   expect(new Date(registroFin.body.fechaFin).getTime()).toBeGreaterThanOrEqual(new Date(registroFin.body.fechaInicio).getTime());
   await expect(page.getByTestId('estado-atencion')).toHaveText('FINALIZADA');
   await evidencia(page, info, 'CP09-atencion-finalizada');
-  const persistencia = await capturarJson(page, `/api/v1/atenciones/asignadas/${atencion.idAtencion}`, 'GET');
-  await page.reload();
-  const persistido = await persistencia.respuesta;
+  const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/asignadas/${atencion.idAtencion}`, 'GET');
+  const [persistido] = await Promise.all([
+    consultaPersistencia.respuesta,
+    page.reload(),
+  ]);
   expect(persistido.status).toBe(200);
   expect(persistido.body).toMatchObject({ idAtencion: atencion.idAtencion, estado: 'FINALIZADA', fechaInicio: registroInicio.body.fechaInicio, fechaFin: registroFin.body.fechaFin });
   await expect(page.getByTestId('inicio-real')).toHaveText(formatoFecha(registroInicio.body.fechaInicio));

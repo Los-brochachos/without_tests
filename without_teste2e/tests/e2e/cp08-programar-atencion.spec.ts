@@ -1,4 +1,5 @@
 import { capturarJson } from './capturar-json';
+import { esperarRespuesta } from './esperar-respuesta';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { ingresarCliente } from './soporte-cliente';
 
@@ -13,8 +14,10 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
   await page.locator('#producto-0').selectOption({ index: 1 });
   await page.locator('#cantidad-0').fill('1');
   const pedidoGuardado = await capturarJson(page, '/api/v1/pedidos');
-  await page.locator('form button[type=submit]').click();
-  const pedidoRespuesta = await pedidoGuardado.respuesta;
+  const [pedidoRespuesta] = await Promise.all([
+    pedidoGuardado.respuesta,
+    page.locator('form button[type=submit]').click(),
+  ]);
   expect(pedidoRespuesta.status).toBe(201);
   const pedido = pedidoRespuesta.body;
   // Un intervalo distinto por pedido evita agotar los recursos al repetir la suite.
@@ -34,9 +37,11 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
     await operador.goto('/login');
     await operador.locator('#correo').fill(process.env['E2E_PROGRAMADOR_CORREO'] || 'programador1@without.example');
     await operador.locator('input[type="password"]').fill(clave);
-    const usuario = operador.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-    await operador.locator('form button[type=submit]').click();
-    expect((await usuario).status()).toBe(200);
+    const [usuario] = await Promise.all([
+      esperarRespuesta(operador, '/api/v1/usuarios/me'),
+      operador.locator('form button[type=submit]').click(),
+    ]);
+    expect(usuario.status()).toBe(200);
     await expect(operador).toHaveURL(/\/dashboard$/);
     await operador.goto('/dashboard/atenciones/nueva');
     await expect(operador.locator('#pedido')).toBeVisible();
@@ -56,8 +61,10 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
     await operador.locator('#observaciones').fill(`Programación E2E CP08 para pedido ${pedido.idPedido}`);
     await evidencia(operador, info, 'CP08-datos-programacion');
     const guardada = await capturarJson(operador, '/api/v1/atenciones');
-    await operador.locator('form button[type=submit]').click();
-    const { status, body: atencion, entrada, headers, url } = await guardada.respuesta;
+    const [{ status, body: atencion, entrada, headers, url }] = await Promise.all([
+      guardada.respuesta,
+      operador.locator('form button[type=submit]').click(),
+    ]);
     expect(status).toBe(201);
     expect(atencion.idAtencion).toBeGreaterThan(0);
     expect(atencion).toMatchObject({ idPedido: pedido.idPedido, idCisterna: entrada.idCisterna, idConductor: entrada.idConductor, estado: 'PROGRAMADA' });
@@ -66,8 +73,10 @@ test('CP08 - Programador asigna fecha, cisterna y conductor a un pedido', async 
     await expect(operador.getByRole('status')).toHaveText('Atención programada');
     await evidencia(operador, info, 'CP08-programacion-guardada');
     const consulta = await capturarJson(operador, '/api/v1/atenciones', 'GET');
-    await operador.getByRole('link', { name: /Consultar atenciones/ }).click();
-    const consultaRespuesta = await consulta.respuesta;
+    const [consultaRespuesta] = await Promise.all([
+      consulta.respuesta,
+      operador.getByRole('link', { name: /Consultar atenciones/ }).click(),
+    ]);
     expect(consultaRespuesta.status).toBe(200);
     const registradas = consultaRespuesta.body;
     expect(registradas).toEqual(expect.arrayContaining([expect.objectContaining({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, idCisterna: entrada.idCisterna, idConductor: entrada.idConductor, estado: 'PROGRAMADA', fechaInicioProgramada: `${inicio}:00`, fechaFinProgramada: `${fin}:00` })]));

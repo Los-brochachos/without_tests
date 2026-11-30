@@ -1,4 +1,5 @@
 import { Page } from '@playwright/test';
+import { esperarRespuesta } from './esperar-respuesta';
 import { expect } from './soporte-actividad08';
 
 export async function ingresarCliente(page: Page) {
@@ -8,17 +9,21 @@ export async function ingresarCliente(page: Page) {
   await page.goto('/login');
   await page.locator('#correo').fill(correo);
   await page.locator('input[type="password"]').fill(clave);
-  const login = page.waitForResponse(r => r.url().endsWith('/auth/login') && r.request().method() === 'POST');
-  const usuario = page.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-  await page.locator('form button[type=submit]').click();
-  expect((await login).status()).toBe(200);
-  expect((await usuario).status()).toBe(200);
+  const [login, usuario] = await Promise.all([
+    esperarRespuesta(page, '/auth/login', 'POST'),
+    esperarRespuesta(page, '/api/v1/usuarios/me'),
+    page.locator('form button[type=submit]').click(),
+  ]);
+  expect(login.status()).toBe(200);
+  expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/cliente\/inicio$/);
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('button', { name: 'Pedidos', exact: true }).click();
   await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Mis pedidos', exact: true }).click();
   await expect(page).toHaveURL(/\/cliente\/pedidos$/);
-  const productos = page.waitForResponse(r => r.url().endsWith('/api/v1/productos/activos') && r.request().method() === 'GET');
-  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Crear pedido', exact: true }).click();
-  expect((await productos).status()).toBe(200);
+  const [productos] = await Promise.all([
+    esperarRespuesta(page, '/api/v1/productos/activos'),
+    page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Crear pedido', exact: true }).click(),
+  ]);
+  expect(productos.status()).toBe(200);
   await expect(page.locator('#producto-0')).toBeVisible();
 }

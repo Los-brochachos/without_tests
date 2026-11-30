@@ -17,8 +17,10 @@ test('CP06 - Cliente registra un pedido y consulta los datos persistidos', async
   await page.locator('#cantidad-0').fill('2');
   await evidencia(page, info, 'CP06-datos-pedido');
   const guardado = await capturarJson(page, '/api/v1/pedidos');
-  await page.locator('form button[type=submit]').click();
-  const { status, body: pedido, entrada } = await guardado.respuesta;
+  const [{ status, body: pedido, entrada }] = await Promise.all([
+    guardado.respuesta,
+    page.locator('form button[type=submit]').click(),
+  ]);
   expect(status).toBe(201);
   expect(pedido.idPedido).toBeGreaterThan(0);
   expect(entrada).toMatchObject({ fechaEntregaEstimada: entrega, prioridad: 'MEDIA', detalles: [{ cantidad: 2, idProducto: expect.any(Number) }] });
@@ -31,14 +33,16 @@ test('CP06 - Cliente registra un pedido y consulta los datos persistidos', async
   await expect(page.getByRole('table')).toContainText(nombreProducto);
   await evidencia(page, info, 'CP06-pedido-registrado');
   // Recargar fuerza una nueva consulta al backend y verifica persistencia real.
-  const consulta = await capturarJson(page, `/api/v1/pedidos/mis-pedidos/${pedido.idPedido}`, 'GET');
-  const detalles = await capturarJson(page, `/api/v1/pedidos/${pedido.idPedido}/detalles`, 'GET');
-  await page.reload();
-  const persistido = await consulta.respuesta;
-  const lineas = await detalles.respuesta;
-  expect(persistido.status).toBe(200);
+  const consultaPedido = await capturarJson(page, `/api/v1/pedidos/mis-pedidos/${pedido.idPedido}`, 'GET');
+  const consultaDetalles = await capturarJson(page, `/api/v1/pedidos/${pedido.idPedido}/detalles`, 'GET');
+  const [persistido, lineas] = await Promise.all([
+    consultaPedido.respuesta,
+    consultaDetalles.respuesta,
+    page.reload(),
+  ]);
+  expect(persistido.status, 'Consulta del pedido recargado').toBe(200);
   expect(persistido.body).toMatchObject({ idPedido: pedido.idPedido, fechaEntregaEstimada: entrega, prioridad: 'MEDIA', estado: 'RECIBIDO' });
-  expect(lineas.status).toBe(200);
+  expect(lineas.status, 'Consulta de los detalles recargados').toBe(200);
   expect(lineas.body).toHaveLength(1);
   expect(lineas.body[0]).toMatchObject({ idProducto: entrada.detalles[0].idProducto, cantidad: 2, nombreProducto });
   await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(1);

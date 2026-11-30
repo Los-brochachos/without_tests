@@ -1,6 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
+import { esperarRespuesta } from './esperar-respuesta';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -54,9 +55,11 @@ test('CP10 - Programador modifica una atención y conserva los cambios al recarg
   await page.goto('/login');
   await page.locator('#correo').fill(process.env['E2E_PROGRAMADOR_CORREO'] || 'programador1@without.example');
   await page.locator('input[type="password"]').fill(process.env['E2E_PROGRAMADOR_CLAVE'] || clave);
-  const usuario = page.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-  await page.locator('form button[type=submit]').click();
-  expect((await usuario).status()).toBe(200);
+  const [usuario] = await Promise.all([
+    esperarRespuesta(page, '/api/v1/usuarios/me'),
+    page.locator('form button[type=submit]').click(),
+  ]);
+  expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
   await page.goto('/dashboard/atenciones');
   await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
@@ -82,9 +85,11 @@ test('CP10 - Programador modifica una atención y conserva los cambios al recarg
   expect(respuesta.entrada).not.toHaveProperty('idPedido');
   await expect(page.getByRole('status')).toHaveText('Atención actualizada');
   await evidencia(page, info, 'CP10-cambios-guardados');
-  const consulta = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
-  await page.reload();
-  const persistida = await consulta.respuesta;
+  const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
+  const [persistida] = await Promise.all([
+    consultaPersistencia.respuesta,
+    page.reload(),
+  ]);
   expect(persistida.status).toBe(200);
   expect(persistida.body).toMatchObject({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, estado: 'PROGRAMADA', idCisterna: otraCisterna.idCisterna, idConductor: otroConductor.idTrabajador, fechaInicioProgramada: inicioNuevo, fechaFinProgramada: finNuevo, observaciones });
   await expect(page.locator('#inicio-programado')).toHaveValue(new RegExp('^' + inicioNuevo.slice(0, 16) + '(?::00)?$'));

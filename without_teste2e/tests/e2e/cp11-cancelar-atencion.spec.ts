@@ -1,6 +1,7 @@
 import { APIRequestContext } from '@playwright/test';
 import { test, expect, evidencia } from './soporte-actividad08';
 import { capturarJson } from './capturar-json';
+import { esperarRespuesta } from './esperar-respuesta';
 
 async function autenticar(request: APIRequestContext, base: string, correo: string, clave: string) {
   const csrf = await request.get(`${base}/auth/csrf`);
@@ -46,9 +47,11 @@ test('CP11 - Programador cancela una atención con motivo y verifica su persiste
   await page.goto('/login');
   await page.locator('#correo').fill(process.env['E2E_PROGRAMADOR_CORREO'] || 'programador1@without.example');
   await page.locator('input[type="password"]').fill(process.env['E2E_PROGRAMADOR_CLAVE'] || clave);
-  const usuario = page.waitForResponse(r => r.url().endsWith('/api/v1/usuarios/me') && r.request().method() === 'GET');
-  await page.locator('form button[type=submit]').click();
-  expect((await usuario).status()).toBe(200);
+  const [usuario] = await Promise.all([
+    esperarRespuesta(page, '/api/v1/usuarios/me'),
+    page.locator('form button[type=submit]').click(),
+  ]);
+  expect(usuario.status()).toBe(200);
   await expect(page).toHaveURL(/\/dashboard$/);
   await page.goto('/dashboard/atenciones');
   await page.locator('#buscar-atenciones').fill(String(atencion.idAtencion));
@@ -84,9 +87,11 @@ test('CP11 - Programador cancela una atención con motivo y verifica su persiste
   await expect(page.getByTestId('estado-atencion')).toHaveText('CANCELADA');
   await expect(page.getByTestId('motivo-registrado')).toHaveText(motivo);
   await evidencia(page, info, 'CP11-atencion-cancelada');
-  const consulta = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
-  await page.reload();
-  const persistida = await consulta.respuesta;
+  const consultaPersistencia = await capturarJson(page, `/api/v1/atenciones/${atencion.idAtencion}`, 'GET');
+  const [persistida] = await Promise.all([
+    consultaPersistencia.respuesta,
+    page.reload(),
+  ]);
   expect(persistida.status).toBe(200);
   expect(persistida.body).toMatchObject({ idAtencion: atencion.idAtencion, idPedido: pedido.idPedido, estado: 'CANCELADA', observaciones: motivo });
   await expect(page.getByTestId('estado-atencion')).toHaveText('CANCELADA');
