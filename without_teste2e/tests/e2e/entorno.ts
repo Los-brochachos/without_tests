@@ -19,4 +19,5 @@ for (const [key, origin] of [
   if (configuredUrl && configuredUrl !== origin) {
     throw new Error(`${key} debe apuntar a ${origin}. Usa servidores locales con una base de datos exclusiva para E2E.`);
   }
+  
 }
