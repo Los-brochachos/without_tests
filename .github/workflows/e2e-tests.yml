@@ -1,79 +1,117 @@
-# Pruebas E2E (Playwright) de WITHOUT contra el despliegue real en Render.
-# Este archivo va dentro del repositorio without_tests, en la ruta:
-#   .github/workflows/e2e-tests.yml
-# (junto a evidencias_calidad y without_teste2e, NO dentro de ellos).
-#
-# Corre con cada push a main, y tambien se puede lanzar a mano desde la
-# pestaña Actions de GitHub ("Run workflow").
-#
-# IMPORTANTE: estas pruebas crean y modifican pedidos/atenciones reales
-# contra la base de datos de produccion (TiDB). Cada ejecucion deja datos
-# de prueba en esa base.
-name: E2E - Playwright (Render)
+name: E2E - Playwright
 
 on:
   push:
     branches: ["main"]
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 jobs:
   e2e:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: without_teste2e
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: without_e2e
+          MYSQL_USER: without_e2e
+          MYSQL_PASSWORD: without_e2e
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      TZ: America/Lima
+      E2E_BASE_URL: http://localhost:4200
+      E2E_API_URL: http://localhost:8080
+      E2E_CORREO: admin@without.example
+      E2E_CLAVE: without1234*
 
     steps:
-      - name: Descargar el codigo
+      - name: Descargar las pruebas
         uses: actions/checkout@v4
 
-      - name: Instalar Node
-        uses: actions/setup-node@v4
+      - name: Descargar el backend
+        uses: actions/checkout@v4
         with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: without_teste2e/package-lock.json
+          repository: Los-brochachos/without_backend
+          ref: main
+          path: backend
+          token: ${{ secrets.E2E_REPOS_TOKEN || github.token }}
+          persist-credentials: false
 
-      - name: Instalar dependencias
+      - name: Descargar el frontend
+        uses: actions/checkout@v4
+        with:
+          repository: Los-brochachos/without_frontend
+          ref: main
+          path: frontend
+          token: ${{ secrets.E2E_REPOS_TOKEN || github.token }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            without_teste2e/package-lock.json
+
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
         run: npm ci
 
-      - name: Instalar navegadores de Playwright
-        run: npx playwright install --with-deps chromium firefox webkit
-
-      # El backend gratuito de Render se duerme tras un rato sin trafico y
-      # puede tardar cerca de un minuto en responder a la primera peticion.
-      # El login de los tests solo espera 10s (actionTimeout de
-      # playwright.config.ts), asi que sin este paso el primer test falla
-      # por timeout aunque el backend este sano. "/prueba" es publica.
-      - name: Despertar el backend antes de las pruebas
+      - name: Instalar Playwright y sus navegadores
+        working-directory: without_teste2e
         run: |
-          echo "Despertando ${{ secrets.E2E_API_URL }} ..."
-          for i in $(seq 1 30); do
-            codigo=$(curl -s -o /dev/null -w "%{http_code}" "${{ secrets.E2E_API_URL }}/prueba" || echo "000")
-            echo "Intento $i: HTTP $codigo"
-            if [ "$codigo" = "200" ]; then
-              echo "Backend despierto."
-              break
-            fi
-            sleep 5
-          done
+          npm ci
+          npx playwright install --with-deps chromium firefox webkit
 
-      - name: Ejecutar la suite E2E contra Render
-        run: npx playwright test
+      - name: Iniciar el backend con el MySQL temporal
+        working-directory: backend
         env:
-          CI: "true"
-          E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
-          E2E_API_URL: ${{ secrets.E2E_API_URL }}
-          E2E_CORREO: ${{ secrets.E2E_CORREO }}
-          E2E_CLAVE: ${{ secrets.E2E_CLAVE }}
-          E2E_CLIENTE_CORREO: ${{ secrets.E2E_CLIENTE_CORREO }}
-          E2E_CLIENTE_CLAVE: ${{ secrets.E2E_CLIENTE_CLAVE }}
-          E2E_PROGRAMADOR_CORREO: ${{ secrets.E2E_PROGRAMADOR_CORREO }}
-          E2E_PROGRAMADOR_CLAVE: ${{ secrets.E2E_PROGRAMADOR_CLAVE }}
-          E2E_CONDUCTOR_CORREO: ${{ secrets.E2E_CONDUCTOR_CORREO }}
-          E2E_CONDUCTOR_CLAVE: ${{ secrets.E2E_CONDUCTOR_CLAVE }}
+          SPRING_PROFILES_ACTIVE: dev
+          SPRING_DATASOURCE_URL: jdbc:mysql://127.0.0.1:3306/without_e2e
+          SPRING_DATASOURCE_USERNAME: without_e2e
+          SPRING_DATASOURCE_PASSWORD: without_e2e
+        run: bash ./mvnw --batch-mode --no-transfer-progress -Dmaven.test.skip=true spring-boot:run > "$RUNNER_TEMP/backend.log" 2>&1 &
 
-      - name: Publicar el reporte HTML y las evidencias (incluso si falla)
+      - name: Iniciar el frontend de desarrollo
+        working-directory: frontend
+        run: npm start -- --host localhost > "$RUNNER_TEMP/frontend.log" 2>&1 &
+
+      - name: Esperar a que estén listos los servidores
+        run: |
+          for intento in $(seq 1 120); do
+            if grep -qF 'Seeder de desarrollo: datos insertados' "$RUNNER_TEMP/backend.log" &&
+               curl --fail --silent --max-time 2 "$E2E_API_URL/prueba" >/dev/null &&
+               curl --fail --silent --max-time 2 "$E2E_BASE_URL/login" >/dev/null; then
+              exit 0
+            fi
+            sleep 3
+          done
+          tail -n 100 "$RUNNER_TEMP/backend.log" "$RUNNER_TEMP/frontend.log"
+          exit 1
+
+      - name: Ejecutar la suite E2E
+        working-directory: without_teste2e
+        run: npx playwright test
+
+      - name: Publicar el reporte HTML y las evidencias
         if: always()
         uses: actions/upload-artifact@v4
         with:

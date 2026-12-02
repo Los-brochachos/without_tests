@@ -2,14 +2,40 @@
 
 Suite de 11 casos funcionales contra Angular y Spring Boot reales. No utiliza respuestas simuladas.
 
-## Requisitos
+## GitHub Actions
 
-- Frontend activo en `http://localhost:4200`.
-- Backend activo en `http://localhost:8080`, perfil `dev`, con MySQL de desarrollo y datos del seeder.
-- Cuentas de prueba ADMIN, CLIENTE y PROGRAMADOR configuradas en `.env`.
-- Dependencias y navegadores de Playwright instalados. La adaptación reutilizó los existentes.
+Cada ejecución arranca Angular y Spring Boot en el runner, crea un MySQL temporal
+y carga las cuentas y datos ficticios del perfil `dev`. El runner descarta el
+servicio MySQL al terminar, incluso si un caso falla. El workflow toma el frontend
+y el backend de `main`; si esos repositorios son privados, configura
+`E2E_REPOS_TOKEN` con acceso de lectura a ambos.
 
-La suite escribe pedidos y atenciones de prueba. CP09 crea un conductor exclusivo para no intervenir en recorridos existentes. Los datos permanecen en la base local para inspección. Ejecutar únicamente en desarrollo/pruebas.
+## Requisitos locales
+
+- Frontend de desarrollo en `http://localhost:4200`.
+- Backend en `http://localhost:8080`, perfil `dev`, con una base MySQL vacía y exclusiva para E2E. El seeder carga los datos al arrancar.
+- Dependencias y navegadores instalados con `npm ci` y `npx playwright install`.
+
+Por ejemplo, en PowerShell, desde `without_backend`:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'dev'
+$env:SPRING_DATASOURCE_URL = 'jdbc:mysql://127.0.0.1:3306/without_e2e_local?createDatabaseIfNotExist=true'
+.\mvnw.cmd "-Dmaven.test.skip=true" spring-boot:run
+```
+
+Desde `without_frontend`, ejecuta `npm start` tras instalar las dependencias.
+Crea el archivo `.env` en `without_teste2e` con las cuentas del seeder:
+
+```dotenv
+E2E_CORREO=admin@without.example
+E2E_CLAVE=without1234*
+```
+
+Si ya tienes un `.env`, quita los valores de Render y usa las cuentas ficticias.
+La suite rechaza URL remotas. Los pedidos y atenciones de una ejecución local
+persisten en su base E2E. Para repetir con datos iniciales, arranca con otro
+esquema vacío o recrea exclusivamente `without_e2e_local` con el backend detenido.
 
 ## Ejecución desde esta carpeta
 
