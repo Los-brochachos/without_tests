@@ -1,0 +1,39 @@
+{
+  "id": "EV-06",
+  "cp": "CP06",
+  "titulo": "CP06 - Cliente registra un pedido y consulta los datos persistidos",
+  "archivo": "cp06-registrar-pedido.spec.ts",
+  "linea": 5,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:29.829Z",
+  "duracionMs": 1804,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP06-datos-pedido",
+      "contentType": "image/png",
+      "path": "artefactos/cp06-registrar-pedido-CP06-07af3-sulta-los-datos-persistidos-chromium-local/attachments/CP06-datos-pedido-f1b47a6725f93add52554566eda2c62203eeba3e.png"
+    },
+    {
+      "name": "CP06-pedido-registrado",
+      "contentType": "image/png",
+      "path": "artefactos/cp06-registrar-pedido-CP06-07af3-sulta-los-datos-persistidos-chromium-local/attachments/CP06-pedido-registrado-6d1e6910f60cedc7e5ca9f4e9cc8874186b22e98.png"
+    },
+    {
+      "name": "CP06-persistencia-confirmada",
+      "contentType": "image/png",
+      "path": "artefactos/cp06-registrar-pedido-CP06-07af3-sulta-los-datos-persistidos-chromium-local/attachments/CP06-persistencia-confirmada-1926be871b7874aa35babc6a371a4bb739ce754a.png"
+    },
+    {
+      "name": "pedido-creado",
+      "contentType": "application/json",
+      "contenido": "{\"idPedido\":57,\"entrega\":\"2026-12-04\",\"prioridad\":\"MEDIA\"}"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp06-registrar-pedido-CP06-07af3-sulta-los-datos-persistidos-chromium-local/test-finished-1.png"
+    }
+  ]
+}

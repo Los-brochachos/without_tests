@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConductorMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.mappers.trabajador</a> &gt; <span class="el_source">ConductorMapper.java</span></div><h1>ConductorMapper.java</h1><pre class="source lang-java linenums">package com.without.without_backend.mappers.trabajador;
+
+import org.springframework.stereotype.Component;
+
+import com.without.without_backend.dto.trabajador.conductor.ConductorCreateRequest;
+import com.without.without_backend.dto.trabajador.conductor.ConductorResponse;
+import com.without.without_backend.entities.trabajador.Conductor;
+import com.without.without_backend.entities.trabajador.Trabajador;
+
+@Component
+<span class="fc" id="L11">public class ConductorMapper {</span>
+
+    public Conductor toEntity(
+            ConductorCreateRequest request,
+            Trabajador trabajador) {
+
+<span class="nc" id="L17">        return Conductor.builder()</span>
+<span class="nc" id="L18">                .trabajador(trabajador)</span>
+<span class="nc" id="L19">                .licenciaConducir(request.licenciaConducir())</span>
+<span class="nc" id="L20">                .categoriaLicencia(request.categoriaLicencia())</span>
+<span class="nc" id="L21">                .fechaVencimientoLicencia(</span>
+<span class="nc" id="L22">                        request.fechaVencimientoLicencia()</span>
+                )
+<span class="nc" id="L24">                .build();</span>
+    }
+
+    public ConductorResponse toResponse(
+            Conductor conductor) {
+
+<span class="nc" id="L30">        Trabajador trabajador = conductor.getTrabajador();</span>
+
+<span class="nc" id="L32">        return new ConductorResponse(</span>
+<span class="nc" id="L33">                trabajador.getIdTrabajador(),</span>
+<span class="nc" id="L34">                trabajador.getNombres(),</span>
+<span class="nc" id="L35">                trabajador.getApellidos(),</span>
+<span class="nc" id="L36">                trabajador.getDni(),</span>
+<span class="nc" id="L37">                trabajador.getTelefono(),</span>
+<span class="nc" id="L38">                trabajador.getDireccion(),</span>
+<span class="nc" id="L39">                trabajador.getFechaIngreso(),</span>
+<span class="nc" id="L40">                trabajador.getEstado(),</span>
+<span class="nc" id="L41">                trabajador.getUsuario().getCorreo(),</span>
+<span class="nc" id="L42">                trabajador.getUsuario().getRol(),</span>
+<span class="nc" id="L43">                conductor.getLicenciaConducir(),</span>
+<span class="nc" id="L44">                conductor.getCategoriaLicencia(),</span>
+<span class="nc" id="L45">                conductor.getFechaVencimientoLicencia(),</span>
+<span class="nc" id="L46">                trabajador.getFechaCreacion(),</span>
+<span class="nc" id="L47">                trabajador.getFechaActualizacion()</span>
+        );
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

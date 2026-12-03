@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AlertaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.atencion</a> &gt; <span class="el_source">AlertaService.java</span></div><h1>AlertaService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.atencion;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+
+import com.without.without_backend.dto.atencion.alerta.AlertaRequest;
+import com.without.without_backend.dto.atencion.alerta.AlertaResponse;
+import com.without.without_backend.entities.atencion.Alerta;
+import com.without.without_backend.entities.atencion.Atencion;
+import com.without.without_backend.entities.trabajador.Conductor;
+import com.without.without_backend.mappers.atencion.AlertaMapper;
+import com.without.without_backend.repositories.atencion.AlertaRepository;
+import com.without.without_backend.repositories.atencion.AtencionRepository;
+import com.without.without_backend.repositories.trabajador.ConductorRepository;
+import com.without.without_backend.utils.atencion.EstadoAtencion;
+import com.without.without_backend.utils.atencion.EstadoAlerta;
+import com.without.without_backend.utils.atencion.TipoAlerta;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class AlertaService {
+
+    private final AlertaRepository repository;
+    private final AtencionRepository atencionRepository;
+    private final ConductorRepository conductorRepository;
+    private final AlertaMapper mapper;
+
+    @Transactional
+    public AlertaResponse crear(
+            AlertaRequest request,
+            String correo
+    ) {
+
+<span class="fc" id="L40">        Atencion atencion = atencionRepository.findById(request.idAtencion())</span>
+<span class="fc" id="L41">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L42">                        new NoSuchElementException(</span>
+<span class="nc" id="L43">                                &quot;La atención no existe&quot;</span>
+<span class="nc" id="L44">                        ));</span>
+
+<span class="fc" id="L46">        Conductor conductor = conductorRepository</span>
+<span class="fc" id="L47">                .findByTrabajadorUsuarioCorreo(correo)</span>
+<span class="fc" id="L48">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L49">                        new NoSuchElementException(</span>
+<span class="nc" id="L50">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L51">                        ));</span>
+
+<span class="fc" id="L53">        if (!atencion.getConductor()</span>
+<span class="fc" id="L54">                .getIdTrabajador()</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">                .equals(conductor.getIdTrabajador())) {</span>
+
+<span class="fc" id="L57">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L58">                    &quot;El conductor no está asignado a esta atención&quot;</span>
+            );
+        }
+
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (atencion.getEstado() != EstadoAtencion.EN_CURSO) {</span>
+<span class="fc" id="L63">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L64">                    &quot;Solo se puede registrar una alerta durante una atención EN_CURSO&quot;</span>
+            );
+        }
+
+<span class="nc" id="L68">        Alerta alerta = mapper.toEntity(request);</span>
+
+<span class="nc" id="L70">        alerta.setAtencion(atencion);</span>
+<span class="nc" id="L71">        alerta.setFechaHora(LocalDateTime.now());</span>
+<span class="nc" id="L72">        alerta.setEstado(EstadoAlerta.PENDIENTE);</span>
+
+<span class="nc" id="L74">        Alerta guardada = repository.save(alerta);</span>
+
+<span class="nc" id="L76">        return mapper.toDto(guardada);</span>
+    }
+
+    @Transactional
+    public List&lt;AlertaResponse&gt; listar() {
+
+<span class="nc" id="L82">        return repository.findAll()</span>
+<span class="nc" id="L83">                .stream()</span>
+<span class="nc" id="L84">                .map(mapper::toDto)</span>
+<span class="nc" id="L85">                .toList();</span>
+    }
+
+    @Transactional
+    public AlertaResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L91">        Alerta alerta = repository.findById(id)</span>
+<span class="nc" id="L92">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L93">                        new NoSuchElementException(</span>
+<span class="nc" id="L94">                                &quot;La alerta no existe&quot;</span>
+<span class="nc" id="L95">                        ));</span>
+
+<span class="nc" id="L97">        return mapper.toDto(alerta);</span>
+    }
+
+    @Transactional
+    public List&lt;AlertaResponse&gt; listarPorAtencion(
+            Integer idAtencion
+    ) {
+
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (!atencionRepository.existsById(idAtencion)) {</span>
+<span class="nc" id="L106">            throw new NoSuchElementException(</span>
+<span class="nc" id="L107">                    &quot;La atención no existe&quot;</span>
+            );
+        }
+
+<span class="fc" id="L111">        return repository</span>
+<span class="fc" id="L112">                .findByAtencionIdAtencion(idAtencion)</span>
+<span class="fc" id="L113">                .stream()</span>
+<span class="fc" id="L114">                .map(mapper::toDto)</span>
+<span class="fc" id="L115">                .toList();</span>
+    }
+
+    // ===================== CONDUCTOR: solo lo suyo =====================
+
+    /** CONDUCTOR: alertas de sus propias atenciones (no las de otros conductores). */
+    @Transactional
+    public List&lt;AlertaResponse&gt; listarMisAlertas(String correo) {
+<span class="fc" id="L123">        return repository</span>
+<span class="fc" id="L124">                .findByAtencionConductorTrabajadorUsuarioCorreoOrderByFechaHoraDesc(correo)</span>
+<span class="fc" id="L125">                .stream()</span>
+<span class="fc" id="L126">                .map(mapper::toDto)</span>
+<span class="fc" id="L127">                .toList();</span>
+    }
+
+    /**
+     * CONDUCTOR: alertas de una atención solo si está asignada a él.
+     * Si no lo está responde 404 (igual que si no existiera) para no revelar atenciones ajenas.
+     */
+    @Transactional
+    public List&lt;AlertaResponse&gt; listarPorAtencionDelConductor(Integer idAtencion, String correo) {
+<span class="fc" id="L136">        Atencion atencion = atencionRepository.findById(idAtencion)</span>
+<span class="pc" id="L137">                .orElseThrow(() -&gt; new NoSuchElementException(ATENCION_NO_DISPONIBLE));</span>
+<span class="fc" id="L138">        Conductor conductor = conductorRepository.findByTrabajadorUsuarioCorreo(correo)</span>
+<span class="pc" id="L139">                .orElseThrow(() -&gt; new NoSuchElementException(ATENCION_NO_DISPONIBLE));</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (!atencion.getConductor().getIdTrabajador().equals(conductor.getIdTrabajador())) {</span>
+<span class="fc" id="L141">            throw new NoSuchElementException(ATENCION_NO_DISPONIBLE);</span>
+        }
+<span class="fc" id="L143">        return listarPorAtencion(idAtencion);</span>
+    }
+
+    static final String ATENCION_NO_DISPONIBLE = &quot;La atención no existe o no está asignada a tu cuenta&quot;;
+
+    @Transactional
+    public List&lt;AlertaResponse&gt; listarPorEstado(
+            EstadoAlerta estado
+    ) {
+
+<span class="nc" id="L153">        return repository.findByEstado(estado)</span>
+<span class="nc" id="L154">                .stream()</span>
+<span class="nc" id="L155">                .map(mapper::toDto)</span>
+<span class="nc" id="L156">                .toList();</span>
+    }
+
+    @Transactional
+    public List&lt;AlertaResponse&gt; listarPorTipo(
+            TipoAlerta tipo
+    ) {
+
+<span class="nc" id="L164">        return repository.findByTipo(tipo)</span>
+<span class="nc" id="L165">                .stream()</span>
+<span class="nc" id="L166">                .map(mapper::toDto)</span>
+<span class="nc" id="L167">                .toList();</span>
+    }
+
+    @Transactional
+    public AlertaResponse marcarRevisada(Integer id) {
+
+<span class="nc" id="L173">        Alerta alerta = repository.findById(id)</span>
+<span class="nc" id="L174">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L175">                        new NoSuchElementException(</span>
+<span class="nc" id="L176">                                &quot;La alerta no existe&quot;</span>
+<span class="nc" id="L177">                        ));</span>
+
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        if (alerta.getEstado() != EstadoAlerta.PENDIENTE) {</span>
+<span class="nc" id="L180">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L181">                    &quot;Solo se puede revisar una alerta PENDIENTE&quot;</span>
+            );
+        }
+
+<span class="nc" id="L185">        alerta.setEstado(EstadoAlerta.REVISADA);</span>
+
+<span class="nc" id="L187">        return mapper.toDto(repository.save(alerta));</span>
+    }
+
+    @Transactional
+    public AlertaResponse marcarAtendida(Integer id) {
+
+<span class="nc" id="L193">        Alerta alerta = repository.findById(id)</span>
+<span class="nc" id="L194">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L195">                        new NoSuchElementException(</span>
+<span class="nc" id="L196">                                &quot;La alerta no existe&quot;</span>
+<span class="nc" id="L197">                        ));</span>
+
+<span class="nc bnc" id="L199" title="All 2 branches missed.">        if (alerta.getEstado() != EstadoAlerta.REVISADA) {</span>
+<span class="nc" id="L200">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L201">                    &quot;Solo se puede atender una alerta REVISADA&quot;</span>
+            );
+        }
+
+<span class="nc" id="L205">        alerta.setEstado(EstadoAlerta.ATENDIDA);</span>
+
+<span class="nc" id="L207">        return mapper.toDto(repository.save(alerta));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

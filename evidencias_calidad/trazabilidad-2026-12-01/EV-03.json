@@ -1,0 +1,24 @@
+{
+  "id": "EV-03",
+  "cp": "CP03",
+  "titulo": "CP03 - Campos vacíos bloquean el envío del login",
+  "archivo": "cp03-campos-obligatorios.spec.ts",
+  "linea": 3,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:26.391Z",
+  "duracionMs": 743,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP03-campos-obligatorios",
+      "contentType": "image/png",
+      "path": "artefactos/cp03-campos-obligatorios-C-dd40c-bloquean-el-envío-del-login-chromium-local/attachments/CP03-campos-obligatorios-e14f431141f49ad96fb9d3d415d62f5fe1dbd75a.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp03-campos-obligatorios-C-dd40c-bloquean-el-envío-del-login-chromium-local/test-finished-1.png"
+    }
+  ]
+}

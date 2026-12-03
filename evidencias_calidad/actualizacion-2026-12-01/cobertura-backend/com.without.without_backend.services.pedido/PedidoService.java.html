@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.pedido</a> &gt; <span class="el_source">PedidoService.java</span></div><h1>PedidoService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.pedido;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.comun.PaginaResponse;
+import com.without.without_backend.dto.pedido.pedido.PedidoRequest;
+import com.without.without_backend.dto.pedido.pedido.PedidoResponse;
+import com.without.without_backend.dto.pedido.seguimientopedido.CambioEstadoPedidoRequest;
+import com.without.without_backend.dto.pedido.seguimientopedido.CancelarPedidoRequest;
+import com.without.without_backend.dto.pedido.detallepedido.DetallePedidoRequest;
+import com.without.without_backend.entities.cliente.Cliente;
+import com.without.without_backend.entities.pedido.DetallePedido;
+import com.without.without_backend.entities.pedido.Pedido;
+import com.without.without_backend.entities.pedido.Producto;
+import com.without.without_backend.entities.pedido.SeguimientoPedido;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.pedido.DetallePedidoMapper;
+import com.without.without_backend.mappers.pedido.PedidoMapper;
+import com.without.without_backend.repositories.cliente.ClienteRepository;
+import com.without.without_backend.repositories.pedido.DetallePedidoRepository;
+import com.without.without_backend.repositories.pedido.PedidoRepository;
+import com.without.without_backend.repositories.pedido.ProductoRepository;
+import com.without.without_backend.repositories.pedido.SeguimientoPedidoRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.pedido.EstadoPedido;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class PedidoService {
+
+        private final PedidoRepository pedidoRepository;
+        private final ClienteRepository clienteRepository;
+        private final ProductoRepository productoRepository;
+        private final DetallePedidoRepository detallePedidoRepository;
+        private final SeguimientoPedidoRepository seguimientoRepository;
+        private final UsuarioRepository usuarioRepository;
+        private final PedidoMapper pedidoMapper;
+        private final DetallePedidoMapper detallePedidoMapper;
+        private final com.without.without_backend.repositories.atencion.AtencionRepository atenciones;
+
+        @Transactional(readOnly = true)
+        public List&lt;PedidoResponse&gt; listar() {
+<span class="nc" id="L58">                return pedidoRepository.findAll()</span>
+<span class="nc" id="L59">                        .stream()</span>
+<span class="nc" id="L60">                        .map(pedidoMapper::toResponse)</span>
+<span class="nc" id="L61">                        .toList();</span>
+        }
+
+        // ===================== PAGINACIÓN =====================
+        public static final int TAMANIO_MAXIMO_PAGINA = 50;
+
+        /** ADMIN / ANALISTA / PROGRAMADOR: todos los pedidos, más recientes primero. */
+        @Transactional(readOnly = true)
+        public PaginaResponse&lt;PedidoResponse&gt; listarPaginado(int pagina, int tamanio, EstadoPedido estado) {
+<span class="fc" id="L70">                Pageable pageable = crearPaginacion(pagina, tamanio);</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">                Page&lt;Pedido&gt; resultado = estado == null</span>
+<span class="fc" id="L72">                        ? pedidoRepository.findAll(pageable)</span>
+<span class="fc" id="L73">                        : pedidoRepository.findByEstado(estado, pageable);</span>
+<span class="fc" id="L74">                return PaginaResponse.de(resultado.map(pedidoMapper::toResponse));</span>
+        }
+
+        /** CLIENTE: solo sus propios pedidos; el correo sale del JWT, nunca del request. */
+        @Transactional(readOnly = true)
+        public PaginaResponse&lt;PedidoResponse&gt; listarMisPedidosPaginado(
+                        String correo, int pagina, int tamanio, EstadoPedido estado) {
+<span class="fc" id="L81">                Pageable pageable = crearPaginacion(pagina, tamanio);</span>
+<span class="fc" id="L82">                Integer idCliente = obtenerClientePorCorreo(correo).getIdCliente();</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">                Page&lt;Pedido&gt; resultado = estado == null</span>
+<span class="fc" id="L84">                        ? pedidoRepository.findByClienteIdCliente(idCliente, pageable)</span>
+<span class="nc" id="L85">                        : pedidoRepository.findByClienteIdClienteAndEstado(idCliente, estado, pageable);</span>
+<span class="fc" id="L86">                return PaginaResponse.de(resultado.map(pedidoMapper::toResponse));</span>
+        }
+
+        private Pageable crearPaginacion(int pagina, int tamanio) {
+<span class="fc bfc" id="L90" title="All 2 branches covered.">                if (pagina &lt; 0) {</span>
+<span class="fc" id="L91">                        throw new IllegalArgumentException(&quot;El número de página no puede ser negativo&quot;);</span>
+                }
+<span class="fc bfc" id="L93" title="All 4 branches covered.">                if (tamanio &lt; 1 || tamanio &gt; TAMANIO_MAXIMO_PAGINA) {</span>
+<span class="fc" id="L94">                        throw new IllegalArgumentException(</span>
+<span class="fc" id="L95">                                &quot;El tamaño de página debe estar entre 1 y &quot; + TAMANIO_MAXIMO_PAGINA);</span>
+                }
+<span class="fc" id="L97">                return PageRequest.of(pagina, tamanio, Sort.by(Sort.Direction.DESC, &quot;idPedido&quot;));</span>
+        }
+
+        private Cliente obtenerClientePorCorreo(String correo) {
+<span class="fc" id="L101">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="fc" id="L102">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+<span class="fc" id="L103">                return clienteRepository.findByUsuario(usuario)</span>
+<span class="pc" id="L104">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+        }
+        // ======================================================
+
+        public PedidoResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L110">                Pedido pedido = pedidoRepository.findById(id)</span>
+<span class="nc" id="L111">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L112">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L114">                return pedidoMapper.toResponse(pedido);</span>
+        }
+
+        @Transactional
+        public PedidoResponse insertar(PedidoRequest request, String correo) {
+
+                // 1. Buscar Usuario
+<span class="fc" id="L121">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="fc" id="L122">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L123">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+                // 2. Buscamos cliente 
+<span class="fc" id="L126">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="fc" id="L127">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L128">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+                // 3. Verificar que no haya productos repetidos
+<span class="fc" id="L131">                Set&lt;Integer&gt; productosAgregados = new HashSet&lt;&gt;();</span>
+
+<span class="fc bfc" id="L133" title="All 2 branches covered.">                        for (DetallePedidoRequest detalleRequest : request.detalles()) {</span>
+
+<span class="fc bfc" id="L135" title="All 2 branches covered.">                        if (!productosAgregados.add(detalleRequest.idProducto())) {</span>
+<span class="fc" id="L136">                                throw new IllegalArgumentException(</span>
+<span class="fc" id="L137">                                        &quot;Un producto no puede repetirse dentro del mismo pedido&quot;);</span>
+                        }
+                }
+
+                // 4. Crear pedido
+<span class="fc" id="L142">                Pedido pedido = pedidoMapper.toEntity(request, cliente);</span>
+
+<span class="fc" id="L144">                pedido.setFechaRegistro(LocalDate.now());</span>
+<span class="fc" id="L145">                pedido.setEstado(EstadoPedido.RECIBIDO);</span>
+
+<span class="fc" id="L147">                pedido = pedidoRepository.save(pedido);</span>
+
+                // 5. Crear detalles
+<span class="fc bfc" id="L150" title="All 2 branches covered.">                for (DetallePedidoRequest detalleRequest : request.detalles()) {</span>
+
+<span class="fc" id="L152">                Producto producto = productoRepository</span>
+<span class="fc" id="L153">                        .findById(detalleRequest.idProducto())</span>
+<span class="pc" id="L154">                        .orElseThrow(() -&gt;new NoSuchElementException(&quot;Producto no encontrado: &quot;+ detalleRequest.idProducto()));</span>
+
+<span class="fc bfc" id="L156" title="All 2 branches covered.">                if (producto.getEstado() != Estado.ACTIVO) {</span>
+<span class="fc" id="L157">                        throw new IllegalArgumentException(&quot;El producto &quot; + producto.getNombre()+ &quot; no está activo&quot;);</span>
+                }
+
+<span class="fc" id="L160">                DetallePedido detalle = detallePedidoMapper.toEntity(</span>
+<span class="fc" id="L161">                        detalleRequest,</span>
+<span class="fc" id="L162">                        pedido,</span>
+<span class="fc" id="L163">                        producto</span>
+                );
+
+<span class="fc" id="L166">                detalle.setEstado(Estado.ACTIVO);</span>
+<span class="fc" id="L167">                detallePedidoRepository.save(detalle);</span>
+                }
+
+                // 6. Crear seguimiento inicial
+<span class="fc" id="L171">                SeguimientoPedido seguimiento = SeguimientoPedido.builder()</span>
+<span class="fc" id="L172">                        .fechaHora(LocalDateTime.now())</span>
+<span class="fc" id="L173">                        .estado(EstadoPedido.RECIBIDO)</span>
+<span class="fc" id="L174">                        .observacion(&quot;Pedido registrado&quot;)</span>
+<span class="fc" id="L175">                        .pedido(pedido)</span>
+<span class="fc" id="L176">                        .build();</span>
+
+<span class="fc" id="L178">                seguimientoRepository.save(seguimiento);</span>
+
+<span class="fc" id="L180">                return pedidoMapper.toResponse(pedido);</span>
+        }
+
+        public List&lt;PedidoResponse&gt; listarMisPedidos(String correo) {
+
+<span class="nc" id="L185">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L186">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L187">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L189">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L190">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L191">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L193">                return pedidoRepository</span>
+<span class="nc" id="L194">                        .findByClienteIdCliente(cliente.getIdCliente())</span>
+<span class="nc" id="L195">                        .stream()</span>
+<span class="nc" id="L196">                        .map(pedidoMapper::toResponse)</span>
+<span class="nc" id="L197">                        .toList();</span>
+        }
+
+        public PedidoResponse buscarMiPedido(
+                Integer idPedido,
+                String correo) {
+
+<span class="nc" id="L204">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L205">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L206">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="nc" id="L208">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="nc" id="L209">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L210">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="nc" id="L212">                Pedido pedido = pedidoRepository</span>
+<span class="nc" id="L213">                        .findByIdPedidoAndClienteIdCliente(</span>
+<span class="nc" id="L214">                                idPedido,</span>
+<span class="nc" id="L215">                                cliente.getIdCliente()</span>
+                        )
+<span class="nc" id="L217">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L218">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="nc" id="L220">                return pedidoMapper.toResponse(pedido);</span>
+        }
+
+        @Transactional
+        public PedidoResponse cambiarEstado(
+                Integer id,
+                CambioEstadoPedidoRequest request) {
+
+<span class="fc" id="L228">                Pedido pedido = pedidoRepository.findById(id)</span>
+<span class="fc" id="L229">                        .orElseThrow(() -&gt;new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="fc bfc" id="L231" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.ENTREGADO) {</span>
+<span class="fc" id="L232">                        throw new IllegalArgumentException(&quot;Un pedido entregado no puede cambiar de estado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L235" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.CANCELADO) {</span>
+<span class="fc" id="L236">                        throw new IllegalArgumentException(&quot;Un pedido cancelado no puede cambiar de estado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L239" title="All 2 branches covered.">                if (request.estado() == EstadoPedido.CANCELADO) {</span>
+<span class="fc" id="L240">                        throw new IllegalArgumentException(&quot;Para cancelar el pedido utilice el endpoint de cancelación&quot;);</span>
+                }
+
+<span class="fc bfc" id="L243" title="All 2 branches covered.">                if (pedido.getEstado() == request.estado()) {</span>
+<span class="fc" id="L244">                        throw new IllegalArgumentException(&quot;El pedido ya se encuentra en ese estado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L247" title="All 2 branches covered.">                if(!request.estado().esSiguienteA(pedido.getEstado())){</span>
+<span class="fc" id="L248">                        throw new IllegalArgumentException(&quot;El pedido debe avanzar al siguiente estado&quot;</span>
+        );
+                }
+
+<span class="fc" id="L252">                pedido.setEstado(request.estado());</span>
+
+<span class="fc" id="L254">                SeguimientoPedido seguimiento = SeguimientoPedido.builder()</span>
+<span class="fc" id="L255">                        .fechaHora(LocalDateTime.now())</span>
+<span class="fc" id="L256">                        .estado(request.estado())</span>
+<span class="fc" id="L257">                        .observacion(request.observacion())</span>
+<span class="fc" id="L258">                        .pedido(pedido)</span>
+<span class="fc" id="L259">                        .build();</span>
+
+<span class="fc" id="L261">                seguimientoRepository.save(seguimiento);</span>
+
+<span class="fc" id="L263">                return pedidoMapper.toResponse(pedido);</span>
+        }
+
+        @Transactional
+        public PedidoResponse cancelarMiPedido(
+                Integer id,
+                CancelarPedidoRequest request,
+                String correo) {
+
+<span class="fc" id="L272">                Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="fc" id="L273">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L274">                                new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+
+<span class="fc" id="L276">                Cliente cliente = clienteRepository.findByUsuario(usuario)</span>
+<span class="fc" id="L277">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L278">                                new NoSuchElementException(&quot;Cliente no encontrado&quot;));</span>
+
+<span class="fc" id="L280">                Pedido pedido = pedidoRepository</span>
+<span class="fc" id="L281">                        .findByIdPedidoAndClienteIdCliente(</span>
+<span class="fc" id="L282">                                id,</span>
+<span class="fc" id="L283">                                cliente.getIdCliente()</span>
+                        )
+<span class="fc" id="L285">                        .orElseThrow(() -&gt;</span>
+<span class="fc" id="L286">                                new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="fc bfc" id="L288" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.ENTREGADO) {</span>
+<span class="fc" id="L289">                        throw new IllegalArgumentException(</span>
+<span class="fc" id="L290">                                &quot;No se puede cancelar un pedido entregado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L293" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.CANCELADO) {</span>
+<span class="fc" id="L294">                        throw new IllegalArgumentException(</span>
+<span class="fc" id="L295">                                &quot;El pedido ya está cancelado&quot;);</span>
+                }
+
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">                if (pedido.getEstado() != EstadoPedido.RECIBIDO</span>
+<span class="fc bfc" id="L299" title="All 2 branches covered.">                        &amp;&amp; pedido.getEstado() != EstadoPedido.EN_PREPARACION) {</span>
+<span class="fc" id="L300">                        throw new IllegalArgumentException(&quot;Solo se puede cancelar un pedido RECIBIDO o EN_PREPARACION&quot;);</span>
+                }
+
+<span class="fc" id="L303">                cancelarAtencionesPendientes(pedido, request.observacion());</span>
+<span class="fc" id="L304">                pedido.setEstado(EstadoPedido.CANCELADO);</span>
+
+<span class="fc" id="L306">                SeguimientoPedido seguimiento = SeguimientoPedido.builder()</span>
+<span class="fc" id="L307">                        .fechaHora(LocalDateTime.now())</span>
+<span class="fc" id="L308">                        .estado(EstadoPedido.CANCELADO)</span>
+<span class="fc" id="L309">                        .observacion(request.observacion())</span>
+<span class="fc" id="L310">                        .pedido(pedido)</span>
+<span class="fc" id="L311">                        .build();</span>
+
+<span class="fc" id="L313">                seguimientoRepository.save(seguimiento);</span>
+
+<span class="fc" id="L315">                return pedidoMapper.toResponse(pedido);</span>
+        }
+
+
+        @Transactional
+        public PedidoResponse cancelar(Integer id,CancelarPedidoRequest request) {
+
+<span class="fc" id="L322">                Pedido pedido = pedidoRepository.findById(id)</span>
+<span class="pc" id="L323">                        .orElseThrow(() -&gt;new NoSuchElementException(&quot;Pedido no encontrado&quot;));</span>
+
+<span class="fc bfc" id="L325" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.ENTREGADO) {</span>
+<span class="fc" id="L326">                throw new IllegalArgumentException(&quot;No se puede cancelar un pedido entregado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L329" title="All 2 branches covered.">                if (pedido.getEstado() == EstadoPedido.CANCELADO) {</span>
+<span class="fc" id="L330">                throw new IllegalArgumentException(</span>
+<span class="fc" id="L331">                        &quot;El pedido ya está cancelado&quot;);</span>
+                }
+
+<span class="fc bfc" id="L334" title="All 2 branches covered.">                if (pedido.getEstado() != EstadoPedido.RECIBIDO</span>
+<span class="fc bfc" id="L335" title="All 2 branches covered.">                        &amp;&amp; pedido.getEstado() != EstadoPedido.EN_PREPARACION) {</span>
+<span class="fc" id="L336">                        throw new IllegalArgumentException(&quot;Solo se puede cancelar un pedido RECIBIDO o EN_PREPARACION&quot;);</span>
+                }
+
+<span class="fc" id="L339">                cancelarAtencionesPendientes(pedido, request.observacion());</span>
+<span class="fc" id="L340">                pedido.setEstado(EstadoPedido.CANCELADO);</span>
+
+<span class="fc" id="L342">                SeguimientoPedido seguimiento = SeguimientoPedido.builder()</span>
+<span class="fc" id="L343">                        .fechaHora(LocalDateTime.now())</span>
+<span class="fc" id="L344">                        .estado(EstadoPedido.CANCELADO)</span>
+<span class="fc" id="L345">                        .observacion(request.observacion())</span>
+<span class="fc" id="L346">                        .pedido(pedido)</span>
+<span class="fc" id="L347">                        .build();</span>
+
+<span class="fc" id="L349">                seguimientoRepository.save(seguimiento);</span>
+
+<span class="fc" id="L351">                return pedidoMapper.toResponse(pedido);</span>
+        }
+        private void cancelarAtencionesPendientes(Pedido pedido, String observacion) {
+<span class="fc" id="L354">                var asociadas = atenciones.findByPedidoIdPedido(pedido.getIdPedido());</span>
+<span class="fc bfc" id="L355" title="All 2 branches covered.">                if (asociadas.stream().anyMatch(a -&gt; a.getEstado()</span>
+<span class="fc bfc" id="L356" title="All 2 branches covered.">                        == com.without.without_backend.utils.atencion.EstadoAtencion.EN_CURSO)) {</span>
+<span class="fc" id="L357">                        throw new IllegalArgumentException(&quot;No se puede cancelar un pedido con una atención EN_CURSO&quot;);</span>
+                }
+<span class="fc bfc" id="L359" title="All 2 branches covered.">                for (var atencion : asociadas) {</span>
+<span class="pc bpc" id="L360" title="1 of 2 branches missed.">                        if (atencion.getEstado() == com.without.without_backend.utils.atencion.EstadoAtencion.PROGRAMADA) {</span>
+<span class="fc" id="L361">                                atencion.setEstado(com.without.without_backend.utils.atencion.EstadoAtencion.CANCELADA);</span>
+<span class="pc bpc" id="L362" title="2 of 4 branches missed.">                                atencion.setObservaciones(observacion == null || observacion.isBlank()</span>
+<span class="pc" id="L363">                                        ? &quot;Cancelada por cancelación del pedido&quot; : observacion.strip());</span>
+<span class="fc" id="L364">                                atenciones.save(atencion);</span>
+                        }
+                }
+<span class="fc" id="L367">        }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

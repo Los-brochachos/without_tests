@@ -1,0 +1,44 @@
+{
+  "id": "EV-09",
+  "cp": "CP09",
+  "titulo": "CP09 - Conductor inicia y finaliza su atención y conserva las horas reales",
+  "archivo": "cp09-registrar-atencion.spec.ts",
+  "linea": 16,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:35.956Z",
+  "duracionMs": 2261,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP09-atencion-asignada",
+      "contentType": "image/png",
+      "path": "artefactos/cp09-registrar-atencion-CP-837eb-y-conserva-las-horas-reales-chromium-local/attachments/CP09-atencion-asignada-c1443250b9893cb5a20baf87a862b40a099b168d.png"
+    },
+    {
+      "name": "CP09-atencion-en-curso",
+      "contentType": "image/png",
+      "path": "artefactos/cp09-registrar-atencion-CP-837eb-y-conserva-las-horas-reales-chromium-local/attachments/CP09-atencion-en-curso-eeb8de90065130d746e3333ce964d31f454b897b.png"
+    },
+    {
+      "name": "CP09-atencion-finalizada",
+      "contentType": "image/png",
+      "path": "artefactos/cp09-registrar-atencion-CP-837eb-y-conserva-las-horas-reales-chromium-local/attachments/CP09-atencion-finalizada-a96137ba7ae8cdbb4eafe87035ea486e0b2cc4c6.png"
+    },
+    {
+      "name": "CP09-persistencia-confirmada",
+      "contentType": "image/png",
+      "path": "artefactos/cp09-registrar-atencion-CP-837eb-y-conserva-las-horas-reales-chromium-local/attachments/CP09-persistencia-confirmada-fc76dd8d10c4e96f282f3fdc817916f4b83c3769.png"
+    },
+    {
+      "name": "atencion-realizada",
+      "contentType": "application/json",
+      "contenido": "{\"idPedido\":59,\"idAtencion\":51,\"estado\":\"FINALIZADA\",\"fechaInicio\":\"2026-12-01T16:03:37.654754\",\"fechaFin\":\"2026-12-01T16:03:37.828268\"}"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp09-registrar-atencion-CP-837eb-y-conserva-las-horas-reales-chromium-local/test-finished-1.png"
+    }
+  ]
+}

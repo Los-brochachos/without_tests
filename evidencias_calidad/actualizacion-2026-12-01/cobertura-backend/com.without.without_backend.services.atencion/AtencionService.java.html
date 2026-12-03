@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AtencionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.atencion</a> &gt; <span class="el_source">AtencionService.java</span></div><h1>AtencionService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.atencion;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+
+import com.without.without_backend.dto.atencion.atencion.AtencionRequest;
+import com.without.without_backend.dto.atencion.atencion.EditarAtencionRequest;
+import com.without.without_backend.dto.atencion.atencion.AtencionResponse;
+import com.without.without_backend.dto.atencion.atencion.CancelarAtencionRequest;
+import com.without.without_backend.entities.atencion.Atencion;
+import com.without.without_backend.entities.cisterna.Cisterna;
+import com.without.without_backend.entities.pedido.Pedido;
+import com.without.without_backend.entities.pedido.SeguimientoPedido;
+import com.without.without_backend.repositories.pedido.SeguimientoPedidoRepository;
+import com.without.without_backend.entities.trabajador.Conductor;
+import com.without.without_backend.entities.trabajador.Programador;
+import com.without.without_backend.mappers.atencion.AtencionMapper;
+import com.without.without_backend.repositories.atencion.AtencionRepository;
+import com.without.without_backend.repositories.cisterna.CisternaRepository;
+import com.without.without_backend.repositories.pedido.PedidoRepository;
+import com.without.without_backend.repositories.trabajador.ConductorRepository;
+import com.without.without_backend.repositories.trabajador.ProgramadorRepository;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.atencion.EstadoAtencion;
+import com.without.without_backend.utils.pedido.EstadoPedido;
+
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class AtencionService {
+
+        private final AtencionRepository repository;
+        private final PedidoRepository pedidoRepository;
+        private final ConductorRepository conductorRepository;
+        private final CisternaRepository cisternaRepository;
+        private final ProgramadorRepository programadorRepository;
+        private final AtencionMapper mapper;
+        private final SeguimientoPedidoRepository seguimientos;
+
+        @org.springframework.transaction.annotation.Transactional(readOnly = true)
+        public List&lt;AtencionResponse&gt; listarAsignadas(String correo) {
+<span class="fc" id="L47">                return repository.findByConductor_Trabajador_Usuario_Correo(correo)</span>
+<span class="fc" id="L48">                        .stream().map(mapper::toDto).toList();</span>
+        }
+
+        @org.springframework.transaction.annotation.Transactional(readOnly = true)
+        public AtencionResponse buscarAsignada(Integer id, String correo) {
+<span class="nc" id="L53">                return mapper.toDto(asignada(id, correo));</span>
+        }
+
+        private Atencion asignada(Integer id, String correo) {
+<span class="fc" id="L57">                return repository.findByIdAtencionAndConductor_Trabajador_Usuario_Correo(id, correo)</span>
+<span class="fc" id="L58">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;La atención no existe o no está asignada a tu cuenta&quot;));</span>
+        }
+
+        @org.springframework.transaction.annotation.Transactional(readOnly = true)
+        public List&lt;AtencionResponse&gt; listarMisAtenciones(String correo) {
+<span class="fc" id="L63">                return repository.findByPedido_Cliente_Usuario_Correo(correo)</span>
+<span class="fc" id="L64">                        .stream().map(mapper::toDto).toList();</span>
+        }
+
+        @org.springframework.transaction.annotation.Transactional(readOnly = true)
+        public List&lt;AtencionResponse&gt; listar() {
+
+<span class="nc" id="L70">                return repository.findAll()</span>
+<span class="nc" id="L71">                        .stream()</span>
+<span class="nc" id="L72">                        .map(mapper::toDto)</span>
+<span class="nc" id="L73">                        .toList();</span>
+        }
+
+        public AtencionResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L78">                Atencion atencion = repository.findById(id)</span>
+<span class="nc" id="L79">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L80">                                new NoSuchElementException(</span>
+<span class="nc" id="L81">                                        &quot;La atención no existe&quot;));</span>
+
+<span class="nc" id="L83">                return mapper.toDto(atencion);</span>
+        }
+
+        public List&lt;AtencionResponse&gt; listarPorEstado(
+                EstadoAtencion estado) {
+
+<span class="nc" id="L89">                return repository.findByEstado(estado)</span>
+<span class="nc" id="L90">                        .stream()</span>
+<span class="nc" id="L91">                        .map(mapper::toDto)</span>
+<span class="nc" id="L92">                        .toList();</span>
+        }
+
+        public List&lt;AtencionResponse&gt; listarPorPedido(
+                Integer idPedido) {
+
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                if (!pedidoRepository.existsById(idPedido)) {</span>
+<span class="nc" id="L99">                throw new NoSuchElementException(</span>
+<span class="nc" id="L100">                        &quot;El pedido no existe&quot;);</span>
+                }
+
+<span class="nc" id="L103">                return repository.findByPedidoIdPedido(idPedido)</span>
+<span class="nc" id="L104">                        .stream()</span>
+<span class="nc" id="L105">                        .map(mapper::toDto)</span>
+<span class="nc" id="L106">                        .toList();</span>
+        }
+
+        @Transactional
+        public AtencionResponse crear(
+                AtencionRequest request,
+                String correo) {
+
+<span class="fc" id="L114">                Programador programador = programadorRepository</span>
+<span class="fc" id="L115">                        .findByTrabajadorUsuarioCorreo(correo)</span>
+<span class="fc" id="L116">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L117">                                new NoSuchElementException(&quot;Programador no encontrado&quot;));</span>
+
+<span class="fc" id="L119">                Pedido pedido = pedidoRepository</span>
+<span class="fc" id="L120">                        .findById(request.idPedido())</span>
+<span class="fc" id="L121">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L122">                                new NoSuchElementException(&quot;El pedido no existe&quot;));</span>
+
+<span class="fc bfc" id="L124" title="All 2 branches covered.">                if (pedido.getEstado() != EstadoPedido.RECIBIDO</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">                        &amp;&amp; pedido.getEstado() != EstadoPedido.EN_PREPARACION) {</span>
+<span class="fc" id="L126">                        throw new IllegalArgumentException(&quot;Solo se pueden programar pedidos pendientes&quot;);</span>
+                }
+<span class="fc" id="L128">                if (repository.findByPedidoIdPedido(pedido.getIdPedido()).stream()</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">                        .anyMatch(this::estaActiva)) {</span>
+<span class="fc" id="L130">                        throw new IllegalArgumentException(&quot;El pedido ya tiene una atención activa&quot;);</span>
+                }
+
+<span class="fc" id="L133">                Conductor conductor = conductorRepository</span>
+<span class="fc" id="L134">                        .findById(request.idConductor())</span>
+<span class="fc" id="L135">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L136">                                new NoSuchElementException( &quot;El conductor no existe&quot;));</span>
+
+<span class="fc" id="L138">                Cisterna cisterna = cisternaRepository</span>
+<span class="fc" id="L139">                        .findById(request.idCisterna())</span>
+<span class="fc" id="L140">                        .orElseThrow(() -&gt;</span>
+<span class="nc" id="L141">                                new NoSuchElementException(&quot;La cisterna no existe&quot;));</span>
+
+<span class="pc bpc" id="L143" title="1 of 2 branches missed.">                if (conductor.getTrabajador().getEstado()!= Estado.ACTIVO) {</span>
+<span class="nc" id="L144">                        throw new IllegalArgumentException(&quot;El conductor no está activo&quot;);</span>
+                }
+
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">                if (cisterna.getEstado()!= Estado.ACTIVO) {</span>
+<span class="nc" id="L148">                        throw new IllegalArgumentException(&quot;La cisterna no está activa&quot;);</span>
+                }
+
+<span class="fc bfc" id="L151" title="All 2 branches covered.">                if (!request.fechaFinProgramada().isAfter(request.fechaInicioProgramada())) {</span>
+<span class="fc" id="L152">                        throw new IllegalArgumentException(</span>
+<span class="fc" id="L153">                        &quot;La fecha de fin programada no puede ser anterior &quot;</span>
+                        + &quot;a la fecha de inicio programada&quot;);
+                }
+
+<span class="fc" id="L157">                if (repository.findByCisterna_IdCisterna(request.idCisterna()).stream()</span>
+<span class="fc bfc" id="L158" title="All 2 branches covered.">                        .anyMatch(a -&gt; seCruza(a, request))) {</span>
+<span class="fc" id="L159">                        throw new IllegalArgumentException(&quot;La cisterna no está disponible en ese horario&quot;);</span>
+                }
+<span class="fc" id="L161">                if (repository.findByConductor_IdTrabajador(request.idConductor()).stream()</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">                        .anyMatch(a -&gt; seCruza(a, request))) {</span>
+<span class="fc" id="L163">                        throw new IllegalArgumentException(&quot;El conductor no está disponible en ese horario&quot;);</span>
+                }
+
+<span class="fc" id="L166">                Atencion atencion = mapper.toEntity(request);</span>
+
+<span class="fc" id="L168">                atencion.setPedido(pedido);</span>
+<span class="fc" id="L169">                atencion.setConductor(conductor);</span>
+<span class="fc" id="L170">                atencion.setCisterna(cisterna);</span>
+<span class="fc" id="L171">                atencion.setProgramador(programador);</span>
+<span class="fc" id="L172">                atencion.setEstado(EstadoAtencion.PROGRAMADA);</span>
+
+<span class="fc" id="L174">                Atencion guardada = repository.save(atencion);</span>
+<span class="fc" id="L175">                actualizarPedido(pedido, EstadoPedido.EN_PREPARACION,</span>
+<span class="fc" id="L176">                        &quot;Atención programada: conductor, cisterna y horario asignados&quot;);</span>
+
+<span class="fc" id="L178">                return mapper.toDto(guardada);</span>
+        }
+
+        private boolean estaActiva(Atencion atencion) {
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">                return atencion.getEstado() == EstadoAtencion.PROGRAMADA</span>
+<span class="nc bnc" id="L183" title="All 2 branches missed.">                        || atencion.getEstado() == EstadoAtencion.EN_CURSO;</span>
+        }
+
+        @Transactional
+        public AtencionResponse editar(Integer id, EditarAtencionRequest request) {
+<span class="fc" id="L188">                Atencion atencion = repository.findById(id)</span>
+<span class="fc" id="L189">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;La atención no existe&quot;));</span>
+<span class="fc bfc" id="L190" title="All 2 branches covered.">                if (atencion.getEstado() != EstadoAtencion.PROGRAMADA) {</span>
+<span class="fc" id="L191">                        throw new IllegalArgumentException(&quot;Solo se puede editar una atención PROGRAMADA&quot;);</span>
+                }
+<span class="fc bfc" id="L193" title="All 2 branches covered.">                if (!request.fechaFinProgramada().isAfter(request.fechaInicioProgramada())) {</span>
+<span class="fc" id="L194">                        throw new IllegalArgumentException(&quot;La hora de fin debe ser posterior a la hora de inicio&quot;);</span>
+                }
+<span class="fc" id="L196">                Conductor conductor = conductorRepository.findById(request.idConductor())</span>
+<span class="pc" id="L197">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;El conductor no existe&quot;));</span>
+<span class="fc" id="L198">                Cisterna cisterna = cisternaRepository.findById(request.idCisterna())</span>
+<span class="pc" id="L199">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;La cisterna no existe&quot;));</span>
+<span class="pc bpc" id="L200" title="1 of 2 branches missed.">                if (conductor.getTrabajador().getEstado() != Estado.ACTIVO) {</span>
+<span class="nc" id="L201">                        throw new IllegalArgumentException(&quot;El conductor no está activo&quot;);</span>
+                }
+<span class="fc bfc" id="L203" title="All 2 branches covered.">                if (cisterna.getEstado() != Estado.ACTIVO) {</span>
+<span class="fc" id="L204">                        throw new IllegalArgumentException(&quot;La cisterna no está activa&quot;);</span>
+                }
+<span class="fc" id="L206">                AtencionRequest intervalo = new AtencionRequest(atencion.getPedido().getIdPedido(),</span>
+<span class="fc" id="L207">                        request.idConductor(), request.idCisterna(), request.fechaInicioProgramada(),</span>
+<span class="fc" id="L208">                        request.fechaFinProgramada(), request.observaciones());</span>
+<span class="fc" id="L209">                if (repository.findByCisterna_IdCisterna(request.idCisterna()).stream()</span>
+<span class="pc bpc" id="L210" title="1 of 6 branches missed.">                        .anyMatch(a -&gt; !id.equals(a.getIdAtencion()) &amp;&amp; seCruza(a, intervalo))) {</span>
+<span class="fc" id="L211">                        throw new IllegalArgumentException(&quot;La cisterna no está disponible en ese horario&quot;);</span>
+                }
+<span class="fc" id="L213">                if (repository.findByConductor_IdTrabajador(request.idConductor()).stream()</span>
+<span class="pc bpc" id="L214" title="1 of 6 branches missed.">                        .anyMatch(a -&gt; !id.equals(a.getIdAtencion()) &amp;&amp; seCruza(a, intervalo))) {</span>
+<span class="fc" id="L215">                        throw new IllegalArgumentException(&quot;El conductor no está disponible en ese horario&quot;);</span>
+                }
+<span class="fc" id="L217">                atencion.setConductor(conductor);</span>
+<span class="fc" id="L218">                atencion.setCisterna(cisterna);</span>
+<span class="fc" id="L219">                atencion.setFechaInicioProgramada(request.fechaInicioProgramada());</span>
+<span class="fc" id="L220">                atencion.setFechaFinProgramada(request.fechaFinProgramada());</span>
+<span class="fc" id="L221">                atencion.setObservaciones(request.observaciones());</span>
+<span class="fc" id="L222">                return mapper.toDto(repository.save(atencion));</span>
+        }
+
+        private boolean seCruza(Atencion atencion, AtencionRequest request) {
+<span class="pc bpc" id="L226" title="2 of 4 branches missed.">                return estaActiva(atencion) &amp;&amp; (atencion.getFechaFinProgramada() == null</span>
+<span class="pc bpc" id="L227" title="1 of 2 branches missed.">                        || (atencion.getFechaInicioProgramada().isBefore(request.fechaFinProgramada())</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">                        &amp;&amp; atencion.getFechaFinProgramada().isAfter(request.fechaInicioProgramada())));</span>
+        }
+
+        @Transactional
+        public AtencionResponse iniciar(Integer id, String correo) {
+
+                // Serializa las aceptaciones del mismo conductor, incluso desde dos pestañas.
+<span class="fc" id="L235">                Conductor conductor = conductorRepository.bloquearPorCorreo(correo)</span>
+<span class="pc" id="L236">                        .orElseThrow(() -&gt; new NoSuchElementException(&quot;Conductor no encontrado&quot;));</span>
+<span class="fc" id="L237">                Atencion atencion = asignada(id, correo);</span>
+
+<span class="fc bfc" id="L239" title="All 2 branches covered.">                if (atencion.getEstado() != EstadoAtencion.PROGRAMADA) {</span>
+<span class="fc" id="L240">                        throw new IllegalArgumentException(&quot;Solo se puede iniciar una atención PROGRAMADA&quot;);</span>
+                }
+
+<span class="fc" id="L243">                exigirEstadoPedido(atencion, EstadoPedido.EN_PREPARACION);</span>
+<span class="fc" id="L244">                if (repository.existsByConductor_IdTrabajadorAndEstado(</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">                        conductor.getIdTrabajador(), EstadoAtencion.EN_CURSO)) {</span>
+<span class="fc" id="L246">                        throw new IllegalArgumentException(&quot;Ya tienes una atención EN_CURSO. Finalízala antes de aceptar otra&quot;);</span>
+                }
+<span class="fc" id="L248">                atencion.setEstado(EstadoAtencion.EN_CURSO);</span>
+<span class="fc" id="L249">                atencion.setFechaInicio(LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS));</span>
+
+<span class="fc" id="L251">                Atencion actualizada = repository.save(atencion);</span>
+<span class="fc" id="L252">                actualizarPedido(atencion.getPedido(), EstadoPedido.DESPACHADO,</span>
+<span class="fc" id="L253">                        &quot;El conductor inició el recorrido&quot;);</span>
+
+<span class="fc" id="L255">                return mapper.toDto(actualizada);</span>
+        }
+
+        @Transactional
+        public AtencionResponse finalizar(Integer id, String correo) {
+
+<span class="fc" id="L261">        Atencion atencion = asignada(id, correo);</span>
+
+<span class="fc bfc" id="L263" title="All 2 branches covered.">        if (atencion.getEstado()</span>
+<span class="fc" id="L264">                != EstadoAtencion.EN_CURSO) {</span>
+
+<span class="fc" id="L266">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L267">                    &quot;Solo se puede finalizar una atención EN_CURSO&quot;);</span>
+        }
+
+<span class="fc" id="L270">        exigirEstadoPedido(atencion, EstadoPedido.DESPACHADO);</span>
+<span class="fc" id="L271">        atencion.setEstado(EstadoAtencion.FINALIZADA);</span>
+<span class="fc" id="L272">        atencion.setFechaFin(LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS));</span>
+
+<span class="fc" id="L274">        Atencion actualizada = repository.save(atencion);</span>
+<span class="fc" id="L275">        actualizarPedido(atencion.getPedido(), EstadoPedido.ENTREGADO,</span>
+<span class="fc" id="L276">                &quot;El conductor confirmó la entrega&quot;);</span>
+
+<span class="fc" id="L278">        return mapper.toDto(actualizada);</span>
+    }
+
+        private void exigirEstadoPedido(Atencion atencion, EstadoPedido esperado) {
+<span class="fc bfc" id="L282" title="All 2 branches covered.">                if (atencion.getPedido().getEstado() != esperado) {</span>
+<span class="fc" id="L283">                        throw new IllegalArgumentException(&quot;El pedido debe estar &quot; + esperado + &quot; para realizar esta acción&quot;);</span>
+                }
+<span class="fc" id="L285">        }</span>
+
+        private void actualizarPedido(Pedido pedido, EstadoPedido estado, String observacion) {
+<span class="pc bpc" id="L288" title="1 of 2 branches missed.">                if (pedido.getEstado() == estado) return;</span>
+<span class="fc" id="L289">                pedido.setEstado(estado);</span>
+<span class="fc" id="L290">                pedidoRepository.save(pedido);</span>
+<span class="fc" id="L291">                seguimientos.save(SeguimientoPedido.builder().pedido(pedido).estado(estado)</span>
+<span class="fc" id="L292">                        .fechaHora(LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS))</span>
+<span class="fc" id="L293">                        .observacion(observacion).build());</span>
+<span class="fc" id="L294">        }</span>
+
+        @Transactional
+        public AtencionResponse cancelar(Integer id,CancelarAtencionRequest request) {
+
+<span class="fc" id="L299">                Atencion atencion = repository.findById(id).orElseThrow(() -&gt;</span>
+<span class="fc" id="L300">                                new NoSuchElementException(&quot;La atención no existe&quot;));</span>
+
+<span class="fc bfc" id="L302" title="All 2 branches covered.">                if (atencion.getEstado()</span>
+<span class="fc" id="L303">                        != EstadoAtencion.PROGRAMADA) {</span>
+
+<span class="fc" id="L305">                throw new IllegalArgumentException(</span>
+<span class="fc" id="L306">                        &quot;Solo se puede cancelar una atención PROGRAMADA&quot;);</span>
+                }
+
+<span class="fc" id="L309">                exigirEstadoPedido(atencion, EstadoPedido.EN_PREPARACION);</span>
+<span class="pc bpc" id="L310" title="2 of 4 branches missed.">                if (request.observaciones() == null || request.observaciones().isBlank()</span>
+<span class="pc bpc" id="L311" title="1 of 2 branches missed.">                        || request.observaciones().length() &gt; 250) {</span>
+<span class="nc" id="L312">                        throw new IllegalArgumentException(&quot;Ingresa un motivo de cancelación de hasta 250 caracteres&quot;);</span>
+                }
+<span class="fc" id="L314">                atencion.setEstado(EstadoAtencion.CANCELADA);</span>
+<span class="fc" id="L315">                atencion.setObservaciones(request.observaciones().strip());</span>
+
+<span class="fc" id="L317">                Atencion actualizada = repository.save(atencion);</span>
+<span class="fc" id="L318">                actualizarPedido(atencion.getPedido(), EstadoPedido.RECIBIDO,</span>
+<span class="fc" id="L319">                        request.observaciones().strip());</span>
+
+<span class="fc" id="L321">                return mapper.toDto(actualizada);</span>
+        }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

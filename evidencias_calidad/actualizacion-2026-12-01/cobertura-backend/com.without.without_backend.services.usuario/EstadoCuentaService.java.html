@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EstadoCuentaService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.usuario</a> &gt; <span class="el_source">EstadoCuentaService.java</span></div><h1>EstadoCuentaService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.usuario;
+
+import java.util.NoSuchElementException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.repositories.TokenRepository;
+import com.without.without_backend.repositories.trabajador.TrabajadorRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.services.trabajador.TrabajadorService;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.PerfilSuperadmin;
+
+import lombok.RequiredArgsConstructor;
+
+/**
+ * Activar / desactivar cuentas desde el listado de Usuarios (ADMIN).
+ * - Cuenta de un trabajador: usa las mismas reglas que Trabajadores (TrabajadorService.cambiarActivo):
+ *   no desactivarse a sí mismo, no desactivar un conductor con atenciones activas, y cambian juntos
+ *   el estado del trabajador y el de su cuenta.
+ * - Cuenta de un cliente: cambia el estado de la cuenta (igual que DELETE /clientes/{id}).
+ * - La cuenta SUPERADMIN no se puede desactivar.
+ * Al desactivar se cierran sus sesiones (refresh tokens). Separado de UsuarioService, que participa en el filtro JWT.
+ */
+@Service
+@RequiredArgsConstructor
+public class EstadoCuentaService {
+    private final UsuarioRepository usuarios;
+    private final TrabajadorRepository trabajadores;
+    private final TrabajadorService trabajadorService;
+    private final TokenRepository tokens;
+
+    @Transactional
+    public void cambiarEstado(Integer idUsuario, boolean activo, String correoActual) {
+<span class="nc" id="L37">        Usuario usuario = usuarios.findById(idUsuario).orElseThrow(() -&gt; new NoSuchElementException(&quot;Usuario no encontrado&quot;));</span>
+<span class="nc" id="L38">        PerfilSuperadmin.proteger(usuario);</span>
+<span class="nc bnc" id="L39" title="All 4 branches missed.">        if (!activo &amp;&amp; usuario.getCorreo().equalsIgnoreCase(correoActual)) {</span>
+<span class="nc" id="L40">            throw new IllegalArgumentException(&quot;No puedes desactivar tu propia cuenta&quot;);</span>
+        }
+<span class="nc" id="L42">        var trabajador = trabajadores.findByUsuario(usuario);</span>
+<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (trabajador.isPresent()) {</span>
+<span class="nc" id="L44">            trabajadorService.cambiarActivo(trabajador.get().getIdTrabajador(), activo, correoActual);</span>
+<span class="nc" id="L45">        } else {</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">            usuario.setEstado(activo ? Estado.ACTIVO : Estado.INACTIVO);</span>
+<span class="nc" id="L47">            usuarios.save(usuario);</span>
+        }
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        if (!activo) tokens.findByUser(usuario).ifPresent(tokens::deleteAll);</span>
+<span class="nc" id="L50">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,7 @@
+# Archivos temporales extraidos para revisar el informe, no evidencias del producto.
+/evidencias_calidad/revision-informe-2026-12-01/
+
+# Paginas de codigo fuente de JaCoCo que contienen credenciales de desarrollo.
+# Se conservan localmente, pero no se publican. Los contadores y resumenes se incluyen.
+/evidencias_calidad/actualizacion-2026-12-01/cobertura-backend/com.without.without_backend.config.seed/DatabaseSeeder.java.html
+/evidencias_calidad/actualizacion-2026-12-01/cobertura-backend/com.without.without_backend.config.seed/SuperAdminInicializador.java.html

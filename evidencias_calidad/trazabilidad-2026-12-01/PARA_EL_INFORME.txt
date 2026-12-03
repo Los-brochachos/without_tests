@@ -1,0 +1,46 @@
+ACTUALIZACIÓN DEL INFORME — 1 DE DICIEMBRE DE 2026
+
+Este texto es una elaboración basada en los reportes originales de esta carpeta.
+
+PUNTO 2
+Abrir MATRIZ_TRAZABILIDAD.html con doble clic y copiar a Word la primera tabla, destinada al apartado 2.5. Incluye RF01–RF10, HU, criterios, casos y los identificadores EV-01–EV-23. Los archivos EV contienen datos derivados del JSON original; el reporte-html y resultados.json son las fuentes originales.
+
+Texto sugerido:
+El 1 de diciembre de 2026 se ejecutaron 23 pruebas automatizadas correspondientes a los quince casos funcionales CP01–CP15 y sus comprobaciones complementarias. Todas aprobaron. La matriz relaciona diez requisitos y 31 criterios con resultados y evidencias identificables. El alcance combina recorridos de interfaz y verificaciones HTTP de la API real sobre un ambiente local con datos ficticios. El resultado se limita a los escenarios, variantes y ambiente ejecutados.
+
+En 2.6 ya no afirmar que CP12–CP15 están pendientes. Registrar ejecución y aprobación en el alcance documentado. No extender este resultado a todas las funcionalidades del sistema ni a pruebas de carga o concurrencia simultánea.
+
+PUNTO 3
+Actualizar la descripción que decía que CP12–CP15 solo estaban diseñados: ahora tienen automatización y evidencia actual. Las pruebas de aceptación PA01–PA05 y las sesiones exploratorias PE01–PE03 conservan su estado pendiente. Esta ejecución no las sustituye.
+
+PUNTO 4
+Conservar 4.2 como antecedente histórico. Sustituir en 4.3 la tabla de pendientes funcionales por la tabla de quince casos de MATRIZ_TRAZABILIDAD.html. No seguir presentando CP01–CP15 como no ejecutados en la evaluación actual.
+
+Texto sugerido para 4.3:
+La ejecución de Playwright del 1 de diciembre de 2026 registró 23 pruebas aprobadas, sin fallos, omisiones ni reintentos. Estas pruebas cubren quince casos funcionales únicos mediante once recorridos de interfaz y doce comprobaciones complementarias de interfaz y API. Los casos ampliados disponen de evidencia de estados, persistencia, validaciones, límites, conflictos y restricciones de pertenencia. La ejecución utilizó Chromium y una base local exclusiva de pruebas; no acredita compatibilidad actual en Firefox o WebKit.
+
+Resumen:
+Herramienta: Playwright / Chromium local.
+Pruebas automatizadas: 23.
+Aprobadas: 23.
+Fallidas: 0.
+Casos funcionales únicos: 15.
+Requisitos seleccionados vinculados: 10.
+Criterios vinculados: 31.
+Tasa de aprobación de esta ejecución: 100 %.
+Tasa de fallo de esta ejecución: 0 %.
+
+Conservar 4.4 y 4.5 como pendientes de aceptación y exploración. Conservar en 4.6 las suites independientes frontend (93) y backend (262). No sumar los resultados históricos ni confundir las 23 pruebas de soporte con 23 casos funcionales diferentes. En 4.8 quitar el pendiente general de los quince casos funcionales y conservar las limitaciones de aceptación, exploración, otros navegadores, seguridad especializada, carga y concurrencia.
+
+CAPTURA SUGERIDA
+Abrir ejecucion-final.log en VS Code y capturar el cierre que indica 23 passed (30.1s), o abrir el reporte original con Playwright show-report. No rotular como una captura de ejecución nueva el resumen HTML derivado.
+
+Pie sugerido:
+Resultados de la ejecución funcional automatizada de WITHOUT.
+Nota. Ejecución de Playwright en Chromium del 1 de diciembre de 2026: 23 pruebas aprobadas correspondientes a quince casos funcionales y sus comprobaciones complementarias. Elaboración propia a partir del reporte original.
+
+TRANSPARENCIA DE INTENTOS
+El primer intento ampliado tuvo 22 aprobadas y un fallo de expectativa del script de búsqueda: admin también coincide con superadmin. Se corrigió únicamente esa expectativa y se repitió la suite. Se conserva el intento anterior en intento-ampliado-1. No se registró como defecto del producto.
+
+CAMBIOS
+Solo se añadieron configuración local de Playwright, proxy local, pruebas complementarias y evidencias. No se modificaron frontend/backend de producción ni se instalaron dependencias. Los servidores exclusivos 4202/8082 se detuvieron al finalizar. Los datos ficticios se generaron exclusivamente en withoutdb_test; no reutilizarla simultáneamente para JUnit mientras un servidor E2E esté activo.

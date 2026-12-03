@@ -1,0 +1,988 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/core/i18n/qu-contenido.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">app/core/i18n</a> qu-contenido.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a>
+<a name='L239'></a><a href='#L239'>239</a>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a>
+<a name='L249'></a><a href='#L249'>249</a>
+<a name='L250'></a><a href='#L250'>250</a>
+<a name='L251'></a><a href='#L251'>251</a>
+<a name='L252'></a><a href='#L252'>252</a>
+<a name='L253'></a><a href='#L253'>253</a>
+<a name='L254'></a><a href='#L254'>254</a>
+<a name='L255'></a><a href='#L255'>255</a>
+<a name='L256'></a><a href='#L256'>256</a>
+<a name='L257'></a><a href='#L257'>257</a>
+<a name='L258'></a><a href='#L258'>258</a>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * Contenido del sitio público en runasimi (quechua sureño, Cusco-Collao).
+ * La clave es el texto exacto en español que aparece en la plantilla o en los datos del componente.
+ * Si un texto cambia en español y no se actualiza aquí, se mostrará en español (no se rompe).
+ * Borrador asistido por IA: debe revisarlo un hablante nativo.
+ */
+export const QU_CONTENIDO: Record&lt;string, string&gt; = <span class="cstat-no" title="statement not covered" >{</span>
+  // ===== Comunes =====
+  'Inicio': 'Qallariy',
+  'Nosotros': 'Ñuqaykumanta',
+  'Productos': 'Rurusqakuna',
+  'Contacto': 'Rimanakuy',
+  'Iniciar sesión': 'Yaykuy',
+  'Inicia sesión': 'Yaykuy',
+  'Acceso seguro': 'Mana manchakuspa yaykuy',
+  'Plataforma de gestión': 'Kamachina llika',
+  'Correo electrónico': 'Correo electrónico',
+  'Teléfono': 'Telefono',
+  'Contraseña': 'Pakasqa simi',
+  'Contáctenos': 'Rimanakuwayku',
+  'Volver al inicio': 'Qallariyman kutiy',
+  'Ruta de navegación': 'Puriy ñan',
+&nbsp;
+  // ===== Registro =====
+  'Registro de clientes': 'Clientekunap qillqakuynin',
+  'Forma parte': 'Kaypi kay',
+  'de without.': 'without-pi.',
+  'Registra tu empresa y accede a una plataforma diseñada para facilitar la gestión de tus solicitudes.': "Empresaykita qillqachiy, mañakuyniykikunata facilta kamachinaykipaq llikaman yaykuy.",
+  'Gestión de solicitudes': 'Mañakuykunata kamachiy',
+  'Centraliza tus pedidos y solicitudes en un solo lugar.': 'Mañakuyniykikunata huk kitillapi huñuy.',
+  'Seguimiento de atención': 'Atiendeypa qatiynin',
+  'Consulta el estado y la información de tus solicitudes.': 'Mañakuyniykikunap imayna kasqanta, willakuynintapas qhaway.',
+  'Accede a tu cuenta mediante credenciales personales.': 'Kikiykip willakuyniykiwan cuentaykiman yaykuy.',
+  'Comienza con tu registro': 'Qillqakuyniykita qallariy',
+  'Completa los datos de tu empresa para crear tu cuenta y comenzar a utilizar el portal.': "Empresaykip willakuyninta hunt'ay, cuentaykita ruranaykipaq, portalta llamk'achinaykipaqpas.",
+  '¡Cuenta creada!': '¡Cuentayki ruwasqañam!',
+  'Tu cuenta de cliente se creó correctamente. Ya puedes iniciar sesión para acceder al portal.': 'Cliente cuentayki allinta ruwakurqan. Kunanqa portalman yaykuyta atinkiñam.',
+  'Crear cuenta': 'Cuentata ruway',
+  'Completa los datos de tu empresa para registrarte como cliente.': "Clientehina qillqakunaykipaq empresaykip willakuyninta hunt'ay.",
+  'Los campos marcados con * son obligatorios. El registro público es exclusivo para clientes.': "* nisqawan qillqasqakunaqa hunt'anapunim. Kay qillqakuyqa clientekunallapaqmi.",
+  'Entre 8 y 100 caracteres.': '8 kaqmanta 100 kaqkama qillqakuna.',
+  'Confirmar contraseña': 'Pakasqa simita takyachiy',
+  'Confirma tu contraseña.': 'Pakasqa simiykita takyachiy.',
+  'Las contraseñas no coinciden.': 'Pakasqa simikuna mana kaqllachu.',
+  'Creando cuenta...': 'Cuentata ruwachkan...',
+  'Crear cuenta de cliente': 'Cliente cuentata ruway',
+  '¿Ya tienes una cuenta?': '¿Cuentayki kanñachu?',
+  'RUC': 'RUC',
+  'Razón social': 'Empresap sutin',
+  'Dirección': 'Maypi tiyan',
+  '11 dígitos': '11 yupaykuna',
+  'Nombre de la empresa': 'Empresap sutin',
+  'Dirección de la empresa': 'Empresap maypi tiyasqan',
+  'Este campo es obligatorio.': "Kayqa hunt'anapunim.",
+  'El RUC debe contener exactamente 11 dígitos.': 'RUC-qa 11 yupayniyuqpunim kanan.',
+  'Ingresa un fijo de 8 dígitos con código de área, o un celular de 9 dígitos que comience con 9. Sin +51 ni cero inicial.': '8 yupayniyuq telefonota qillqay, utaq 9 yupayniyuq celularta 9-wan qallariq. Mana +51-niyuq, mana 0-wan qallariq.',
+  'Ingresa un correo electrónico válido.': 'Allin correota qillqay.',
+  'La contraseña debe tener entre 8 y 100 caracteres y no contener solo espacios.': 'Pakasqa simiqa 8 kaqmanta 100 kaqkama qillqayuq kanan, mana ch’usaq kitillachu.',
+  'Ingresa la razón social.': 'Empresap sutinta qillqay.',
+  'El texto supera la longitud permitida.': 'Qillqaqa nisqamanta aswan hatunmi.',
+  'Revisa los campos indicados antes de crear tu cuenta.': 'Cuentaykita manaraq ruwachkaspa, rikuchisqa qillqakunata qhawariy.',
+  'Revisa los datos de tu registro.': 'Qillqakuyniykip willakuyninta qhawariy.',
+  'No se pudo conectar con el servidor. Intenta nuevamente.': 'Mana servidorwan tinkuyta atikurqanchu. Yapamanta ruway.',
+  'No se pudo confirmar el registro. Si ya creaste la cuenta, intenta iniciar sesión antes de repetirlo.': 'Mana qillqakuy takyachikurqanchu. Cuentata ruwarqankiña chayqa, manaraq yapachkaspa yaykuyta ruway.',
+&nbsp;
+  // ===== Inicio =====
+  'Tecnología e innovación industrial': 'Industria tecnologia, musuq rurakuypas',
+  'Los gases de without y sus aplicaciones están en todas partes': "without-pa gaskunan, llamk'achiyninkunapas llapan maypipas kachkan",
+  'Descubre soluciones industriales, tecnologías y servicios que acompañan a diferentes sectores productivos.': "Industriapaq allichaykunata, tecnologiakunata, yanapaykunatapas tariy, imaymana llamk'aykunata yanapaqkunata.",
+  'Conoce nuestras soluciones': 'Allichayniykuta riqsiy',
+  'Explorar industrias': 'Industriakunata qhaway',
+  'Conoce without': 'without-ta riqsiy',
+  'Soluciones que forman parte de nuestra vida cotidiana': "Sapa p'unchaw kawsayninchikpi kaq allichaykuna",
+  'Los gases without se utilizan en casi todas las industrias y países del mundo. Desde oxígeno para aplicaciones hospitalarias hasta gases especiales para procesos de fabricación y tecnologías relacionadas con energías más limpias.': "without gaskunaqa yaqa llapan industriakunapi, pachap suyunkunapipas llamk'achikun. Hampina wasikunapaq oxigenomanta, rurana gaskunakama, ch'uya energia tecnologiakunakama.",
+  'Sectores industriales': 'Industria rakikuna',
+  'Industrias que impulsamos': 'Kallpachasqayku industriakuna',
+  'Descubre cómo los gases y tecnologías de without contribuyen a una gran variedad de procesos y sectores.': "without-pa gaskunan, tecnologiankunapas imaymana llamk'aykunata imaynatas yanapan, chayta riqsiy.",
+  'Ver nuestras soluciones': 'Allichayniykuta qhaway',
+  'Soluciones industriales': 'Industria allichaykuna',
+  'Innovación': 'Musuq rurakuy',
+  'Soluciones para la industria': 'Industriapaq allichaykuna',
+  'Nuestros servicios': 'Yanapayniykuna',
+  'Mucho más que gases industriales': 'Industria gaskunamanta aswan askha',
+  'without ofrece gases industriales, especiales y medicinales, junto con tecnologías, equipos y modalidades de abastecimiento que responden a diferentes necesidades operativas.': "without-qa industria, sapaq, hampina gaskunatam qun; tecnologiakunatawan, equipokunatawan, imaymana necesidadkunapaq chayachiy kaqkunatawan.",
+  'Gases industriales y especiales': 'Industria gaskuna, sapaq gaskunapas',
+  'Alternativas para distintos procesos y aplicaciones técnicas.': "Imaymana llamk'aykunapaq, tecnico ruraykunapaqpas akllanakuna.",
+  'Equipos y tecnologías': 'Equipokuna, tecnologiakunapas',
+  'Soluciones que acompañan la utilización y gestión de gases.': "Gaskunata llamk'achinapaq, kamachinapaqpas allichaykuna.",
+  'Modalidades de suministro': 'Chayachiy kaqkuna',
+  'Opciones de abastecimiento según el volumen y las necesidades de operación.': "Hayk'a kasqanman, necesidadman hina chayachiy akllanakuna.",
+  'Descubrir soluciones': 'Allichaykunata tariy',
+  'Transformación digital': 'Digital tikray',
+  'Conoce My without': 'My without-ta riqsiy',
+  'La transformación digital también forma parte de la experiencia de nuestros clientes. My without es una iniciativa de without orientada a ofrecer un canal digital para sus clientes.': 'Digital tikrayqa clientekunaykup kawsayninpipas kachkanmi. My without-qa without-pa yuyaychakuyninmi, clientekunanpaq digital ñanta quykunapaq.',
+  'Experiencia digital': 'Digital kawsay',
+  'Una propuesta para acercar servicios e información mediante herramientas digitales.': "Digital llamk'anakunawan yanapaykunata, willakuykunatapas qayllachinapaq.",
+  'Conocer más': 'Aswanta riqsiy',
+  'Vista aérea de una planta industrial': 'Huk industria wasip hanaqmanta rikchaynin',
+  'Instalaciones y maquinaria de producción industrial': 'Industria rurana wasikuna, maquinakunapas',
+  'Persona utilizando una computadora portátil': "Huk runa computadorata llamk'achichkan",
+  'Manufactura e industria': 'Rurana, industriapas',
+  'Soluciones de gases para procesos de fabricación, tratamiento de materiales y producción industrial.': 'Rurana, materialkunata allichana, industria rurakuypaqpas gas allichaykuna.',
+  'Salud y medicina': 'Qhali kay, hampipas',
+  'Gases medicinales y tecnologías que contribuyen a la atención de pacientes y centros de salud.': 'Unquqkunata, hampina wasikunatapas yanapaq hampi gaskuna, tecnologiakunapas.',
+  'Alimentos y bebidas': 'Mikhunakuna, ukyanakunapas',
+  'Aplicaciones para el procesamiento, conservación y producción de alimentos y bebidas.': "Mikhunakunata, ukyanakunatapas ruranapaq, waqaychanapaqpas llamk'achiykuna.",
+  'Minería y metalurgia': "Minería, q'uyapas",
+  'Tecnologías y soluciones para operaciones mineras y procesos metalúrgicos.': "Mina llamk'aykunapaq, q'uya ruraykunapaqpas tecnologiakuna, allichaykunapas.",
+  'Experiencia industrial': 'Industria yachay',
+  'Conocimiento técnico y soluciones adaptadas a las necesidades de distintas industrias.': 'Tecnico yachay, imaymana industriakunap necesidadninman hina allichaykunapas.',
+  'Tecnología e innovación': 'Tecnologia, musuq rurakuypas',
+  'Procesos y tecnologías orientados a mejorar la eficiencia y productividad.': "Llamk'ayta, rurakuytapas allinchanapaq ruraykuna, tecnologiakunapas.",
+  'Soluciones integrales': "Hunt'asqa allichaykuna",
+  'Productos, equipos y modalidades de suministro para diferentes operaciones.': "Imaymana llamk'aykunapaq rurusqakuna, equipokuna, chayachiy kaqkunapas.",
+&nbsp;
+  // ===== Nosotros =====
+  'Conoce nuestra empresa': 'Empresaykuta riqsiy',
+  'Sobre nosotros': 'Ñuqaykumanta',
+  'Trabajamos cada día para hacer que nuestro mundo sea más productivo.': "Sapa p'unchawmi llamk'ayku pachanchik aswan rurakuq kananpaq.",
+  'Nuestra identidad': 'Kikinchakuyniyku',
+  '¿Quiénes somos?': '¿Pikunataq kayku?',
+  'without es una empresa líder mundial en gases industriales e ingeniería. Nuestra misión es hacer que nuestro mundo sea más productivo mediante soluciones, tecnologías y servicios de alta calidad.': "without-qa industria gaskunapi, ingenieríapipas pachantinpi umalliq empresam. Ruranaykuqa allin allichaykunawan, tecnologiakunawan, yanapaykunawan pachanchikta aswan rurakuq kananpaqmi.",
+  'Acompañamos a nuestros clientes en distintos sectores industriales, contribuyendo a mejorar sus procesos y apoyando iniciativas relacionadas con la sostenibilidad, la descarbonización y la protección del planeta.': "Imaymana industriakunapi clientekunaykuta yanapayku, llamk'ayninkuta allinchaspa, Pachamamata amachanapaq yuyaychakuykunatapas kallpachaspa.",
+  'Conocer without Corporativo': 'without Corporativota riqsiy',
+  'Presencia global': 'Pachantinpi kay',
+  'Operaciones en más de 80 países': "80 suyukunamanta aswan askhapi llamk'ay",
+  'Nuestra misión': 'Ruranayku',
+  'Hacer que nuestro mundo sea más productivo': 'Pachanchikta aswan rurakuq kananpaq',
+  'Nuestra gente trabaja para ofrecer soluciones que ayuden a nuestros clientes a alcanzar sus objetivos y contribuyan a un futuro más sostenible.': "Runaykunaqa llamk'anku clientekunaykuta munasqankuman chayanankupaq allichaykunata qunankupaq, aswan allin hamuq pachapaqpas.",
+  'Nuestra cultura': 'Kawsayniyku',
+  'Valores que nos representan': 'Rikuchiwaqniyku chaninchaykuna',
+  'Nuestros valores orientan las decisiones, las relaciones y las actividades que desarrollamos cada día.': "Chaninchayniykunam pusawayku sapa p'unchaw akllakuyniykupi, tinkuyniykupi, llamk'ayniykupipas.",
+  'Seguridad': 'Mana manchakuy',
+  'La seguridad es un valor fundamental. Trabajamos para proteger a las personas, las comunidades y el medioambiente.': "Mana manchakuyqa hatun chaninchaymi. Runakunata, ayllukunata, Pachamamatapas amachanapaq llamk'ayku.",
+  'Integridad': 'Chanin kay',
+  'Promovemos comportamientos éticos, respetuosos y transparentes en nuestras relaciones profesionales.': "Llamk'aypi tinkuyniykupi chanin, respetoyuq, ch'uya kawsaytam kallpachayku.",
+  'Inclusión': 'Llapanta chaskiy',
+  'Valoramos la diversidad de experiencias, capacidades e ideas que fortalecen nuestra organización.': 'Empresaykuta kallpachaq imaymana yachaykunata, atiykunata, yuyaykunatapas chaninchayku.',
+  'Comunidad': 'Ayllu',
+  'Buscamos contribuir positivamente a las comunidades donde vivimos y desarrollamos nuestras actividades.': "Kawsasqayku, llamk'asqayku ayllukunata allinpaq yanapayta maskayku.",
+  'Innovación y sostenibilidad': 'Musuq rurakuy, wiñaypaq kawsaypas',
+  'Contribuyendo a una energía más limpia': "Aswan ch'uya energiata yanapaspa",
+  'without participa en el desarrollo de soluciones relacionadas con el hidrógeno y sus derivados, así como en tecnologías de captura, utilización y almacenamiento de carbono.': "without-qa hidrógenowan allichaykunata ruraypi yanapakun, carbonota hap'inapaq, llamk'achinapaq, waqaychanapaq tecnologiakunapipas.",
+  'Mediante sus capacidades de ingeniería, infraestructura y proyectos de innovación, busca contribuir a la reducción de emisiones y a la transición hacia procesos industriales más sostenibles.': "Ingeniería atiyninwan, wasinkunawan, musuq proyectonkunawan, q'usni lluqsiyta pisichayta, aswan allin industria ruraykunaman tikraytapas maskan.",
+  'Más información sobre energía limpia': "Ch'uya energiamanta aswan willakuy",
+  'Responsabilidad corporativa': 'Empresap ruranan',
+  'Nuestros compromisos': 'Prometesqayku',
+  'Trabajamos para integrar la sostenibilidad, la seguridad y la responsabilidad social en nuestras operaciones.': "Llamk'ayniykupi wiñaypaq kawsayta, mana manchakuyta, runakunapaq rurananchiktapas huñunapaq llamk'ayku.",
+  'Cultura de prevención': 'Ñawpaqmanta amachakuy',
+  'Cero Hoy: nuestro compromiso con la seguridad': 'Cero Hoy: mana manchakuypaq prometesqayku',
+  'Cero Hoy representa el esfuerzo permanente de without por conseguir cero incidentes y cero lesiones.': "Cero Hoy-qa without-pa sapa kuti kallpachakuyninmi, ama ima pasananpaq, ama pipas k'irikunanpaq.",
+  'Nuestra política de Salud, Seguridad y Medioambiente establece principios orientados a proteger a las personas, el entorno y las comunidades donde operamos.': "Qhali kay, Mana manchakuy, Pachamama kamachiyniykuqa runakunata, muyuriqta, llamk'asqayku ayllukunatapas amachanapaq kamachikuykunatam churan.",
+  'La seguridad es nuestra prioridad': 'Mana manchakuyqa ñawpaqninpim',
+  'Promovemos una cultura de prevención, responsabilidad y mejora continua.': 'Amachakuy, rurananchikta ruray, sapa kuti allinchakuy kawsaytam kallpachayku.',
+  'Nuestro objetivo': 'Munasqayku',
+  'Cero incidentes.': 'Ama ima pasachunchu.',
+  'Cero lesiones.': "Ama pipas k'irikuchunchu.",
+  'Trabajamos cada día para fortalecer la seguridad y el bienestar de nuestros equipos y comunidades.': "Sapa p'unchawmi llamk'ayku llamk'aqmasiykunap, ayllukunap mana manchakuyninta, allin kawsayninta kallpachanapaq.",
+  'Nuestro futuro': 'Hamuq pachayku',
+  'Comprometidos con la sustentabilidad': 'Wiñaypaq kawsaywan prometesqa',
+  'without trabaja para reducir su huella ambiental y ayudar a sus clientes a mejorar su eficiencia mediante soluciones tecnológicas y operativas.': "without-qa Pachamamapi saqisqan yupinta pisichanapaq llamk'an, clientenkunatapas tecnologia allichaykunawan aswan allin llamk'anankupaq yanapan.",
+  'Cambio climático': "Pacha tikray",
+  'Seguridad, salud y medioambiente': 'Mana manchakuy, qhali kay, Pachamamapas',
+  'Personas y comunidad': 'Runakuna, ayllupas',
+  'Integridad y cumplimiento': "Chanin kay, hunt'aypas",
+  'Conocer nuestro compromiso': 'Prometesqaykuta riqsiy',
+  'Sobre without': 'without-manta',
+  'Aplicaciones industriales de without': "without-pa industria llamk'achiykunan",
+  'Tecnologías y aplicaciones de gases industriales': "Industria gaskunap tecnologiankuna, llamk'achiyninkunapas",
+  'Energía más limpia': "Aswan ch'uya energia",
+  'Impulsamos tecnologías relacionadas con el hidrógeno, la captura de carbono y la descarbonización de procesos industriales.': "Hidrógenowan, carbonota hap'iywan, industria ruraykunamanta carbonota qichuywanpas tecnologiakunata kallpachayku.",
+  'Personas y comunidades': 'Runakuna, ayllukunapas',
+  'Fomentamos la participación comunitaria, el voluntariado y las iniciativas que contribuyen al bienestar colectivo.': "Ayllupi yanapakuyta, munakuywan llamk'ayta, llapanpaq allin kawsayta yanapaq yuyaychakuykunatapas kallpachayku.",
+  'Seguridad y medioambiente': 'Mana manchakuy, Pachamamapas',
+  'Priorizamos la prevención de incidentes, la protección ambiental y las condiciones de trabajo seguras.': "Ñawpaqman churayku ima pasaykunata amachayta, Pachamamata amachayta, mana manchakuspa llamk'aytapas.",
+&nbsp;
+  // ===== Contacto =====
+  'Estamos a su disposición para atender sus consultas, brindarle información sobre nuestros productos y ayudarle a encontrar las soluciones que necesita.': 'Tapukuyniykikunata uyarinaykupaq, rurusqaykumanta willanaykupaq, necesitasqayki allichaykunata tarinaykipaq yanapanaykupaqpas kachkaykum.',
+  'Canales de atención': 'Atiendey ñankuna',
+  '¿Cómo podemos ayudarle?': '¿Imaynatataq yanapasunkiman?',
+  'Esta es una página de demostración. Los datos de contacto y la dirección son ficticios y se muestran únicamente como ejemplo de diseño.': "Kayqa rikuchinapaq paginallam. Rimanakuy willakuykuna, maypi tiyasqanpas mana cheqaqchu, diseño rikuchinallapaqmi.",
+  'Escríbanos para consultas generales. Correo ilustrativo, no corresponde a una empresa real.': 'Tapukuyniykipaq qillqamuwayku. Rikuchinalla correom, mana cheqaq empresapachu.',
+  'Enviar correo': 'Correota apachiy',
+  'Número ficticio mostrado como referencia visual. No está habilitado para atención.': 'Mana cheqaq yupaymi, rikuchinallapaq. Mana atiendeypaqchu.',
+  'Solo demostración': 'Rikuchinallapaq',
+  'Cotizaciones': 'Chanin mañakuykuna',
+  'Buzón de demostración para solicitudes comerciales. No envíe información real.': 'Rantinakuy mañakuykunapaq rikuchina buzónmi. Ama cheqaq willakuyta apachiychu.',
+  'Preparar correo': 'Correota wakichiy',
+  'Nuestra ubicación': 'Maypi kasqayku',
+  'Oficina principal': 'Hatun oficina',
+  'La siguiente ubicación es inventada y se incluye únicamente para mostrar cómo se vería una oficina en esta página.': 'Kay maypi kasqanqa yuyaymanasqam, kay paginapi huk oficina imaynas rikukunman chayta rikuchinallapaq.',
+  'Lima, Perú · Dirección de ejemplo': 'Lima, Perú · Rikuchina direccion',
+  'Horario de atención': 'Atiendey pacha',
+  'Lunes a viernes (ejemplo)': 'Killachawmanta viernes p’unchawkama (rikuchina)',
+  'Servicio de urgencias': 'Usqhay yanapay',
+  'No existe un servicio de urgencias asociado a esta página de demostración.': 'Kay rikuchina paginapaqqa mana usqhay yanapay kanchu.',
+  'Ubicación ficticia: no disponible en Google Maps.': 'Mana cheqaq maypi kasqanmi: Google Maps-pi mana kanchu.',
+  'Ubicación de demostración': 'Rikuchina maypi kasqan',
+  'Av. Horizonte Azul 1234, oficina 302, Lima, Perú. Dirección inventada; no representa un lugar verificable.': 'Av. Horizonte Azul 1234, oficina 302, Lima, Perú. Yuyaymanasqa direccionmi; mana cheqaq kitichu.',
+  'Lima, Perú — Ubicación ficticia': 'Lima, Perú — Mana cheqaq maypi kasqan',
+  'Solicitudes comerciales': 'Rantinakuy mañakuykuna',
+  'Solicite una cotización para su empresa': 'Empresaykipaq chanin mañakuyta ruway',
+  '¿Está buscando gases industriales, especiales, medicinales o alternativas de abastecimiento?': '¿Industria, sapaq, hampi gaskunata, utaq chayachiy akllanakunata maskachkankichu?',
+  'Puede utilizar el formulario oficial de cotizaciones de Without Demo para enviar su solicitud y proporcionar información sobre los productos o soluciones que necesita.': "Without Demo-p chanin mañakuy formularionta llamk'achiyta atinki, mañakuyniykita apachinaykipaq, necesitasqayki rurusqakunamanta willanaykipaqpas.",
+  'Correo de ejemplo': 'Rikuchina correo',
+  'Ver productos': 'Rurusqakunata qhaway',
+  'Información para su solicitud': 'Mañakuyniykipaq willakuy',
+  'Para facilitar la atención de su cotización, tenga a mano los datos básicos de su requerimiento.': 'Chanin mañakuyniykita facilta atiendenapaq, mañakusqaykip hatun willakuyninta makiykipi hap’iy.',
+  'Producto o gas que necesita.': 'Necesitasqayki rurusqa utaq gas.',
+  'Cantidad o volumen aproximado.': "Yaqa hayk'a kasqan.",
+  'Ubicación donde requiere el suministro.': 'Maypi chayachiyta munasqayki.',
+  'Datos de contacto de su empresa.': 'Empresaykip rimanakuy willakuynin.',
+  'Información de demostración': 'Rikuchina willakuy',
+  'Los datos mostrados corresponden a los canales de contacto publicados por Without Demo. Para información adicional, también puede consultar su sitio web oficial.': 'Rikuchisqa willakuykunaqa Without Demo-p rimanakuy ñankunanmi. Aswan willakuypaq, web paginantapas qhawayta atinki.',
+  'Mapa ilustrativo: dirección ficticia sin ubicación real': 'Rikuchina mapa: mana cheqaq direccion',
+&nbsp;
+  // ===== Productos =====
+  'Gases, modos de abastecimiento y productos': 'Gaskuna, chayachiy kaqkuna, rurusqakunapas',
+  'Nuestros productos': 'Rurusqaykuna',
+  'Gases industriales, medicinales y especiales, equipos y soluciones de suministro para diferentes necesidades.': 'Industria, hampi, sapaq gaskuna, equipokuna, imaymana necesidadkunapaq chayachiy allichaykunapas.',
+  '¿Qué ofrecemos?': '¿Imatataq quyku?',
+  'Soluciones que hacen su trabajo más fácil, eficiente y seguro': "Llamk'ayniykita aswan facil, allin, mana manchakuypaqpas ruraq allichaykuna",
+  'Los gases industriales desempeñan un papel esencial en numerosas actividades cotidianas. Aunque muchas veces no son visibles, forman parte de procesos que permiten fabricar productos, conservar alimentos y desarrollar tecnologías.': "Industria gaskunaqa sapa p'unchaw askha llamk'aykunapi hatun ruraqmi. Mana rikukuspapas, rurusqakunata ruranapaq, mikhunakunata waqaychanapaq, tecnologiakunata wiñachinapaqpas yanapan.",
+  'En without ofrecemos gases puros, mezclas especializadas, equipos y distintas modalidades de suministro para responder a las necesidades de nuestros clientes.': "without-pi ch'uya gaskunata, chaqrusqa gaskunata, equipokunata, imaymana chayachiy kaqkunatapas quyku clientekunaykup necesidadninpaq.",
+  'Nuestro objetivo es contribuir a mejorar la productividad, optimizar procesos y ofrecer soluciones adaptadas a cada aplicación.': "Munasqaykuqa rurakuyta allinchay, llamk'aykunata allichay, sapa llamk'achiypaq allichaykunata quypas.",
+  'Nuestro portafolio': 'Rurusqayku huñu',
+  'Gases para cada aplicación': "Sapa llamk'achiypaq gaskuna",
+  'Explore nuestras principales categorías de gases y descubra cómo pueden contribuir a diferentes procesos industriales, técnicos y sanitarios.': "Hatun gas rakiykunata qhaway, imaynatas industria, tecnico, qhali kay llamk'aykunata yanapanman chayta tariy.",
+  'Ejemplos y aplicaciones': "Rikuchiykuna, llamk'achiykunapas",
+  'Una amplia variedad de gases y mezclas': 'Askha imaymana gaskuna, chaqrusqakunapas',
+  'Desde gases de uso industrial hasta mezclas de alta pureza, without ofrece soluciones para procesos de fabricación, investigación, análisis, atención médica y otras aplicaciones.': "Industria gaskunamanta ch'uya chaqrusqakunakama, without-qa rurakuypaq, maskapakuypaq, qhawariypaq, hampiypaq, huk llamk'achiykunapaqpas allichaykunata qun.",
+  'La selección del gas adecuado, su pureza y su modalidad de suministro son factores importantes para el desempeño de cada proceso.': "Allin gasta akllayqa, ch'uya kayninpas, chayachiy kaqninpas sapa llamk'ay allin kananpaq ancha chaninmi.",
+  'Oxígeno': 'Oxígeno',
+  'Nitrógeno': 'Nitrógeno',
+  'Argón': 'Argón',
+  'Hidrógeno': 'Hidrógeno',
+  'Soluciones de abastecimiento': 'Chayachiy allichaykuna',
+  'Modos de suministro': 'Chayachiy kaqkuna',
+  'Ofrecemos distintas alternativas para responder a necesidades de volumen, pureza, disponibilidad y continuidad operativa.': "Hayk'a kasqan, ch'uya kasqan, kapusqan, mana sayaspa llamk'ay necesidadkunapaq imaymana akllanakunata quyku.",
+  'Flexibilidad y continuidad': "Tikrakuq kay, mana sayaq llamk'aypas",
+  'El suministro adecuado para cada operación': "Sapa llamk'aypaq allin chayachiy",
+  'Cada instalación tiene necesidades particulares. Algunas operaciones requieren cilindros portátiles, mientras que otras necesitan abastecimiento líquido o soluciones de producción continua.': "Sapa wasipas kikin necesidadniyuqmi. Wakin llamk'aykuna apanalla cilindrokunata munanku, wakintaq yaku hina chayachiyta utaq mana sayaq rurakuy allichaykunata.",
+  'La elección de la modalidad depende de factores como el consumo, las condiciones del proceso, la infraestructura disponible y los requisitos de seguridad.': "Akllayqa hayk'atas tukunku, llamk'ay imayna kasqan, kapuq wasikuna, mana manchakuy mañakuykunapas, chaykunamanta kanmi.",
+  'Soluciones adaptadas': 'Tupachisqa allichaykuna',
+  'Diferentes modalidades de suministro para responder a los requerimientos de cada cliente.': 'Sapa clientep mañakusqanpaq imaymana chayachiy kaqkuna.',
+  'Tecnología y aplicaciones': "Tecnologia, llamk'achiykunapas",
+  'Equipos y soluciones para sus procesos': "Llamk'ayniykipaq equipokuna, allichaykunapas",
+  'Además de los gases, without ofrece soluciones de equipos y aplicaciones orientadas a mejorar el uso de los gases industriales, de proceso y especiales.': "Gaskunamanta hawapas, without-qa industria, sapaq gaskunata aswan allinta llamk'achinapaq equipo allichaykunata qun.",
+  'Los equipos adecuados permiten gestionar el suministro, controlar parámetros y contribuir al funcionamiento eficiente de distintas instalaciones.': "Allin equipokunaqa chayachiyta kamachinapaq, tupuykunata qhawanapaq, imaymana wasikuna allinta llamk'anankupaqpas yanapan.",
+  'Equipos de manejo y distribución de gases.': "Gaskunata llamk'achina, rakina equipokuna.",
+  'Soluciones para aplicaciones industriales especializadas.': "Sapaq industria llamk'achiykunapaq allichaykuna.",
+  'Tecnologías orientadas a mejorar la eficiencia operativa.': "Llamk'ayta allinchanapaq tecnologiakuna.",
+  'Valor para nuestros clientes': 'Clientekunaykupaq chanin',
+  '¿Por qué elegir nuestras soluciones?': '¿Imaraykutaq allichayniykuta akllanki?',
+  'Combinamos gases, tecnología y conocimiento especializado para contribuir al desarrollo de diferentes operaciones.': "Imaymana llamk'aykuna wiñanankupaq gaskunata, tecnologiata, sapaq yachaytapas huñuyku.",
+  'Estamos para ayudarle': 'Yanapanaykupaq kachkayku',
+  '¿Necesita una solución para su empresa?': '¿Empresaykipaq allichayta necesitankichu?',
+  'Comuníquese con nosotros para conocer más sobre nuestros gases, equipos y alternativas de abastecimiento.': 'Gasniykumanta, equipoykumanta, chayachiy akllanaykumantapas aswan riqsinaykipaq rimanakuwayku.',
+  'Gases, equipos y soluciones industriales without': 'without gaskuna, equipokuna, industria allichaykunapas',
+  'Cilindros industriales without': 'without industria cilindrokuna',
+  'Personal y soluciones de suministro': "Llamk'aqkuna, chayachiy allichaykunapas",
+  'Aplicaciones industriales': "Industria llamk'achiykuna",
+  'Gases industriales y especializados': 'Industria gaskuna, sapaq gaskunapas',
+  'Sistemas de abastecimiento industrial': 'Industria chayachiy sistemakuna',
+  'Equipos y tecnología industrial without': 'without equipokuna, industria tecnologiapas',
+  'Gases industriales': 'Industria gaskuna',
+  'Gases utilizados en procesos de fabricación, soldadura, metalurgia, procesamiento de alimentos y múltiples aplicaciones industriales.': "Rurakuypi, k'askachiypi, q'uya ruraypi, mikhuna allichaypi, askha industria llamk'achiykunapipas llamk'achisqa gaskuna.",
+  'Oxígeno, nitrógeno, argón y dióxido de carbono': 'Oxígeno, nitrógeno, argón, dióxido de carbono',
+  'Gases especiales': 'Sapaq gaskuna',
+  'Gases de alta pureza y mezclas especializadas para laboratorios, investigación, análisis y procesos que requieren precisión.': "Laboratoriokunapaq, maskapakuypaq, qhawariypaq, chiqan kayta munaq llamk'aykunapaqpas ancha ch'uya gaskuna, chaqrusqakunapas.",
+  'Gases de calibración, mezclas y gases de alta pureza': "Tupachina gaskuna, chaqrusqakuna, ancha ch'uya gaskunapas",
+  'Gases medicinales': 'Hampi gaskuna',
+  'Soluciones de gases para aplicaciones sanitarias y procesos de atención médica que requieren calidad y seguridad.': "Allin kayta, mana manchakuytapas munaq qhali kay, hampiy llamk'aykunapaq gas allichaykuna.",
+  'Oxígeno medicinal y mezclas de uso médico': 'Hampi oxígeno, hampinapaq chaqrusqakunapas',
+  'Hidrógeno y gases energéticos': 'Hidrógeno, energia gaskunapas',
+  'Soluciones para aplicaciones energéticas, procesos químicos y tecnologías relacionadas con la transición energética.': "Energia llamk'achiykunapaq, químico ruraykunapaq, energia tikray tecnologiakunapaqpas allichaykuna.",
+  'Hidrógeno y soluciones para procesos energéticos': 'Hidrógeno, energia ruraykunapaq allichaykunapas',
+  'Cilindros': 'Cilindrokuna',
+  'Una alternativa flexible y práctica para operaciones con necesidades de suministro de menor volumen.': "Pisi chayachiyta necesitaq llamk'aykunapaq facil akllana.",
+  'Abastecimiento líquido': 'Yaku hina chayachiy',
+  'Suministro de gases en estado líquido para operaciones que requieren mayores volúmenes y continuidad.': "Aswan askhata, mana sayaspa necesitaq llamk'aykunapaq yaku hina gas chayachiy.",
+  'Suministro por tubería': 'Tubería ñanta chayachiy',
+  'Soluciones de distribución de gases mediante infraestructura diseñada para procesos industriales.': 'Industria ruraykunapaq ruwasqa wasikunawan gas rakiy allichaykuna.',
+  'Producción en sitio': 'Kikin kitipi rurakuy',
+  'Sistemas de generación y abastecimiento de gases integrados a las necesidades de determinadas instalaciones.': 'Wakin wasikunap necesidadninman hina gasta ruraq, chayachiq sistemakuna.',
+  'Mayor productividad': 'Aswan rurakuy',
+  'Soluciones orientadas a mejorar el desempeño de los procesos industriales.': "Industria llamk'aykunata allinchanapaq allichaykuna.",
+  'Seguridad operativa': "Llamk'aypi mana manchakuy",
+  'Tecnologías y prácticas que ayudan a mantener condiciones de trabajo seguras.': "Mana manchakuspa llamk'anapaq yanapaq tecnologiakuna, ruraykunapas.",
+  'Suministro adecuado': 'Allin chayachiy',
+  'Distintas modalidades de abastecimiento según los requerimientos de cada operación.': "Sapa llamk'ay mañakusqanman hina imaymana chayachiy kaqkuna.",
+  'Soporte especializado': 'Sapaq yanapay',
+  'Conocimiento técnico para seleccionar gases, equipos y aplicaciones.': "Gaskunata, equipokunata, llamk'achiykunatapas akllanapaq tecnico yachay.",
+&nbsp;
+  // ===== Footer =====
+  'Bienvenidos a nuestro mundo': 'Allinlla hamuychik pachaykuman',
+  'Somos una empresa global, con operaciones en más de 80 países.': "Pachantin empresam kayku, 80 suyukunamanta aswan askhapi llamk'aspa.",
+  'Explore el mundo de without': 'without-pa pachanta qhaway',
+  'Aviso legal': 'Kamachikuy willakuy',
+  'Declaración de privacidad': 'Pakasqa willakuy amachay',
+};
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-01T19:53:42.051Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    

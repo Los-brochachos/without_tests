@@ -1,0 +1,44 @@
+{
+  "id": "EV-10",
+  "cp": "CP10",
+  "titulo": "CP10 - Programador modifica una atención y conserva los cambios al reabrirla",
+  "archivo": "cp10-editar-atencion.spec.ts",
+  "linea": 16,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:38.233Z",
+  "duracionMs": 2271,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP10-datos-originales",
+      "contentType": "image/png",
+      "path": "artefactos/cp10-editar-atencion-CP10--851ac-va-los-cambios-al-reabrirla-chromium-local/attachments/CP10-datos-originales-66913cf180e4251176b4e5e78af726010d80f43f.png"
+    },
+    {
+      "name": "CP10-datos-modificados",
+      "contentType": "image/png",
+      "path": "artefactos/cp10-editar-atencion-CP10--851ac-va-los-cambios-al-reabrirla-chromium-local/attachments/CP10-datos-modificados-59abd493beb1636d142fb4b71079db9dd657aea4.png"
+    },
+    {
+      "name": "CP10-cambios-guardados",
+      "contentType": "image/png",
+      "path": "artefactos/cp10-editar-atencion-CP10--851ac-va-los-cambios-al-reabrirla-chromium-local/attachments/CP10-cambios-guardados-c619ae74802caadd570dbd002599312a723948d3.png"
+    },
+    {
+      "name": "CP10-persistencia-confirmada",
+      "contentType": "image/png",
+      "path": "artefactos/cp10-editar-atencion-CP10--851ac-va-los-cambios-al-reabrirla-chromium-local/attachments/CP10-persistencia-confirmada-3b81c35984c1087067851747fe135e882ba5d0f2.png"
+    },
+    {
+      "name": "atencion-editada",
+      "contentType": "application/json",
+      "contenido": "{\"idAtencion\":52,\"idPedido\":60,\"inicioNuevo\":\"2032-01-07T08:00:00\",\"finNuevo\":\"2032-01-07T09:30:00\",\"idCisterna\":2,\"idConductor\":6}"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp10-editar-atencion-CP10--851ac-va-los-cambios-al-reabrirla-chromium-local/test-finished-1.png"
+    }
+  ]
+}

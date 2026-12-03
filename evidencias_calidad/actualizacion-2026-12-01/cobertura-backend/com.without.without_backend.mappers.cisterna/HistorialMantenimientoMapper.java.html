@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HistorialMantenimientoMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.mappers.cisterna</a> &gt; <span class="el_source">HistorialMantenimientoMapper.java</span></div><h1>HistorialMantenimientoMapper.java</h1><pre class="source lang-java linenums">package com.without.without_backend.mappers.cisterna;
+
+import org.springframework.stereotype.Component;
+
+import com.without.without_backend.dto.cisterna.historialmantenimiento.HistorialMantenimientoRequest;
+import com.without.without_backend.dto.cisterna.historialmantenimiento.HistorialMantenimientoResponse;
+import com.without.without_backend.entities.cisterna.Falla;
+import com.without.without_backend.entities.cisterna.HistorialMantenimiento;
+
+@Component
+<span class="fc" id="L11">public class HistorialMantenimientoMapper {</span>
+
+    public HistorialMantenimiento toEntity(
+            HistorialMantenimientoRequest dto) {
+
+<span class="nc bnc" id="L16" title="All 2 branches missed.">        if (dto == null) {</span>
+<span class="nc" id="L17">            return null;</span>
+        }
+
+<span class="nc" id="L20">        Falla falla = Falla.builder()</span>
+<span class="nc" id="L21">                .idFalla(dto.idFalla())</span>
+<span class="nc" id="L22">                .build();</span>
+
+<span class="nc" id="L24">        return HistorialMantenimiento.builder()</span>
+<span class="nc" id="L25">                .fecha(dto.fecha())</span>
+<span class="nc" id="L26">                .descripcion(dto.descripcion())</span>
+<span class="nc" id="L27">                .resultado(dto.resultado())</span>
+<span class="nc" id="L28">                .observaciones(dto.observaciones())</span>
+<span class="nc" id="L29">                .costo(dto.costo())</span>
+<span class="nc" id="L30">                .falla(falla)</span>
+<span class="nc" id="L31">                .build();</span>
+    }
+
+    public HistorialMantenimientoResponse toDto(
+            HistorialMantenimiento entity) {
+
+<span class="nc bnc" id="L37" title="All 2 branches missed.">        if (entity == null) {</span>
+<span class="nc" id="L38">            return null;</span>
+        }
+
+<span class="nc" id="L41">        Falla falla = entity.getFalla();</span>
+
+<span class="nc" id="L43">        return new HistorialMantenimientoResponse(</span>
+<span class="nc" id="L44">                entity.getIdHistorial(),</span>
+<span class="nc" id="L45">                entity.getFecha(),</span>
+<span class="nc" id="L46">                entity.getDescripcion(),</span>
+<span class="nc" id="L47">                entity.getResultado(),</span>
+<span class="nc" id="L48">                entity.getObservaciones(),</span>
+<span class="nc" id="L49">                entity.getCosto(),</span>
+
+<span class="nc bnc" id="L51" title="All 2 branches missed.">                falla != null</span>
+<span class="nc" id="L52">                        ? falla.getIdFalla()</span>
+<span class="nc" id="L53">                        : null,</span>
+
+<span class="nc bnc" id="L55" title="All 4 branches missed.">                falla != null &amp;&amp; falla.getCisterna() != null</span>
+<span class="nc" id="L56">                        ? falla.getCisterna().getIdCisterna()</span>
+<span class="nc" id="L57">                        : null,</span>
+
+<span class="nc bnc" id="L59" title="All 4 branches missed.">                falla != null &amp;&amp; falla.getTecnico() != null</span>
+<span class="nc" id="L60">                        ? falla.getTecnico().getIdTrabajador()</span>
+<span class="nc" id="L61">                        : null</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

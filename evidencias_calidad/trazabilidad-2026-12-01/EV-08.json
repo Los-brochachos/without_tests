@@ -1,0 +1,44 @@
+{
+  "id": "EV-08",
+  "cp": "CP08",
+  "titulo": "CP08 - Programador asigna fecha, cisterna y conductor a un pedido",
+  "archivo": "cp08-programar-atencion.spec.ts",
+  "linea": 7,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:33.107Z",
+  "duracionMs": 2832,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP08-datos-programacion",
+      "contentType": "image/png",
+      "path": "artefactos/cp08-programar-atencion-CP-fe43a-rna-y-conductor-a-un-pedido-chromium-local/attachments/CP08-datos-programacion-acb7760e0aba609efca56ae1602e168dbf2f400d.png"
+    },
+    {
+      "name": "CP08-programacion-guardada",
+      "contentType": "image/png",
+      "path": "artefactos/cp08-programar-atencion-CP-fe43a-rna-y-conductor-a-un-pedido-chromium-local/attachments/CP08-programacion-guardada-9a9949718db29a1974e71285f813e5b110648103.png"
+    },
+    {
+      "name": "CP08-programacion-persistida",
+      "contentType": "image/png",
+      "path": "artefactos/cp08-programar-atencion-CP-fe43a-rna-y-conductor-a-un-pedido-chromium-local/attachments/CP08-programacion-persistida-aa797533c83cc073d1a6d2dca8658f07737565fd.png"
+    },
+    {
+      "name": "programacion-creada",
+      "contentType": "application/json",
+      "contenido": "{\"idPedido\":58,\"idAtencion\":50,\"idCisterna\":1,\"idConductor\":3}"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp08-programar-atencion-CP-fe43a-rna-y-conductor-a-un-pedido-chromium-local/test-finished-1.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp08-programar-atencion-CP-fe43a-rna-y-conductor-a-un-pedido-chromium-local/test-finished-2.png"
+    }
+  ]
+}

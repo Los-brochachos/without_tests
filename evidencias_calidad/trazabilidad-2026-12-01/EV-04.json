@@ -1,0 +1,24 @@
+{
+  "id": "EV-04",
+  "cp": "CP04",
+  "titulo": "CP04 - Mi perfil desde el header consulta el endpoint me",
+  "archivo": "cp04-mi-perfil.spec.ts",
+  "linea": 4,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:27.153Z",
+  "duracionMs": 1568,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP04-mi-perfil",
+      "contentType": "image/png",
+      "path": "artefactos/cp04-mi-perfil-CP04---Mi-p-b8439-der-consulta-el-endpoint-me-chromium-local/attachments/CP04-mi-perfil-e972e58d3710ea497b96874531963133ec86604a.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp04-mi-perfil-CP04---Mi-p-b8439-der-consulta-el-endpoint-me-chromium-local/test-finished-1.png"
+    }
+  ]
+}

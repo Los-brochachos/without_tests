@@ -1,0 +1,24 @@
+{
+  "id": "EV-02",
+  "cp": "CP02",
+  "titulo": "CP02 - Contraseña incorrecta rechaza el acceso",
+  "archivo": "cp02-login-incorrecto.spec.ts",
+  "linea": 4,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:25.470Z",
+  "duracionMs": 905,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP02-credenciales-rechazadas",
+      "contentType": "image/png",
+      "path": "artefactos/cp02-login-incorrecto-CP02-44da3-ncorrecta-rechaza-el-acceso-chromium-local/attachments/CP02-credenciales-rechazadas-d9c8fa0a6e1e33a40aefbd827d12cf509d6ceea1.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp02-login-incorrecto-CP02-44da3-ncorrecta-rechaza-el-acceso-chromium-local/test-finished-1.png"
+    }
+  ]
+}

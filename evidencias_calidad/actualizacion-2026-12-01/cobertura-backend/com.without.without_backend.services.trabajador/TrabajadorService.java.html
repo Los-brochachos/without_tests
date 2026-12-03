@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TrabajadorService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.trabajador</a> &gt; <span class="el_source">TrabajadorService.java</span></div><h1>TrabajadorService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.trabajador;
+
+import com.without.without_backend.utils.PerfilSuperadmin;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.trabajador.TrabajadorCreateRequest;
+import com.without.without_backend.dto.trabajador.TrabajadorResponse;
+import com.without.without_backend.dto.trabajador.TrabajadorUpdateRequest;
+import com.without.without_backend.entities.trabajador.Trabajador;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.trabajador.TrabajadorMapper;
+import com.without.without_backend.repositories.trabajador.TrabajadorRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.RolesEnum;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class TrabajadorService {
+
+    private final TrabajadorRepository trabajadorRepository;
+    private final TrabajadorMapper trabajadorMapper;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @Transactional(readOnly = true)
+    public TrabajadorResponse me(String correo) {
+<span class="fc" id="L36">        Trabajador trabajador = trabajadorRepository.findByUsuario_Correo(correo)</span>
+<span class="fc" id="L37">                .orElseThrow(() -&gt; new NoSuchElementException(&quot;No se encontró el trabajador asociado a tu cuenta&quot;));</span>
+<span class="fc" id="L38">        return trabajadorMapper.toResponse(trabajador);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;TrabajadorResponse&gt; listarTodos() {
+
+<span class="nc" id="L44">        return trabajadorRepository</span>
+<span class="nc" id="L45">                .findAll()</span>
+<span class="nc" id="L46">                .stream()</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">                .filter(x -&gt; !PerfilSuperadmin.esSuperadmin(x.getUsuario()))</span>
+<span class="nc" id="L48">                .map(trabajadorMapper::toResponse)</span>
+<span class="nc" id="L49">                .toList();</span>
+    }
+
+    public List&lt;TrabajadorResponse&gt; listarActivos() {
+
+<span class="nc" id="L54">        return trabajadorRepository</span>
+<span class="nc" id="L55">                .findByEstado(Estado.ACTIVO)</span>
+<span class="nc" id="L56">                .stream()</span>
+<span class="nc bnc" id="L57" title="All 2 branches missed.">                .filter(x -&gt; !PerfilSuperadmin.esSuperadmin(x.getUsuario()))</span>
+<span class="nc" id="L58">                .map(trabajadorMapper::toResponse)</span>
+<span class="nc" id="L59">                .toList();</span>
+    }
+
+    public TrabajadorResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L64">        Trabajador trabajador = trabajadorRepository</span>
+<span class="nc" id="L65">                .findById(id)</span>
+<span class="nc" id="L66">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L67">                        new NoSuchElementException(</span>
+<span class="nc" id="L68">                                &quot;Trabajador no encontrado&quot;</span>
+<span class="nc" id="L69">                        ));</span>
+
+<span class="nc" id="L71">        return trabajadorMapper.toResponse(trabajador);</span>
+    }
+
+
+    @Transactional 
+    public TrabajadorResponse crear(TrabajadorCreateRequest request) {
+
+<span class="pc bpc" id="L78" title="1 of 2 branches missed.">    if (request.rol() != RolesEnum.ANALISTA</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">            &amp;&amp; request.rol() != RolesEnum.ADMIN) {</span>
+<span class="nc" id="L80">        throw new IllegalArgumentException(</span>
+<span class="nc" id="L81">                &quot;Solo se permite registrar ADMIN o ANALISTA&quot;</span>
+        );
+    }
+
+<span class="fc bfc" id="L85" title="All 2 branches covered.">    if (usuarioRepository.findByCorreo(request.correo()).isPresent()) {</span>
+<span class="fc" id="L86">        throw new IllegalArgumentException(&quot;El correo ya está registrado&quot;);</span>
+    }
+        
+    
+
+<span class="fc bfc" id="L91" title="All 2 branches covered.">    if (trabajadorRepository.findByDni(request.dni()).isPresent()) {</span>
+<span class="fc" id="L92">        throw new IllegalArgumentException(&quot;El DNI ya está registrado&quot;);</span>
+    }
+    
+
+<span class="fc" id="L96">    Usuario usuario = Usuario.builder()</span>
+<span class="fc" id="L97">            .correo(request.correo())</span>
+<span class="fc" id="L98">            .contraseña(passwordEncoder.encode(request.contraseña()))</span>
+<span class="fc" id="L99">            .rol(request.rol())</span>
+<span class="fc" id="L100">            .estado(Estado.ACTIVO)</span>
+<span class="fc" id="L101">            .build();</span>
+
+<span class="fc" id="L103">    usuarioRepository.save(usuario);</span>
+
+<span class="fc" id="L105">    Trabajador trabajador = Trabajador.builder()</span>
+<span class="fc" id="L106">            .nombres(request.nombres())</span>
+<span class="fc" id="L107">            .apellidos(request.apellidos())</span>
+<span class="fc" id="L108">            .dni(request.dni())</span>
+<span class="fc" id="L109">            .telefono(request.telefono())</span>
+<span class="fc" id="L110">            .direccion(request.direccion())</span>
+<span class="fc" id="L111">            .fechaIngreso(request.fechaIngreso())</span>
+<span class="fc" id="L112">            .estado(Estado.ACTIVO)</span>
+<span class="fc" id="L113">            .usuario(usuario)</span>
+<span class="fc" id="L114">            .build();</span>
+
+<span class="fc" id="L116">    trabajador = trabajadorRepository.save(trabajador);</span>
+
+<span class="fc" id="L118">    return trabajadorMapper.toResponse(trabajador);</span>
+}
+    @Transactional
+    public TrabajadorResponse actualizar(Integer id, TrabajadorUpdateRequest request) {
+<span class="fc" id="L122">        Trabajador trabajador = trabajadorRepository.findById(id)</span>
+<span class="pc" id="L123">            .orElseThrow(() -&gt; new NoSuchElementException(&quot;Trabajador no encontrado&quot;));</span>
+<span class="fc" id="L124">        PerfilSuperadmin.proteger(trabajador.getUsuario());</span>
+<span class="fc" id="L125">        trabajadorRepository.findByDni(request.dni()).ifPresent(otro -&gt; {</span>
+<span class="pc bpc" id="L126" title="1 of 2 branches missed.">            if (!otro.getIdTrabajador().equals(id)) throw new IllegalArgumentException(&quot;El DNI ya está registrado&quot;);</span>
+<span class="nc" id="L127">        });</span>
+<span class="fc" id="L128">        trabajador.setNombres(request.nombres().strip());</span>
+<span class="fc" id="L129">        trabajador.setApellidos(request.apellidos().strip());</span>
+<span class="fc" id="L130">        trabajador.setDni(request.dni());</span>
+<span class="fc" id="L131">        trabajador.setTelefono(request.telefono());</span>
+<span class="fc" id="L132">        trabajador.setDireccion(request.direccion());</span>
+<span class="fc" id="L133">        trabajador.setFechaIngreso(request.fechaIngreso());</span>
+<span class="fc" id="L134">        return trabajadorMapper.toResponse(trabajadorRepository.save(trabajador));</span>
+    }
+
+    @Transactional
+    public TrabajadorResponse cambiarActivo(Integer id, boolean activo, String correoActual) {
+<span class="fc" id="L139">        Trabajador trabajador = trabajadorRepository.findById(id)</span>
+<span class="pc" id="L140">            .orElseThrow(() -&gt; new NoSuchElementException(&quot;Trabajador no encontrado&quot;));</span>
+<span class="fc" id="L141">        PerfilSuperadmin.proteger(trabajador.getUsuario());</span>
+<span class="fc bfc" id="L142" title="All 4 branches covered.">        if (!activo &amp;&amp; trabajador.getUsuario().getCorreo().equalsIgnoreCase(correoActual)) {</span>
+<span class="fc" id="L143">            throw new IllegalArgumentException(&quot;No puedes desactivar tu propia cuenta&quot;);</span>
+        }
+<span class="fc bfc" id="L145" title="All 4 branches covered.">        if (!activo &amp;&amp; trabajador.getUsuario().getRol() == RolesEnum.CONDUCTOR</span>
+<span class="fc" id="L146">                &amp;&amp; trabajadorRepository.contarAtencionesActivas(id, List.of(</span>
+<span class="fc" id="L147">                    com.without.without_backend.utils.atencion.EstadoAtencion.PROGRAMADA,</span>
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">                    com.without.without_backend.utils.atencion.EstadoAtencion.EN_CURSO)) &gt; 0) {</span>
+<span class="fc" id="L149">            throw new IllegalArgumentException(&quot;El conductor tiene atenciones activas. Reasígnalas o finalízalas antes de desactivarlo&quot;);</span>
+        }
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        Estado estado = activo ? Estado.ACTIVO : Estado.INACTIVO;</span>
+<span class="fc" id="L152">        trabajador.setEstado(estado);</span>
+<span class="fc" id="L153">        trabajador.getUsuario().setEstado(estado);</span>
+<span class="fc" id="L154">        usuarioRepository.save(trabajador.getUsuario());</span>
+<span class="fc" id="L155">        return trabajadorMapper.toResponse(trabajadorRepository.save(trabajador));</span>
+    }
+
+    public TrabajadorResponse buscarActivoPorId(Integer id) {
+
+<span class="nc" id="L160">        Trabajador trabajador = trabajadorRepository</span>
+<span class="nc" id="L161">                .findByIdTrabajadorAndEstado(</span>
+<span class="nc" id="L162">                        id,</span>
+<span class="nc" id="L163">                        Estado.ACTIVO</span>
+                )
+<span class="nc" id="L165">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L166">                        new NoSuchElementException(</span>
+<span class="nc" id="L167">                                &quot;Trabajador no encontrado&quot;</span>
+<span class="nc" id="L168">                        ));</span>
+
+<span class="nc" id="L170">        return trabajadorMapper.toResponse(trabajador);</span>
+    }
+
+    public TrabajadorResponse buscarPorDni(String dni) {
+
+<span class="nc" id="L175">        Trabajador trabajador = trabajadorRepository</span>
+<span class="nc" id="L176">                .findByDni(dni)</span>
+<span class="nc" id="L177">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L178">                        new NoSuchElementException(</span>
+<span class="nc" id="L179">                                &quot;Trabajador no encontrado&quot;</span>
+<span class="nc" id="L180">                        ));</span>
+
+<span class="nc" id="L182">        return trabajadorMapper.toResponse(trabajador);</span>
+    }
+
+    public TrabajadorResponse buscarActivoPorDni(String dni) {
+
+<span class="nc" id="L187">        Trabajador trabajador = trabajadorRepository</span>
+<span class="nc" id="L188">                .findByDniAndEstado(</span>
+<span class="nc" id="L189">                        dni,</span>
+<span class="nc" id="L190">                        Estado.ACTIVO</span>
+                )
+<span class="nc" id="L192">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L193">                        new NoSuchElementException(</span>
+<span class="nc" id="L194">                                &quot;Trabajador no encontrado&quot;</span>
+<span class="nc" id="L195">                        ));</span>
+
+<span class="nc" id="L197">        return trabajadorMapper.toResponse(trabajador);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

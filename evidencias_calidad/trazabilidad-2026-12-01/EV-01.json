@@ -1,0 +1,29 @@
+{
+  "id": "EV-01",
+  "cp": "CP01",
+  "titulo": "CP01 - Login válido y acceso al dashboard",
+  "archivo": "cp01-login-valido.spec.ts",
+  "linea": 3,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:24.047Z",
+  "duracionMs": 1292,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP01-dashboard",
+      "contentType": "image/png",
+      "path": "artefactos/cp01-login-valido-CP01---Login-válido-y-acceso-al-dashboard-chromium-local/attachments/CP01-dashboard-989d286093e229474fb3f4f83a566ce66e3fecc4.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp01-login-valido-CP01---Login-válido-y-acceso-al-dashboard-chromium-local/test-finished-1.png"
+    },
+    {
+      "name": "respuestas-http-error",
+      "contentType": "application/json",
+      "contenido": "[]"
+    }
+  ]
+}

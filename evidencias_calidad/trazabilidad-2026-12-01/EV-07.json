@@ -1,0 +1,29 @@
+{
+  "id": "EV-07",
+  "cp": "CP07",
+  "titulo": "CP07 - Pedido incompleto muestra validaciones sin enviar datos al backend",
+  "archivo": "cp07-pedido-obligatorios.spec.ts",
+  "linea": 4,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:31.649Z",
+  "duracionMs": 1434,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP07-campos-obligatorios",
+      "contentType": "image/png",
+      "path": "artefactos/cp07-pedido-obligatorios-C-75ba9-sin-enviar-datos-al-backend-chromium-local/attachments/CP07-campos-obligatorios-4b193416789106e5a67882f603474f5fdd08b9b6.png"
+    },
+    {
+      "name": "CP07-cantidad-invalida",
+      "contentType": "image/png",
+      "path": "artefactos/cp07-pedido-obligatorios-C-75ba9-sin-enviar-datos-al-backend-chromium-local/attachments/CP07-cantidad-invalida-102447a8528169c1b74eef7dc79df182df8ecd25.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp07-pedido-obligatorios-C-75ba9-sin-enviar-datos-al-backend-chromium-local/test-finished-1.png"
+    }
+  ]
+}

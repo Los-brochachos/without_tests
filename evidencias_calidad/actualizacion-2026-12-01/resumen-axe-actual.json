@@ -1,0 +1,305 @@
+[
+  {
+    "route": "inicio",
+    "url": "http://localhost:4201/inicio",
+    "timestamp": "2026-12-01T19:57:04.059Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "targets": [
+          [
+            ".mb-3.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".mb-12 > .hover\\:text-\\[\\#002d54\\][routerlink=\"/productos\"][href$=\"productos\"]"
+          ],
+          [
+            ".gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".mt-9.hover\\:text-\\[\\#002d54\\][routerlink=\"/productos\"]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 4
+      }
+    ]
+  },
+  {
+    "route": "nosotros",
+    "url": "http://localhost:4201/nosotros",
+    "timestamp": "2026-12-01T19:57:06.966Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 6,
+        "targets": [
+          [
+            ".mb-14 > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".mb-12 > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(1) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(2) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".hover\\:shadow-xl.p-8:nth-child(3) > .mb-8.justify-between.flex > .text-slate-100.text-4xl"
+          ],
+          [
+            ".lg\\:py-24.bg-\\[\\#f4f7fb\\].py-20 > .max-w-7xl.mx-auto > .text-center.max-w-3xl.mx-auto > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ]
+  },
+  {
+    "route": "contacto",
+    "url": "http://localhost:4201/contacto",
+    "timestamp": "2026-12-01T19:57:08.337Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 4,
+        "targets": [
+          [
+            ".text-slate-400"
+          ],
+          [
+            ".bg-\\[\\#f4f7fb\\].py-20.lg\\:py-28 > .gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.uppercase.tracking-\\[0\\.2em\\]"
+          ],
+          [
+            ".mt-9.font-semibold.text-\\[\\#0077cc\\]"
+          ],
+          [
+            ".md\\:ml-auto"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ]
+  },
+  {
+    "route": "productos",
+    "url": "http://localhost:4201/productos",
+    "timestamp": "2026-12-01T19:57:11.064Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 6,
+        "targets": [
+          [
+            "#gases > .max-w-7xl.mx-auto > .mb-14.max-w-3xl > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(1) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(2) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(3) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            ".border-white\\/15.hover\\:bg-white\\/15.bg-white\\/10:nth-child(4) > .mb-8.justify-between.items-center > .text-white\\/20"
+          ],
+          [
+            "#equipos > .gap-12.lg\\:grid-cols-2.lg\\:gap-20 > div:nth-child(1) > .mb-4.tracking-\\[0\\.2em\\].uppercase"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ]
+  },
+  {
+    "route": "login",
+    "url": "http://localhost:4201/login",
+    "timestamp": "2026-12-01T19:57:12.228Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 1
+      }
+    ]
+  },
+  {
+    "route": "register",
+    "url": "http://localhost:4201/register",
+    "timestamp": "2026-12-01T19:57:13.345Z",
+    "engine": {
+      "name": "axe-core",
+      "version": "4.11.0"
+    },
+    "language": "es",
+    "violations": [
+      {
+        "id": "aria-dialog-name",
+        "impact": "serious",
+        "nodes": 1,
+        "targets": [
+          [
+            "p-dialog"
+          ]
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "targets": [
+          [
+            ".text-blue-200\\/60"
+          ],
+          [
+            ".text-slate-400"
+          ]
+        ]
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "nodes": 1,
+        "targets": [
+          [
+            "aside"
+          ]
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "nodes": 7
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers</a> &gt; <span class="el_source">AuthRestController.java</span></div><h1>AuthRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import java.time.Duration;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.*;
+import com.without.without_backend.config.JwtConfig;
+import com.without.without_backend.services.AuthService;
+import com.without.without_backend.utils.auth.AuthRequest;
+import com.without.without_backend.utils.auth.AuthResponse;
+import com.without.without_backend.utils.auth.AuthTokens;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@Tag(name = &quot;Autenticación&quot;, description = &quot;Login con JWT, renovación de sesión (refresh token en cookie HttpOnly) y logout. Endpoints públicos.&quot;)
+@RequestMapping(&quot;/auth&quot;)
+@RequiredArgsConstructor
+public class AuthRestController {
+  private final AuthService authService;
+  private final JwtConfig jwtConfig;
+  @Value(&quot;${application.auth.cookie-secure:true}&quot;) private boolean cookieSecure;
+  @Value(&quot;${application.auth.cookie-same-site:Strict}&quot;) private String sameSite;
+
+  @Operation(summary = &quot;Obtener token CSRF&quot;,
+      description = &quot;Paso previo obligatorio a login, refresh-token y logout. Devuelve el token que debe enviarse &quot;
+          + &quot;en el header indicado por `headerName` (X-XSRF-TOKEN). También deja la cookie CSRF HttpOnly en /auth.&quot;)
+  @SecurityRequirements
+  @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Token CSRF generado&quot;,
+      content = @Content(examples = @ExampleObject(&quot;{\&quot;token\&quot;:\&quot;a1b2c3...\&quot;,\&quot;headerName\&quot;:\&quot;X-XSRF-TOKEN\&quot;}&quot;)))
+  @GetMapping(&quot;/csrf&quot;)
+  public ResponseEntity&lt;?&gt; csrf(@Parameter(hidden = true) CsrfToken token) {
+<span class="fc" id="L47">    return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="fc" id="L48">        .body(Map.of(&quot;token&quot;, token.getToken(), &quot;headerName&quot;, token.getHeaderName()));</span>
+  }
+
+  @Operation(summary = &quot;Iniciar sesión&quot;,
+      description = &quot;Valida correo y contraseña. Devuelve el **access token JWT** (15 min) en el cuerpo y el &quot;
+          + &quot;**refresh token** (30 días) en la cookie `without_refresh` (HttpOnly, SameSite=Strict, path=/auth). &quot;
+          + &quot;Requiere el header CSRF obtenido en GET /auth/csrf.&quot;)
+  @SecurityRequirements
+  @Parameter(name = &quot;X-XSRF-TOKEN&quot;, in = ParameterIn.HEADER, required = true,
+      description = &quot;Valor de `token` devuelto por GET /auth/csrf&quot;)
+  @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Autenticado&quot;,
+      content = @Content(schema = @Schema(implementation = AuthResponse.class),
+          examples = @ExampleObject(&quot;{\&quot;access_token\&quot;:\&quot;eyJhbGciOiJIUzI1NiJ9...\&quot;}&quot;)))
+  @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Correo o contraseña con formato inválido&quot;, content = @Content)
+  @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Credenciales inválidas o usuario inactivo&quot;,
+      content = @Content(examples = @ExampleObject(&quot;{\&quot;message\&quot;:\&quot;Credenciales invalidas\&quot;}&quot;)))
+  @ApiResponse(responseCode = &quot;403&quot;, description = &quot;Falta o es inválido el token CSRF&quot;, content = @Content)
+  @PostMapping(&quot;/login&quot;)
+  public ResponseEntity&lt;?&gt; authenticate(@Valid @RequestBody AuthRequest request) {
+    try {
+<span class="fc" id="L68">      return authenticated(authService.authenticate(request));</span>
+<span class="nc" id="L69">    } catch (AuthenticationException ex) {</span>
+<span class="nc" id="L70">      return ResponseEntity.status(401).header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="nc" id="L71">          .body(Map.of(&quot;message&quot;, &quot;Credenciales invalidas&quot;));</span>
+    }
+  }
+
+  @PostMapping(&quot;/refresh-token&quot;)
+  @Operation(summary = &quot;Renovar sesión (rotación de refresh token)&quot;,
+      description = &quot;Usa la cookie HttpOnly `without_refresh` (el navegador la envía sola). Si es válida, la consume, &quot;
+          + &quot;emite un nuevo access token y una nueva cookie de refresh. Un refresh token ya usado o revocado responde 401. &quot;
+          + &quot;Requiere el header CSRF.&quot;)
+  @SecurityRequirements
+  @Parameter(name = &quot;X-XSRF-TOKEN&quot;, in = ParameterIn.HEADER, required = true,
+      description = &quot;Valor de `token` devuelto por GET /auth/csrf&quot;)
+  @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Sesión renovada&quot;,
+      content = @Content(schema = @Schema(implementation = AuthResponse.class)))
+  @ApiResponse(responseCode = &quot;401&quot;, description = &quot;Cookie ausente, vencida, revocada o reutilizada&quot;,
+      content = @Content(examples = @ExampleObject(&quot;{\&quot;message\&quot;:\&quot;Sesion invalida\&quot;}&quot;)))
+  public ResponseEntity&lt;?&gt; refreshToken(@Parameter(hidden = true) @CookieValue(name = &quot;without_refresh&quot;, required = false) String refreshToken) {
+<span class="pc bpc" id="L88" title="1 of 4 branches missed.">    if (refreshToken == null || refreshToken.isBlank()) return invalidSession();</span>
+    try {
+<span class="fc" id="L90">      return authenticated(authService.refreshToken(refreshToken));</span>
+<span class="fc" id="L91">    } catch (AuthenticationException ex) {</span>
+<span class="fc" id="L92">      return invalidSession();</span>
+    }
+  }
+
+  @Operation(summary = &quot;Cerrar sesión&quot;,
+      description = &quot;Revoca el refresh token en base de datos y borra la cookie `without_refresh`. &quot;
+          + &quot;Requiere el header CSRF. El access token en memoria del cliente debe descartarse.&quot;)
+  @SecurityRequirements
+  @Parameter(name = &quot;X-XSRF-TOKEN&quot;, in = ParameterIn.HEADER, required = true,
+      description = &quot;Valor de `token` devuelto por GET /auth/csrf&quot;)
+  @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Sesión cerrada y cookie eliminada&quot;)
+  @PostMapping(&quot;/logout&quot;)
+  public ResponseEntity&lt;Void&gt; logout(@Parameter(hidden = true) @CookieValue(name = &quot;without_refresh&quot;, required = false) String refreshToken) {
+<span class="fc" id="L105">    authService.logout(refreshToken);</span>
+<span class="fc" id="L106">    return ResponseEntity.noContent().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="fc" id="L107">        .header(HttpHeaders.SET_COOKIE, cookie(&quot;&quot;, Duration.ZERO).toString()).build();</span>
+  }
+
+  private ResponseEntity&lt;AuthResponse&gt; authenticated(AuthTokens tokens) {
+<span class="fc" id="L111">    return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="fc" id="L112">        .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(),</span>
+<span class="fc" id="L113">            Duration.ofDays(jwtConfig.getRefreshTokenExpirationAfterDays())).toString())</span>
+<span class="fc" id="L114">        .body(new AuthResponse(tokens.accessToken()));</span>
+  }
+
+  private ResponseEntity&lt;?&gt; invalidSession() {
+<span class="fc" id="L118">    return ResponseEntity.status(401).header(HttpHeaders.CACHE_CONTROL, &quot;no-store&quot;)</span>
+<span class="fc" id="L119">        .header(HttpHeaders.SET_COOKIE, cookie(&quot;&quot;, Duration.ZERO).toString())</span>
+<span class="fc" id="L120">        .body(Map.of(&quot;message&quot;, &quot;Sesion invalida&quot;));</span>
+  }
+
+  private ResponseCookie cookie(String value, Duration age) {
+<span class="fc" id="L124">    return ResponseCookie.from(&quot;without_refresh&quot;, value).httpOnly(true).secure(cookieSecure)</span>
+<span class="fc" id="L125">        .sameSite(sameSite).path(&quot;/auth&quot;).maxAge(age).build();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

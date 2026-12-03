@@ -1,0 +1,24 @@
+{
+  "id": "EV-05",
+  "cp": "CP05",
+  "titulo": "CP05 - Navegación y búsqueda de usuarios desde el sidebar ADMIN",
+  "archivo": "cp05-navegacion-busqueda.spec.ts",
+  "linea": 3,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:28.738Z",
+  "duracionMs": 1073,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP05-busqueda-usuarios",
+      "contentType": "image/png",
+      "path": "artefactos/cp05-navegacion-busqueda-C-04b49-rios-desde-el-sidebar-ADMIN-chromium-local/attachments/CP05-busqueda-usuarios-49f397bdee5932da865e670c8a662663d6195319.png"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp05-navegacion-busqueda-C-04b49-rios-desde-el-sidebar-ADMIN-chromium-local/test-finished-1.png"
+    }
+  ]
+}

@@ -86,6 +86,7 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   await page.getByRole('button', { name: /Iniciar atención/ }).click();
   const registroInicio = await iniciada.respuesta;
   expect(registroInicio.status, `PATCH /api/v1/atenciones/${atencion.idAtencion}/iniciar (${registroInicio.body?.timestamp ?? 'sin marca de tiempo del servidor'})`).toBe(200);
+  
   expect(registroInicio.body.estado).toBe('EN_CURSO');
   expect(registroInicio.body.fechaInicio).toBeTruthy();
   await expect(page.getByTestId('estado-atencion')).toHaveText('EN_CURSO');
@@ -96,6 +97,8 @@ test('CP09 - Conductor inicia y finaliza su atención y conserva las horas reale
   const registroFin = await finalizada.respuesta;
   expect(registroFin.status, `PATCH /api/v1/atenciones/${atencion.idAtencion}/finalizar (${registroFin.body?.timestamp ?? 'sin marca de tiempo del servidor'})`).toBe(200);
   expect(registroFin.body.estado).toBe('FINALIZADA');
+
+  
   expect(registroFin.body.fechaInicio).toBe(registroInicio.body.fechaInicio);
   expect(new Date(registroFin.body.fechaFin).getTime()).toBeGreaterThanOrEqual(new Date(registroFin.body.fechaInicio).getTime());
   await expect(page.getByTestId('estado-atencion')).toHaveText('FINALIZADA');

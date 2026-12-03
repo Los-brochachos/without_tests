@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AtencionRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.controllers.atencion</a> &gt; <span class="el_source">AtencionRestController.java</span></div><h1>AtencionRestController.java</h1><pre class="source lang-java linenums">package com.without.without_backend.controllers.atencion;
+
+import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.without.without_backend.dto.atencion.atencion.AtencionRequest;
+import com.without.without_backend.dto.atencion.atencion.EditarAtencionRequest;
+import com.without.without_backend.dto.atencion.atencion.AtencionResponse;
+import com.without.without_backend.dto.atencion.atencion.CancelarAtencionRequest;
+import com.without.without_backend.services.atencion.AtencionService;
+import com.without.without_backend.utils.atencion.EstadoAtencion;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@Tag(name = &quot;Atenciones&quot;, description = &quot;Programación y ejecución de entregas (conductor + cisterna) asociadas a un pedido.&quot;)
+@RequestMapping(&quot;/api/v1/atenciones&quot;)
+@RequiredArgsConstructor
+public class AtencionRestController {
+
+    private final AtencionService service;
+
+    @GetMapping(&quot;/asignadas&quot;)
+    public ResponseEntity&lt;List&lt;AtencionResponse&gt;&gt; asignadas(org.springframework.security.core.Authentication authentication) {
+<span class="fc" id="L37">        return ResponseEntity.ok(service.listarAsignadas(authentication.getName()));</span>
+    }
+
+    @GetMapping(&quot;/asignadas/{id}&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; asignada(@PathVariable Integer id, org.springframework.security.core.Authentication authentication) {
+<span class="nc" id="L42">        return ResponseEntity.ok(service.buscarAsignada(id, authentication.getName()));</span>
+    }
+
+    @GetMapping(&quot;/mis-atenciones&quot;)
+    public ResponseEntity&lt;List&lt;AtencionResponse&gt;&gt; misAtenciones(
+            org.springframework.security.core.Authentication authentication) {
+<span class="fc" id="L48">        return ResponseEntity.ok(service.listarMisAtenciones(authentication.getName()));</span>
+    }
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;AtencionResponse&gt;&gt; listar() {
+<span class="nc" id="L53">        return ResponseEntity.ok(service.listar());</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; buscarPorId(
+            @PathVariable Integer id) {
+
+<span class="nc" id="L60">        return ResponseEntity.ok(</span>
+<span class="nc" id="L61">                service.buscarPorId(id)</span>
+        );
+    }
+
+    @GetMapping(&quot;/estado&quot;)
+    public ResponseEntity&lt;List&lt;AtencionResponse&gt;&gt; listarPorEstado(
+            @RequestParam EstadoAtencion estado) {
+
+<span class="nc" id="L69">        return ResponseEntity.ok(</span>
+<span class="nc" id="L70">                service.listarPorEstado(estado)</span>
+        );
+    }
+
+    @GetMapping(&quot;/pedido/{idPedido}&quot;)
+    public ResponseEntity&lt;List&lt;AtencionResponse&gt;&gt; listarPorPedido(
+            @PathVariable Integer idPedido) {
+
+<span class="nc" id="L78">        return ResponseEntity.ok(</span>
+<span class="nc" id="L79">                service.listarPorPedido(idPedido)</span>
+        );
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;AtencionResponse&gt; crear(
+            @Valid @RequestBody AtencionRequest request,
+            org.springframework.security.core.Authentication authentication) {
+
+<span class="nc" id="L88">        return ResponseEntity</span>
+<span class="nc" id="L89">                .status(HttpStatus.CREATED)</span>
+<span class="nc" id="L90">                .body(</span>
+<span class="nc" id="L91">                        service.crear(</span>
+<span class="nc" id="L92">                                request,</span>
+<span class="nc" id="L93">                                authentication.getName()</span>
+                        )
+                );
+    }
+
+    @PatchMapping(&quot;/{id}/iniciar&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; iniciar(
+            @PathVariable Integer id, org.springframework.security.core.Authentication authentication) {
+
+<span class="nc" id="L102">        return ResponseEntity.ok(</span>
+<span class="nc" id="L103">                service.iniciar(id, authentication.getName())</span>
+        );
+    }
+
+    @PatchMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; editar(@PathVariable Integer id,
+            @Valid @RequestBody EditarAtencionRequest request) {
+<span class="fc" id="L110">        return ResponseEntity.ok(service.editar(id, request));</span>
+    }
+
+    @PatchMapping(&quot;/{id}/finalizar&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; finalizar(
+            @PathVariable Integer id, org.springframework.security.core.Authentication authentication) {
+
+<span class="nc" id="L117">        return ResponseEntity.ok(</span>
+<span class="nc" id="L118">                service.finalizar(id, authentication.getName())</span>
+        );
+    }
+
+    @PatchMapping(&quot;/{id}/cancelar&quot;)
+    public ResponseEntity&lt;AtencionResponse&gt; cancelar(
+            @PathVariable Integer id,
+            @Valid @RequestBody CancelarAtencionRequest request) {
+
+<span class="nc" id="L127">        return ResponseEntity.ok(</span>
+<span class="nc" id="L128">                service.cancelar(id, request)</span>
+        );
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

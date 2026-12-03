@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConductorService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">without_backend</a> &gt; <a href="index.source.html" class="el_package">com.without.without_backend.services.trabajador</a> &gt; <span class="el_source">ConductorService.java</span></div><h1>ConductorService.java</h1><pre class="source lang-java linenums">package com.without.without_backend.services.trabajador;
+
+import com.without.without_backend.utils.PerfilSuperadmin;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.without.without_backend.dto.trabajador.conductor.ConductorCreateRequest;
+import com.without.without_backend.dto.trabajador.conductor.ConductorResponse;
+import com.without.without_backend.dto.trabajador.conductor.ConductorUpdateRequest;
+import com.without.without_backend.entities.trabajador.Conductor;
+import com.without.without_backend.entities.trabajador.Trabajador;
+import com.without.without_backend.entities.usuario.Usuario;
+import com.without.without_backend.mappers.trabajador.ConductorMapper;
+import com.without.without_backend.repositories.trabajador.ConductorRepository;
+import com.without.without_backend.repositories.trabajador.TrabajadorRepository;
+import com.without.without_backend.repositories.usuario.UsuarioRepository;
+import com.without.without_backend.utils.Estado;
+import com.without.without_backend.utils.RolesEnum;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ConductorService {
+
+    private final ConductorRepository conductorRepository;
+    private final TrabajadorRepository trabajadorRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final ConductorMapper conductorMapper;
+    private final PasswordEncoder passwordEncoder;
+
+
+    // =========================
+    // LISTAR TODOS
+    // =========================
+
+    public List&lt;ConductorResponse&gt; listarTodos() {
+
+<span class="nc" id="L44">        return conductorRepository.findAll()</span>
+<span class="nc" id="L45">                .stream()</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">                .filter(x -&gt; !PerfilSuperadmin.esSuperadmin(x.getTrabajador().getUsuario()))</span>
+<span class="nc" id="L47">                .map(conductorMapper::toResponse)</span>
+<span class="nc" id="L48">                .toList();</span>
+    }
+
+
+    // =========================
+    // LISTAR ACTIVOS
+    // =========================
+
+    public List&lt;ConductorResponse&gt; listarActivos() {
+
+<span class="nc" id="L58">        return conductorRepository</span>
+<span class="nc" id="L59">                .findByTrabajadorEstado(Estado.ACTIVO)</span>
+<span class="nc" id="L60">                .stream()</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">                .filter(x -&gt; !PerfilSuperadmin.esSuperadmin(x.getTrabajador().getUsuario()))</span>
+<span class="nc" id="L62">                .map(conductorMapper::toResponse)</span>
+<span class="nc" id="L63">                .toList();</span>
+    }
+
+
+    // =========================
+    // BUSCAR POR ID
+    // =========================
+
+    public ConductorResponse buscarPorId(Integer id) {
+
+<span class="nc" id="L73">        Conductor conductor = conductorRepository.findById(id)</span>
+<span class="nc" id="L74">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L75">                        new NoSuchElementException(</span>
+<span class="nc" id="L76">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L77">                        )</span>
+                );
+
+<span class="nc" id="L80">        return conductorMapper.toResponse(conductor);</span>
+    }
+
+
+    // =========================
+    // BUSCAR ACTIVO POR ID
+    // =========================
+
+    public ConductorResponse buscarActivoPorId(Integer id) {
+
+<span class="nc" id="L90">        Conductor conductor = conductorRepository</span>
+<span class="nc" id="L91">                .findByIdTrabajadorAndTrabajadorEstado(</span>
+<span class="nc" id="L92">                        id,</span>
+<span class="nc" id="L93">                        Estado.ACTIVO</span>
+                )
+<span class="nc" id="L95">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L96">                        new NoSuchElementException(</span>
+<span class="nc" id="L97">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L98">                        )</span>
+                );
+
+<span class="nc" id="L101">        return conductorMapper.toResponse(conductor);</span>
+    }
+
+
+    // =========================
+    // CREAR CONDUCTOR
+    // =========================
+
+    @Transactional
+    public ConductorResponse crearConductor(
+            ConductorCreateRequest request) {
+
+        // 1. Verificar correo
+<span class="nc" id="L114">        if (usuarioRepository</span>
+<span class="nc" id="L115">                .findByCorreo(request.correo())</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                .isPresent()) {</span>
+
+<span class="nc" id="L118">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L119">                    &quot;El correo ya está registrado&quot;</span>
+            );
+        }
+
+        // 2. Verificar DNI
+<span class="nc" id="L124">        if (trabajadorRepository</span>
+<span class="nc" id="L125">                .findByDni(request.dni())</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                .isPresent()) {</span>
+
+<span class="nc" id="L128">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L129">                    &quot;El DNI ya está registrado&quot;</span>
+            );
+        }
+
+        // 3. Verificar licencia
+<span class="nc" id="L134">        if (conductorRepository</span>
+<span class="nc" id="L135">                .findByLicenciaConducir(</span>
+<span class="nc" id="L136">                        request.licenciaConducir()</span>
+                )
+<span class="nc bnc" id="L138" title="All 2 branches missed.">                .isPresent()) {</span>
+
+<span class="nc" id="L140">            throw new IllegalArgumentException(</span>
+<span class="nc" id="L141">                    &quot;La licencia de conducir ya está registrada&quot;</span>
+            );
+        }
+
+
+        // 4. Crear Usuario
+<span class="nc" id="L147">        Usuario usuario = Usuario.builder()</span>
+<span class="nc" id="L148">                .correo(request.correo())</span>
+<span class="nc" id="L149">                .contraseña(</span>
+<span class="nc" id="L150">                        passwordEncoder.encode(</span>
+<span class="nc" id="L151">                                request.contraseña()</span>
+                        )
+                )
+<span class="nc" id="L154">                .estado(Estado.ACTIVO)</span>
+<span class="nc" id="L155">                .rol(RolesEnum.CONDUCTOR)</span>
+<span class="nc" id="L156">                .build();</span>
+
+<span class="nc" id="L158">        usuario = usuarioRepository.save(usuario);</span>
+
+
+        // 5. Crear Trabajador
+<span class="nc" id="L162">        Trabajador trabajador = Trabajador.builder()</span>
+<span class="nc" id="L163">                .nombres(request.nombres())</span>
+<span class="nc" id="L164">                .apellidos(request.apellidos())</span>
+<span class="nc" id="L165">                .dni(request.dni())</span>
+<span class="nc" id="L166">                .telefono(request.telefono())</span>
+<span class="nc" id="L167">                .direccion(request.direccion())</span>
+<span class="nc" id="L168">                .fechaIngreso(request.fechaIngreso())</span>
+<span class="nc" id="L169">                .estado(Estado.ACTIVO)</span>
+<span class="nc" id="L170">                .usuario(usuario)</span>
+<span class="nc" id="L171">                .build();</span>
+
+<span class="nc" id="L173">        trabajador = trabajadorRepository.save(trabajador);</span>
+
+
+        // 6. Crear Conductor
+<span class="nc" id="L177">        Conductor conductor = conductorMapper.toEntity(</span>
+<span class="nc" id="L178">                request,</span>
+<span class="nc" id="L179">                trabajador</span>
+        );
+
+<span class="nc" id="L182">        conductor = conductorRepository.save(conductor);</span>
+
+
+        // 7. Respuesta
+<span class="nc" id="L186">        return conductorMapper.toResponse(conductor);</span>
+    }
+
+
+    // =========================
+    // ACTUALIZAR CONDUCTOR
+    // =========================
+
+    @Transactional
+    public ConductorResponse actualizarConductor(
+            Integer id,
+            ConductorUpdateRequest request) {
+
+<span class="nc" id="L199">        Conductor conductor = conductorRepository.findById(id)</span>
+<span class="nc" id="L200">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L201">                        new NoSuchElementException(</span>
+<span class="nc" id="L202">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L203">                        )</span>
+                );
+<span class="nc" id="L205">        PerfilSuperadmin.proteger(conductor.getTrabajador().getUsuario());</span>
+
+<span class="nc" id="L207">        Trabajador trabajador = conductor.getTrabajador();</span>
+<span class="nc" id="L208">        Usuario usuario = trabajador.getUsuario();</span>
+
+
+        // =========================
+        // TRABAJADOR
+        // =========================
+
+<span class="nc bnc" id="L215" title="All 2 branches missed.">        if (request.nombres() != null) {</span>
+<span class="nc" id="L216">            trabajador.setNombres(request.nombres());</span>
+        }
+
+<span class="nc bnc" id="L219" title="All 2 branches missed.">        if (request.apellidos() != null) {</span>
+<span class="nc" id="L220">            trabajador.setApellidos(request.apellidos());</span>
+        }
+
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        if (request.dni() != null</span>
+<span class="nc bnc" id="L224" title="All 2 branches missed.">                &amp;&amp; !trabajador.getDni().equals(request.dni())) {</span>
+
+<span class="nc" id="L226">            if (trabajadorRepository</span>
+<span class="nc" id="L227">                    .findByDni(request.dni())</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">                    .isPresent()) {</span>
+
+<span class="nc" id="L230">                throw new IllegalArgumentException(</span>
+<span class="nc" id="L231">                        &quot;El DNI ya está registrado&quot;</span>
+                );
+            }
+
+<span class="nc" id="L235">            trabajador.setDni(request.dni());</span>
+        }
+
+<span class="nc bnc" id="L238" title="All 2 branches missed.">        if (request.telefono() != null) {</span>
+<span class="nc" id="L239">            trabajador.setTelefono(request.telefono());</span>
+        }
+
+<span class="nc bnc" id="L242" title="All 2 branches missed.">        if (request.direccion() != null) {</span>
+<span class="nc" id="L243">            trabajador.setDireccion(request.direccion());</span>
+        }
+
+<span class="nc bnc" id="L246" title="All 2 branches missed.">        if (request.fechaIngreso() != null) {</span>
+<span class="nc" id="L247">            trabajador.setFechaIngreso(request.fechaIngreso());</span>
+        }
+
+
+        // =========================
+        // USUARIO
+        // =========================
+
+<span class="nc bnc" id="L255" title="All 2 branches missed.">        if (request.correo() != null</span>
+<span class="nc" id="L256">                &amp;&amp; !usuario.getCorreo()</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">                        .equals(request.correo())) {</span>
+
+<span class="nc" id="L259">            if (usuarioRepository</span>
+<span class="nc" id="L260">                    .findByCorreo(request.correo())</span>
+<span class="nc bnc" id="L261" title="All 2 branches missed.">                    .isPresent()) {</span>
+
+<span class="nc" id="L263">                throw new IllegalArgumentException(</span>
+<span class="nc" id="L264">                        &quot;El correo ya está registrado&quot;</span>
+                );
+            }
+
+<span class="nc" id="L268">            usuario.setCorreo(request.correo());</span>
+        }
+
+
+        // =========================
+        // CONDUCTOR
+        // =========================
+
+<span class="nc bnc" id="L276" title="All 2 branches missed.">        if (request.licenciaConducir() != null</span>
+<span class="nc" id="L277">                &amp;&amp; !conductor.getLicenciaConducir()</span>
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                        .equals(request.licenciaConducir())) {</span>
+
+<span class="nc" id="L280">            if (conductorRepository</span>
+<span class="nc" id="L281">                    .findByLicenciaConducir(</span>
+<span class="nc" id="L282">                            request.licenciaConducir()</span>
+                    )
+<span class="nc bnc" id="L284" title="All 2 branches missed.">                    .isPresent()) {</span>
+
+<span class="nc" id="L286">                throw new IllegalArgumentException(</span>
+<span class="nc" id="L287">                        &quot;La licencia de conducir ya está registrada&quot;</span>
+                );
+            }
+
+<span class="nc" id="L291">            conductor.setLicenciaConducir(</span>
+<span class="nc" id="L292">                    request.licenciaConducir()</span>
+            );
+        }
+
+<span class="nc bnc" id="L296" title="All 2 branches missed.">        if (request.categoriaLicencia() != null) {</span>
+<span class="nc" id="L297">            conductor.setCategoriaLicencia(</span>
+<span class="nc" id="L298">                    request.categoriaLicencia()</span>
+            );
+        }
+
+<span class="nc bnc" id="L302" title="All 2 branches missed.">        if (request.fechaVencimientoLicencia() != null) {</span>
+<span class="nc" id="L303">            conductor.setFechaVencimientoLicencia(</span>
+<span class="nc" id="L304">                    request.fechaVencimientoLicencia()</span>
+            );
+        }
+
+
+        // Guardar cambios
+<span class="nc" id="L310">        usuarioRepository.save(usuario);</span>
+<span class="nc" id="L311">        trabajadorRepository.save(trabajador);</span>
+<span class="nc" id="L312">        conductorRepository.save(conductor);</span>
+
+
+<span class="nc" id="L315">        return conductorMapper.toResponse(conductor);</span>
+    }
+
+
+    // =========================
+    // DESACTIVAR CONDUCTOR
+    // =========================
+
+    @Transactional
+    public void eliminarConductor(Integer id) {
+
+<span class="nc" id="L326">        Conductor conductor = conductorRepository.findById(id)</span>
+<span class="nc" id="L327">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L328">                        new NoSuchElementException(</span>
+<span class="nc" id="L329">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L330">                        )</span>
+                );
+<span class="nc" id="L332">        PerfilSuperadmin.proteger(conductor.getTrabajador().getUsuario());</span>
+
+<span class="nc" id="L334">        Trabajador trabajador = conductor.getTrabajador();</span>
+<span class="nc" id="L335">        Usuario usuario = trabajador.getUsuario();</span>
+
+<span class="nc" id="L337">        trabajador.setEstado(Estado.INACTIVO);</span>
+
+<span class="nc" id="L339">        trabajadorRepository.save(trabajador);</span>
+<span class="nc" id="L340">        usuarioRepository.save(usuario);</span>
+<span class="nc" id="L341">    }</span>
+
+
+    public ConductorResponse me(String correo) {
+
+<span class="nc" id="L346">        Usuario usuario = usuarioRepository.findByCorreo(correo)</span>
+<span class="nc" id="L347">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L348">                        new NoSuchElementException(</span>
+<span class="nc" id="L349">                                &quot;Usuario no encontrado&quot;</span>
+<span class="nc" id="L350">                        )</span>
+                );
+
+<span class="nc" id="L353">        Trabajador trabajador = trabajadorRepository</span>
+<span class="nc" id="L354">                .findByUsuario(usuario)</span>
+<span class="nc" id="L355">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L356">                        new NoSuchElementException(</span>
+<span class="nc" id="L357">                                &quot;Trabajador no encontrado&quot;</span>
+<span class="nc" id="L358">                        )</span>
+                );
+
+<span class="nc" id="L361">        Conductor conductor = conductorRepository</span>
+<span class="nc" id="L362">                .findById(trabajador.getIdTrabajador())</span>
+<span class="nc" id="L363">                .orElseThrow(() -&gt;</span>
+<span class="nc" id="L364">                        new NoSuchElementException(</span>
+<span class="nc" id="L365">                                &quot;Conductor no encontrado&quot;</span>
+<span class="nc" id="L366">                        )</span>
+                );
+
+<span class="nc" id="L369">        return conductorMapper.toResponse(conductor);</span>
+        }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

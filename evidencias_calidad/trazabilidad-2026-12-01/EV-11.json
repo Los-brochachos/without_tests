@@ -1,0 +1,44 @@
+{
+  "id": "EV-11",
+  "cp": "CP11",
+  "titulo": "CP11 - Programador cancela una atención con motivo y verifica su persistencia",
+  "archivo": "cp11-cancelar-atencion.spec.ts",
+  "linea": 16,
+  "proyecto": "chromium-local",
+  "fecha": "2026-12-01T21:03:40.518Z",
+  "duracionMs": 2122,
+  "estado": "passed",
+  "errores": [],
+  "adjuntos": [
+    {
+      "name": "CP11-motivo-obligatorio",
+      "contentType": "image/png",
+      "path": "artefactos/cp11-cancelar-atencion-CP1-1022b--y-verifica-su-persistencia-chromium-local/attachments/CP11-motivo-obligatorio-2f7e5e94fd618fb93f290f45341d46499d49060f.png"
+    },
+    {
+      "name": "CP11-confirmacion",
+      "contentType": "image/png",
+      "path": "artefactos/cp11-cancelar-atencion-CP1-1022b--y-verifica-su-persistencia-chromium-local/attachments/CP11-confirmacion-5f9f17f0361ce049f2a84faa536c717979223029.png"
+    },
+    {
+      "name": "CP11-atencion-cancelada",
+      "contentType": "image/png",
+      "path": "artefactos/cp11-cancelar-atencion-CP1-1022b--y-verifica-su-persistencia-chromium-local/attachments/CP11-atencion-cancelada-83c158b5682bf193f101fc359b698f5924a749fd.png"
+    },
+    {
+      "name": "CP11-persistencia-confirmada",
+      "contentType": "image/png",
+      "path": "artefactos/cp11-cancelar-atencion-CP1-1022b--y-verifica-su-persistencia-chromium-local/attachments/CP11-persistencia-confirmada-f2ccc9a34b4b3d525c17a557b80cbc854b6758c2.png"
+    },
+    {
+      "name": "atencion-cancelada",
+      "contentType": "application/json",
+      "contenido": "{\"idAtencion\":53,\"idPedido\":61,\"estado\":\"CANCELADA\",\"motivo\":\"Reprogramación solicitada para atención 53\"}"
+    },
+    {
+      "name": "screenshot",
+      "contentType": "image/png",
+      "path": "artefactos/cp11-cancelar-atencion-CP1-1022b--y-verifica-su-persistencia-chromium-local/test-finished-1.png"
+    }
+  ]
+}

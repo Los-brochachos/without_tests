@@ -1,0 +1,699 @@
+{
+  "tipo": "Elaboración derivada de resultados reales de Playwright",
+  "fechaGeneracion": "2026-12-01T21:05:43.276Z",
+  "fechaEjecucion": "2026-12-01T21:03:23.324Z",
+  "herramienta": "Playwright / Chromium local",
+  "frontend": "http://localhost:4202",
+  "backend": "http://localhost:8082",
+  "base": "localhost:3306/withoutdb_test",
+  "backendCommit": "0f4fe032ce3182647436276884fb9c9447e2d267",
+  "frontendCommit": "5b28fd3a11273c091ac499dde9ae7182fadd6162",
+  "estadisticasOriginales": {
+    "startTime": "2026-12-01T21:03:23.324Z",
+    "duration": 30091.57,
+    "expected": 23,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "pruebasAutomatizadas": 23,
+  "casosFuncionalesUnicos": 15,
+  "requisitos": [
+    {
+      "rf": "RF01",
+      "hu": "HU05",
+      "criterios": [
+        "CA05.1",
+        "CA05.2",
+        "CA05.3"
+      ],
+      "casos": [
+        "CP01",
+        "CP06",
+        "CP08",
+        "CP09",
+        "CP02",
+        "CP03"
+      ],
+      "evidencias": [
+        "EV-01",
+        "EV-06",
+        "EV-14",
+        "EV-08",
+        "EV-16",
+        "EV-09",
+        "EV-17",
+        "EV-02",
+        "EV-03",
+        "EV-12"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF02",
+      "hu": "HU06",
+      "criterios": [
+        "CA06.1"
+      ],
+      "casos": [
+        "CP04"
+      ],
+      "evidencias": [
+        "EV-04"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF03",
+      "hu": "HU07",
+      "criterios": [
+        "CA07.1",
+        "CA07.2"
+      ],
+      "casos": [
+        "CP05"
+      ],
+      "evidencias": [
+        "EV-05",
+        "EV-13"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF04",
+      "hu": "HU01",
+      "criterios": [
+        "CA01.1",
+        "CA01.4"
+      ],
+      "casos": [
+        "CP06"
+      ],
+      "evidencias": [
+        "EV-06",
+        "EV-14"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF05",
+      "hu": "HU01",
+      "criterios": [
+        "CA01.2",
+        "CA01.3",
+        "CA01.5",
+        "CA01.6"
+      ],
+      "casos": [
+        "CP07"
+      ],
+      "evidencias": [
+        "EV-07",
+        "EV-15"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF06",
+      "hu": "HU02",
+      "criterios": [
+        "CA02.1",
+        "CA02.2",
+        "CA02.5"
+      ],
+      "casos": [
+        "CP08"
+      ],
+      "evidencias": [
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF07",
+      "hu": "HU02",
+      "criterios": [
+        "CA02.3",
+        "CA02.4",
+        "CA02.6"
+      ],
+      "casos": [
+        "CP12",
+        "CP13",
+        "CP08"
+      ],
+      "evidencias": [
+        "EV-20",
+        "EV-21",
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterios": [
+        "CA03.1",
+        "CA03.2",
+        "CA03.3",
+        "CA03.4",
+        "CA03.5"
+      ],
+      "casos": [
+        "CP09",
+        "CP14"
+      ],
+      "evidencias": [
+        "EV-09",
+        "EV-17",
+        "EV-22"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF09",
+      "hu": "HU04",
+      "criterios": [
+        "CA04.1",
+        "CA04.2",
+        "CA04.6"
+      ],
+      "casos": [
+        "CP10"
+      ],
+      "evidencias": [
+        "EV-10",
+        "EV-18"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterios": [
+        "CA04.3",
+        "CA04.4",
+        "CA04.5",
+        "CA04.7",
+        "CA04.8"
+      ],
+      "casos": [
+        "CP11",
+        "CP15"
+      ],
+      "evidencias": [
+        "EV-11",
+        "EV-19",
+        "EV-23"
+      ],
+      "estado": "Pass en el alcance ejecutado"
+    }
+  ],
+  "criterios": [
+    {
+      "rf": "RF01",
+      "hu": "HU05",
+      "criterio": "CA05.1",
+      "verificacion": "Credenciales válidas y acceso según el rol",
+      "evidencias": [
+        "EV-01",
+        "EV-06",
+        "EV-14",
+        "EV-08",
+        "EV-16",
+        "EV-09",
+        "EV-17"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF01",
+      "hu": "HU05",
+      "criterio": "CA05.2",
+      "verificacion": "Contraseña incorrecta: respuesta 401 y permanencia en login",
+      "evidencias": [
+        "EV-02"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF01",
+      "hu": "HU05",
+      "criterio": "CA05.3",
+      "verificacion": "Campos vacíos juntos y por separado impiden enviar el login",
+      "evidencias": [
+        "EV-03",
+        "EV-12"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF02",
+      "hu": "HU06",
+      "criterio": "CA06.1",
+      "verificacion": "Perfil coincide con la cuenta ADMIN autenticada",
+      "evidencias": [
+        "EV-04"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF03",
+      "hu": "HU07",
+      "criterio": "CA07.1",
+      "verificacion": "ADMIN accede al módulo de usuarios",
+      "evidencias": [
+        "EV-05",
+        "EV-13"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF03",
+      "hu": "HU07",
+      "criterio": "CA07.2",
+      "verificacion": "Búsqueda parcial y limpieza restablecen las filas del listado",
+      "evidencias": [
+        "EV-05",
+        "EV-13"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF04",
+      "hu": "HU01",
+      "criterio": "CA01.1",
+      "verificacion": "Pedido válido obtiene identificador y RECIBIDO",
+      "evidencias": [
+        "EV-06",
+        "EV-14"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF04",
+      "hu": "HU01",
+      "criterio": "CA01.4",
+      "verificacion": "Datos, detalles y seguimiento inicial consultados por API",
+      "evidencias": [
+        "EV-06",
+        "EV-14"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF05",
+      "hu": "HU01",
+      "criterio": "CA01.2",
+      "verificacion": "Rechazo al omitir fecha, prioridad o detalles",
+      "evidencias": [
+        "EV-07",
+        "EV-15"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF05",
+      "hu": "HU01",
+      "criterio": "CA01.3",
+      "verificacion": "Rechazo de cantidades 0 y 0.009 y producto inactivo",
+      "evidencias": [
+        "EV-07",
+        "EV-15"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF05",
+      "hu": "HU01",
+      "criterio": "CA01.5",
+      "verificacion": "Rechazo de producto repetido en una solicitud",
+      "evidencias": [
+        "EV-07",
+        "EV-15"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF05",
+      "hu": "HU01",
+      "criterio": "CA01.6",
+      "verificacion": "Cantidad 0.01 aceptada y consultada después de guardar",
+      "evidencias": [
+        "EV-07",
+        "EV-15"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF06",
+      "hu": "HU02",
+      "criterio": "CA02.1",
+      "verificacion": "Programación crea PROGRAMADA y pedido EN_PREPARACION",
+      "evidencias": [
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF06",
+      "hu": "HU02",
+      "criterio": "CA02.2",
+      "verificacion": "Fin igual o anterior al inicio: rechazo",
+      "evidencias": [
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF06",
+      "hu": "HU02",
+      "criterio": "CA02.5",
+      "verificacion": "Conductor y cisterna inactivos: rechazo",
+      "evidencias": [
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF07",
+      "hu": "HU02",
+      "criterio": "CA02.3",
+      "verificacion": "Conflictos de conductor y cisterna aislados en casos independientes",
+      "evidencias": [
+        "EV-20",
+        "EV-21"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF07",
+      "hu": "HU02",
+      "criterio": "CA02.4",
+      "verificacion": "Segunda atención activa rechazada en PROGRAMADA y EN_CURSO",
+      "evidencias": [
+        "EV-08",
+        "EV-16"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF07",
+      "hu": "HU02",
+      "criterio": "CA02.6",
+      "verificacion": "Snapshots antes/después conservan pedidos, seguimiento y asignaciones ante rechazo",
+      "evidencias": [
+        "EV-08",
+        "EV-16",
+        "EV-20",
+        "EV-21"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterio": "CA03.1",
+      "verificacion": "Inicio registra EN_CURSO, hora real y pedido DESPACHADO",
+      "evidencias": [
+        "EV-09",
+        "EV-17"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterio": "CA03.2",
+      "verificacion": "Finalización registra FINALIZADA, hora real y pedido ENTREGADO",
+      "evidencias": [
+        "EV-09",
+        "EV-17"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterio": "CA03.3",
+      "verificacion": "Conductor ajeno recibe 404 al intentar iniciar o finalizar",
+      "evidencias": [
+        "EV-22"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterio": "CA03.4",
+      "verificacion": "Seguimiento conserva las transiciones del flujo",
+      "evidencias": [
+        "EV-09",
+        "EV-17"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF08",
+      "hu": "HU03",
+      "criterio": "CA03.5",
+      "verificacion": "Snapshots sin cambios tras las operaciones del conductor ajeno",
+      "evidencias": [
+        "EV-22"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF09",
+      "hu": "HU04",
+      "criterio": "CA04.1",
+      "verificacion": "Edición persiste recursos, horario y observaciones conservando identificadores",
+      "evidencias": [
+        "EV-10",
+        "EV-18"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF09",
+      "hu": "HU04",
+      "criterio": "CA04.2",
+      "verificacion": "Edición rechazada para atención CANCELADA",
+      "evidencias": [
+        "EV-10",
+        "EV-18"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF09",
+      "hu": "HU04",
+      "criterio": "CA04.6",
+      "verificacion": "Edición rechaza horarios, recursos inactivos y ambos conflictos sin modificar datos",
+      "evidencias": [
+        "EV-10",
+        "EV-18"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterio": "CA04.3",
+      "verificacion": "Cancelación conserva motivo, registra CANCELADA y devuelve pedido a RECIBIDO con seguimiento",
+      "evidencias": [
+        "EV-11",
+        "EV-19"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterio": "CA04.4",
+      "verificacion": "Motivo ausente, vacío o con espacios: rechazo",
+      "evidencias": [
+        "EV-23"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterio": "CA04.5",
+      "verificacion": "Motivo de 250 aceptado; 251 rechazado",
+      "evidencias": [
+        "EV-11",
+        "EV-19",
+        "EV-23"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterio": "CA04.7",
+      "verificacion": "Cancelación repetida sobre CANCELADA: rechazo",
+      "evidencias": [
+        "EV-23"
+      ],
+      "estado": "Pass"
+    },
+    {
+      "rf": "RF10",
+      "hu": "HU04",
+      "criterio": "CA04.8",
+      "verificacion": "Snapshots antes/después conservan estado y datos ante cancelaciones rechazadas",
+      "evidencias": [
+        "EV-23"
+      ],
+      "estado": "Pass"
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "EV-01",
+      "cp": "CP01",
+      "archivo": "EV-01.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-02",
+      "cp": "CP02",
+      "archivo": "EV-02.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-03",
+      "cp": "CP03",
+      "archivo": "EV-03.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-04",
+      "cp": "CP04",
+      "archivo": "EV-04.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-05",
+      "cp": "CP05",
+      "archivo": "EV-05.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-06",
+      "cp": "CP06",
+      "archivo": "EV-06.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-07",
+      "cp": "CP07",
+      "archivo": "EV-07.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-08",
+      "cp": "CP08",
+      "archivo": "EV-08.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-09",
+      "cp": "CP09",
+      "archivo": "EV-09.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-10",
+      "cp": "CP10",
+      "archivo": "EV-10.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-11",
+      "cp": "CP11",
+      "archivo": "EV-11.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-12",
+      "cp": "CP03",
+      "archivo": "EV-12.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-13",
+      "cp": "CP05",
+      "archivo": "EV-13.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-14",
+      "cp": "CP06",
+      "archivo": "EV-14.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-15",
+      "cp": "CP07",
+      "archivo": "EV-15.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-16",
+      "cp": "CP08",
+      "archivo": "EV-16.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-17",
+      "cp": "CP09",
+      "archivo": "EV-17.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-18",
+      "cp": "CP10",
+      "archivo": "EV-18.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-19",
+      "cp": "CP11",
+      "archivo": "EV-19.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-20",
+      "cp": "CP12",
+      "archivo": "EV-20.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-21",
+      "cp": "CP13",
+      "archivo": "EV-21.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-22",
+      "cp": "CP14",
+      "archivo": "EV-22.json",
+      "estado": "passed"
+    },
+    {
+      "id": "EV-23",
+      "cp": "CP15",
+      "archivo": "EV-23.json",
+      "estado": "passed"
+    }
+  ],
+  "sha256ResultadoOriginal": "9d346a8076f846f999ab280089b3ac7597cfa230e06e56f011128683cfcc0b8e"
+}
